@@ -29,7 +29,8 @@
   "scripts": {
     "coverage": "node --test --experimental-test-coverage tests/*.test.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:pack": "npm pack --dry-run"
+    "test:pack": "npm pack --dry-run",
+    "check": "npm test"
   },
   "engines": {
     "node": ">=24.9.0",
@@ -64,6 +65,7 @@
     }
   },
   "dsh": {
+    "manifestVersion": 1,
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
