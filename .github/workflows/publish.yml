@@ -36,6 +36,14 @@ jobs:
           else
             echo "already=false" >> "$GITHUB_OUTPUT"
           fi
+      - name: Upgrade npm for trusted publishing
+        run: |
+          npm install -g npm@^11.5.1
+          echo "npm: $(npm --version)"
+          if [ -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then echo "OIDC request TOKEN: present"; else echo "OIDC request TOKEN: MISSING"; fi
+
       - name: Publish with provenance
         if: steps.published.outputs.already != 'true'
+        env:
+          NPM_CONFIG_LOGLEVEL: verbose
         run: npm publish --provenance --access public
