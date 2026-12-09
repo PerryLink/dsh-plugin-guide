@@ -107,7 +107,8 @@
     ],
     "compatibility": {
       "dshVersions": [
-        "0.2.2-rc.3"
+        "0.2.2-rc.3",
+        "0.2.3-alpha.4"
       ]
     },
     "capability": {

@@ -5,7 +5,7 @@
 
 Every block below was checked with the `dsh-standards` `40-checker`; the static
 report IDs are the ENTRY contract, and the release checklist pins the current
-checker (`1.6.12`). Pass `--host-version 0.2.2-rc.3` when you want C-2 judged
+checker (`1.6.12`). Pass `--host-version 0.2.3-alpha.4` when you want C-2 judged
 against the current host — with no host version `C-2.1`/`C-2.2` are NA
 (compatibility not judged), not a pass. The package name
 `@acme/dsh-hello` is a placeholder — replace it everywhere, including the patch
@@ -32,10 +32,10 @@ a bundle row.
   "files": ["index.js", "cordis.patch.yml"],
   "engines": {
     "node": ">=24.9.0",
-    "dsh": ">=0.2.2-0 <0.3.0"
+    "dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.2-0 <0.3.0"
+    "@deepseek-ai/dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh": { "optional": true }
@@ -76,6 +76,10 @@ Notes that come from the checker, not taste:
   `manifestVersion: 1`.
 - `engines.node` is **not** checked by the checker. Keep it for humans, but do
   not expect a check to fail without it.
+- `0.2.3-alpha.4` is a prerelease of `0.2.3`, so the plain
+  `>=0.2.2-0 <0.3.0` arm does **not** match it. The sample declares
+  `>=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0`; narrow it to the line you actually
+  support.
 
 <a id="entry-module"></a>
 ## The entry module
@@ -93,13 +97,25 @@ export function apply(ctx) {
     return () => clearInterval(timer)
   }, 'dsh-hello.timer')
 
-  ctx.tools.register({
+  ctx.effect(() => ctx.tools.register({
     name: 'hello',
     description: 'Say hello.',
-    async run() {
-      return 'hello'
+    parameters: {
+      type: 'object',
+      properties: {
+        name: { type: 'string', description: 'Who to greet.' },
+      },
+      required: ['name'],
+      additionalProperties: false,
     },
-  })
+    output: {
+      schema: { type: 'string' },
+      render: (_args, value) => [{ type: 'text', text: value }],
+    },
+    async execute(args) {
+      return `hello, ${args.name}`
+    },
+  }), 'dsh-hello.tool.hello')
 }
 ```
 
@@ -107,7 +123,15 @@ export function apply(ctx) {
 - `ctx.effect(fn, 'label')` gives the disposer a label, so `dispose()` can go
   back to zero (`C-6.2`, `C-7.1`).
 - `ctx.tools.register(...)` is the static trigger that requires
-  `capabilities: ["tools:register"]`.
+  `capabilities: ["tools:register"]`. It takes the host's `ToolDefinition`:
+  `parameters` (a JSON Schema object for the arguments), `output: { schema,
+  render }`, and `execute(args, exec)`. Bind the disposer through `ctx.effect`
+  so a stop or hot reload unregisters the tool.
+- The host has **no `run` method** on a tool definition. A definition that only
+  declares `run` can still pass the static ENTRY check (that check only asks
+  whether the row activates) and then fail at dispatch — write `execute`.
+  `defineTool` from `@deepseek-ai/dsh-tools` is the typed convenience wrapper
+  around the same three fields.
 
 <a id="cordispatchyml-insert"></a>
 ## `cordis.patch.yml`: the insert row

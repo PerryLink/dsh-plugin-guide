@@ -1,3 +1,40 @@
+# Changelog
+
+## [Unreleased]
+
+### Fixed
+
+- **The tool recipe used a `run` method the host does not have.** `docs/recipes.md` now registers a complete `ToolDefinition` — `parameters`, `output: { schema, render }`, and `execute(args, exec)` — and explains why a `run`-only definition passes the static check but fails at dispatch. `tests/skill.test.mjs` extracts the recipe block and fails if `run(` returns.
+- **Version and host baseline had multiple sources.** `tests/skill.test.mjs` now reads the version from `package.json` and the baseline from `docs/levels.md`; every README, `SKILL.md`, and the checker commands must match. The stale `0.5.8` published-version claim is gone, and the npm link says `latest` may lag the repository.
+- `dshWorkshop.compatibility.dshVersions` appends the current `0.2.3-alpha.4` baseline alongside the historical `0.2.2-rc.3` entry.
+- CHANGELOG order restored: the current `0.5.13` section is back at the top, followed by `0.5.10`–`0.5.5` in descending order (`0.5.9` has no recorded entry).
+
+## [0.5.13] - 2026-12-05
+
+### Changed
+
+- Compatibility: declare DeepSeek Harness 0.2.3-alpha.4 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.
+
+## [0.5.12] - 2026-11-22
+
+### Changed
+
+- Marketplace display metadata: icon, localized title/description, author.
+
+## [0.5.11] - 2026-11-22
+
+- Compatibility: declare DeepSeek Harness 0.2.3-alpha.1 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.
+
+## [0.5.10] - 2026-11-18
+
+### Changed
+
+- **`dsh-plugin-dev new` now emits a `dsh.standards` placeholder** in both `templates/ts/package.json` and `templates/js/package.json`: `schema: "dsh-levels/1"`, `entry`/`flow` = `not-run`, `boost` = `not-measured`, and `evidence: null` for every level. The block is merged into the existing `dsh` object, so `manifestVersion` and `dsh.bundle.patch` are unchanged. The scaffolder copies template files with placeholder substitution, so the field survives generation; tests render both skeletons and generate temporary TS/JS projects to assert the placeholder is present and that no level reads as a pass. Each template README gains a `## Standards` section stating that the block is a placeholder to replace after a `level-audit` run, and that without evidence it stays `not-run`. `guide/standards.md` (EN/ZH) says the same. Non-official; no certification claim and no npm version bump.
+
+### Docs
+
+- Add `guide/standards.md` (EN) and `guide/standards.zh-CN.md` (ZH): the DSH-ENTRY / DSH-FLOW / DSH-BOOST adoption-level model — the three questions, the GB / GB-T / GB-Z analogy (analogy only, non-official), the two-axis adoption-depth × evidence-state table, per-level evidence and limits, the upgrade path, and a reviewer checklist. Add `data/standards.json` as the machine-readable mapping. Link the chapter from `_sidebar.md`, `SKILL.md` (§开发前置 2c), `guide/plugin-dev-guide.md` §8.1, and one bullet in each of the five READMEs; refresh `data/facts.json` for 19 guide documents and 11 "What you get" entries. Add the chapter to `scripts/build-llms-full.mjs`, regenerate `llms-full.txt`, and index it in `llms.txt`. Non-official; no certification claim and no npm version bump.
+
 ## 0.5.8 — 2026-11-14
 
 ### Changed
@@ -38,19 +75,6 @@
 
 - `docs/release-checklist.md`: a copy-pasteable pre-publish pass (manifest, `npm pack --dry-run`, the static ENTRY check, install smoke, optional advisory CI, and an explicit "what this does not do" section).
 - Linked from `README.md`, `README.en.md`, and `SKILL.md` so the guide's skill surfaces it before publishing.
-
-# Changelog
-
-
-
-
-
-
-
-
-
-
-
 
 ## [0.5.4] - 2026-11-07
 
@@ -167,33 +191,6 @@
 - Add the `dsh.standards` `not-run` placeholder to `dsh` in `package.json`.
 - Add `STANDARDS.md` and a non-official/companion disclaimer in the README.
 - Point the package at the public standard repository.
-
-
-## [Unreleased]
-
-## [0.5.13] - 2026-12-05
-
-- Compatibility: declare DeepSeek Harness 0.2.3-alpha.4 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.
-
-## [0.5.12] - 2026-11-22
-
-### Changed
-
-- Marketplace display metadata: icon, localized title/description, author.
-
-## [0.5.11] - 2026-11-22
-
-- Compatibility: declare DeepSeek Harness 0.2.3-alpha.1 support (>=0.2.3-0 <0.3.0-0 in engines.dsh and every @deepseek-ai/dsh-* peer range) and refresh README verification stamps.
-
-## [0.5.10] - 2026-11-18
-
-### Changed
-
-- **`dsh-plugin-dev new` now emits a `dsh.standards` placeholder** in both `templates/ts/package.json` and `templates/js/package.json`: `schema: "dsh-levels/1"`, `entry`/`flow` = `not-run`, `boost` = `not-measured`, and `evidence: null` for every level. The block is merged into the existing `dsh` object, so `manifestVersion` and `dsh.bundle.patch` are unchanged. The scaffolder copies template files with placeholder substitution, so the field survives generation; tests render both skeletons and generate temporary TS/JS projects to assert the placeholder is present and that no level reads as a pass. Each template README gains a `## Standards` section stating that the block is a placeholder to replace after a `level-audit` run, and that without evidence it stays `not-run`. `guide/standards.md` (EN/ZH) says the same. Non-official; no certification claim and no npm version bump.
-
-### Docs
-
-- Add `guide/standards.md` (EN) and `guide/standards.zh-CN.md` (ZH): the DSH-ENTRY / DSH-FLOW / DSH-BOOST adoption-level model — the three questions, the GB / GB-T / GB-Z analogy (analogy only, non-official), the two-axis adoption-depth × evidence-state table, per-level evidence and limits, the upgrade path, and a reviewer checklist. Add `data/standards.json` as the machine-readable mapping. Link the chapter from `_sidebar.md`, `SKILL.md` (§开发前置 2c), `guide/plugin-dev-guide.md` §8.1, and one bullet in each of the five READMEs; refresh `data/facts.json` for 19 guide documents and 11 "What you get" entries. Add the chapter to `scripts/build-llms-full.mjs`, regenerate `llms-full.txt`, and index it in `llms.txt`. Non-official; no certification claim and no npm version bump.
 
 ## [0.3.39] - 2026-10-19
 

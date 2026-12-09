@@ -150,7 +150,7 @@ pass.
 
 - `package.json` has a resolvable entry and, for bundles, a `dsh.bundle.patch`.
 - The patch target row exists; ordered patch arrays are allowed.
-- `engines.dsh` or an `@deepseek-ai/dsh*` peer range is declared. For the 0.2.2 line (which currently ships as prereleases such as `0.2.2-rc.3`), prefer `>=0.2.2-0 <0.3.0`: the prerelease lower bound is what makes npm's default semver include `0.2.2-rc.3`. A bare `^0.2.2` excludes prereleases and is not enough.
+- `engines.dsh` or an `@deepseek-ai/dsh*` peer range is declared. For the `0.2.2` prerelease line, prefer `>=0.2.2-0 <0.3.0`: the prerelease lower bound is what makes npm's default semver include `0.2.2-rc.3`. The current `0.2.3` prerelease line (`0.2.3-alpha.4`) is not matched by that arm; declare the corresponding `>=0.2.3-0 <0.3.0-0` arm too, as the recipe does. A bare `^0.2.2` excludes prereleases and is not enough.
 - `dsh.capabilities` lists every host surface the plugin touches (see below).
 - `dsh.labels` is declared when the plugin modifies prompts, runs red-team
   workloads, adds a model provider, exposes remote access, or mirrors another

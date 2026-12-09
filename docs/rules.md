@@ -124,12 +124,12 @@ records the fallback version with `source=default` and `suspect=true`, and
 FAIL, and the command still exits `0`. Exit `0` therefore does not mean the
 range was judged.
 
-Pass the host you actually target — for the current line that is
-`0.2.2-rc.3`:
+Pass the host you actually target — for the current baseline that is
+`0.2.3-alpha.4`:
 
 ```sh
 npx -y dsh-standards@1.6.12 check . --scope entry --entry-claim static --no-exec \
-  --host-version 0.2.2-rc.3
+  --host-version 0.2.3-alpha.4
 ```
 
 The raw checker (`dsh-plugin-verify`) differs: with neither `--host-version` nor
