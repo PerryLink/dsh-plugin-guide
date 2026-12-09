@@ -12,16 +12,65 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        node: [22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}
+          node-version: 24
       - name: Check
         run: npm run check
       - name: Package dry-run
         run: npm pack --dry-run
+
+  # This repository has no compat.yml: the guide is documentation-only (it
+  # registers a skill), so the compatibility smoke is one packed tarball
+  # installed into a scratch DSH_HOME profile on each declared host line. Node
+  # 24 matches both the package's engines floor and the 0.2.3-alpha.4 host's.
+  compat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        dsh: ['0.2.2-rc.5', '0.2.3-alpha.4']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Pack
+        run: npm pack --pack-destination "$RUNNER_TEMP"
+      - name: Install into a scratch profile
+        run: |
+          set -euo pipefail
+          export DSH_HOME="$RUNNER_TEMP/dsh-home"
+          mkdir -p "$DSH_HOME/profiles/compat"
+          cat > "$DSH_HOME/profiles/compat/pnpm-workspace.yaml" <<'YAML'
+          packages:
+            - .
+          nodeLinker: hoisted
+          autoInstallPeers: false
+          minimumReleaseAge: 0
+          allowBuilds:
+            '@deepseek-ai/dsh-subprocess-local': true
+            koffi: true
+            node-pty: true
+            protobufjs: true
+            '@google/genai': true
+          YAML
+          npm install -g "@deepseek-ai/dsh@${{ matrix.dsh }}"
+          dsh plugin --profile compat add \
+            "@deepseek-ai/dsh-base@${{ matrix.dsh }}" \
+            "@deepseek-ai/dsh-headless@${{ matrix.dsh }}" \
+            "$RUNNER_TEMP"/dsh-plugin-guide-*.tgz
+      - name: Assert the row mounts
+        run: |
+          set -euo pipefail
+          export DSH_HOME="$RUNNER_TEMP/dsh-home"
+          dsh --profile compat --dump-config > dump.txt
+          grep -q 'dsh-plugin-guide' dump.txt
+      - name: Uninstall
+        run: |
+          set -euo pipefail
+          export DSH_HOME="$RUNNER_TEMP/dsh-home"
+          dsh plugin --profile compat remove dsh-plugin-guide

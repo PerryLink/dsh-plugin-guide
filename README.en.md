@@ -237,8 +237,8 @@ Baseline: DSH `0.2.3-alpha.4` / Cordis `4.2.0-alpha.3` (as recorded in [docs/lev
 
 | Surface | Status |
 |---|---|
-| Harness | `dsh-v0.2.3-alpha.4` (2026-12-05, current baseline); `engines.dsh` = `>=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0` (since `0.2.1-alpha.4`, `engines.dsh` decides alone; the lower bound must carry the prerelease tag — `>=0.2.2-0` covers `0.2.2-rc.3`, while `0.2.3-alpha.4` needs the `>=0.2.3-0 <0.3.0-0` arm and a bare `^0.2.2` covers neither). Current-baseline Cordis `4.2.0-alpha.3`; history: `dsh-v0.2.2-rc.4` (verified 2026-11-18), `dsh-v0.2.2-rc.3` (2026-11-14 baseline, Cordis `4.1.0`). |
-| Node | this package's `engines.node` is `>=24.9.0`; the `0.2.3-alpha.4` host itself requires `^24.22.3 || >=26.13.1`. |
+| Harness | `dsh-v0.2.3-alpha.4` (2026-12-05, current baseline); `engines.dsh` = `>=0.2.2-0 <0.3.0` (since `0.2.1-alpha.4`, `engines.dsh` decides alone; the `-0` lower bound admits the prereleases on both tested lines — `0.2.2-rc.5` and `0.2.3-alpha.4`). Current-baseline Cordis `4.2.0-alpha.3`; history: `dsh-v0.2.2-rc.4` (verified 2026-11-18), `dsh-v0.2.2-rc.3` (2026-11-14 baseline, Cordis `4.1.0`). |
+| Node | this package's `engines.node` is `^24.22.3 || >=26.13.1`, the same floor the `0.2.3-alpha.4` host requires. |
 | Platforms | Anywhere DSH runs (plain-text skill; no browser half, no native extension) |
 | Model | No model calls: the host injects the skill text into context, so no extra model capability is required |
 

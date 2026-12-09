@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Tooling
+
+- **One declared host corridor, one version source.** `engines.dsh` is now the single range `>=0.2.2-0 <0.3.0` (the appended `>=0.2.3-0 <0.3.0-0` arm is gone; the host evaluates `engines.dsh` with `includePrerelease`, so one arm admits both tested lines) and `engines.node` matches the 0.2.3-alpha.4 host floor (`^24.22.3 || >=26.13.1`). This repository has no `compat.yml`, so `verify.yml` now carries an install-smoke matrix that packs the tarball and mounts it in a scratch profile on `0.2.2-rc.5` (npm latest) and `0.2.3-alpha.4` (npm alpha) with Node 24. `scripts/check-version-sync.mjs` (`npm run check:version`, wired into `npm run check`) fails when a README's current version or `dshWorkshop.compatibility.dshVersions` drifts from `package.json`, and `scripts/check-published.mjs` (`npm run check:published`, advisory) compares the repository version with the npm `latest` tag. `peerDependencies` ranges are left as-is; the host reads `engines.dsh` alone.
+
 ### Fixed
 
 - **The tool recipe used a `run` method the host does not have.** `docs/recipes.md` now registers a complete `ToolDefinition` — `parameters`, `output: { schema, render }`, and `execute(args, exec)` — and explains why a `run`-only definition passes the static check but fails at dispatch. `tests/skill.test.mjs` extracts the recipe block and fails if `run(` returns.

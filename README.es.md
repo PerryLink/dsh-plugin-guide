@@ -231,8 +231,8 @@ Línea base: DSH `0.2.3-alpha.4` / Cordis `4.2.0-alpha.3` (según [docs/levels.m
 
 | Superficie | Estado |
 |---|---|
-| Harness | `dsh-v0.2.3-alpha.4` (2026-12-05, línea base actual); `engines.dsh` = `>=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0` (desde `0.2.1-alpha.4`, `engines.dsh` decide solo; el límite inferior debe llevar la etiqueta de prerelease: `>=0.2.2-0` cubre `0.2.2-rc.3`, mientras que `0.2.3-alpha.4` necesita el brazo `>=0.2.3-0 <0.3.0-0` y un `^0.2.2` desnudo no cubre ninguno). Cordis de la línea base actual `4.2.0-alpha.3`; histórico: `dsh-v0.2.2-rc.4` (verificado el 2026-11-18), `dsh-v0.2.2-rc.3` (línea base del 2026-11-14, Cordis `4.1.0`). |
-| Node | el `engines.node` de este paquete es `>=24.9.0`; el host `0.2.3-alpha.4` exige `^24.22.3 || >=26.13.1`. |
+| Harness | `dsh-v0.2.3-alpha.4` (2026-12-05, línea base actual); `engines.dsh` = `>=0.2.2-0 <0.3.0` (desde `0.2.1-alpha.4`, `engines.dsh` decide solo; el límite inferior `-0` admite las prereleases de ambas líneas probadas: `0.2.2-rc.5` y `0.2.3-alpha.4`). Cordis de la línea base actual `4.2.0-alpha.3`; histórico: `dsh-v0.2.2-rc.4` (verificado el 2026-11-18), `dsh-v0.2.2-rc.3` (línea base del 2026-11-14, Cordis `4.1.0`). |
+| Node | el `engines.node` de este paquete es `^24.22.3 || >=26.13.1`, el mismo mínimo que exige el host `0.2.3-alpha.4`. |
 | Plataformas | Donde corra DSH (skill de texto plano; sin mitad de navegador, sin extensión nativa) |
 | Modelo | Sin llamadas al modelo: el host inyecta el texto de la skill en el contexto, así que no hace falta capacidad de modelo adicional |
 
