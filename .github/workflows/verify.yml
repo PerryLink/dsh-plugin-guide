@@ -38,6 +38,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 11.7.0
       - name: Pack
         run: npm pack --pack-destination "$RUNNER_TEMP"
       - name: Install into a scratch profile
