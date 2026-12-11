@@ -362,7 +362,7 @@ Este proyecto forma parte de la familia de plugins de DeepSeek Harness de [Perry
 | **[dsh-rulefile-check](https://github.com/PerryLink/dsh-rulefile-check)** |  |
 | **[dsh-safety-brief-check](https://github.com/PerryLink/dsh-safety-brief-check)** |  |
 | **[dsh-scaffold](https://github.com/PerryLink/dsh-scaffold)** |  |
-| **[dsh-score](https://github.com/PerryLink/dsh-score)** | 🧊 CONGELADO — ver el README del repo |
+| **[dsh-score](https://github.com/PerryLink/dsh-score)** | Activo (0.2.32, 2026-12-11) |
 | **[dsh-security-pack](https://github.com/PerryLink/dsh-security-pack)** |  |
 | **[dsh-session-pin](https://github.com/PerryLink/dsh-session-pin)** | 🚫 RETIRADO — ver el README del repositorio |
 | **[dsh-session-sync](https://github.com/PerryLink/dsh-session-sync)** |  |
