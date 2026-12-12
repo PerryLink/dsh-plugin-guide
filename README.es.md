@@ -7,13 +7,13 @@
 
 # dsh-plugin-guide
 
-Versión actual `0.5.14`.
+Versión actual `0.5.15`.
 
 **Haz la pregunta correcta antes de construir: aclara las capas ENTRY / FLOW / BOOST de un plugin DSH y deja el veredicto a la herramienta que ejecuta las comprobaciones.**
 
 La capa de guía para plugins de DSH: explica qué comprobar, por qué importa y a qué herramienta pertenece el veredicto; no certifica, no puntúa y no clasifica, solo enruta las comprobaciones a, `dsh-standards`.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 

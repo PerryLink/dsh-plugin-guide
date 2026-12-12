@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-guide",
-  "version": "0.5.14",
+  "version": "0.5.15",
   "description": "A practical guide to DSH plugin quality: ENTRY checks, FLOW checks, and BOOST guidance. Community guide; not official, not a certification, not a ranking.",
   "type": "module",
   "main": "index.js",
@@ -112,7 +112,8 @@
         "0.2.2-rc.3",
         "0.2.2-rc.5",
         "0.2.3-alpha.4",
-        "0.3.0-alpha.1"
+        "0.3.0-alpha.1",
+        "0.3.0-rc.1"
       ]
     },
     "capability": {
