@@ -7,7 +7,7 @@
 
 # dsh-plugin-guide
 
-वर्तमान संस्करण `0.5.17`।
+वर्तमान संस्करण `0.5.18`।
 
 **बनाने से पहले सही सवाल पूछें: किसी DSH प्लगइन की ENTRY / FLOW / BOOST परतें साफ़ करें, और निर्णय उसी टूल को दें जो वास्तव में जाँच चलाता है।**
 
@@ -54,6 +54,12 @@ dsh plugin --profile web add dsh-plugin-guide
 ![dsh-plugin-guide का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-demo.gif)
 
 *इस रिपॉज़िटरी के इलस्ट्रेटिव मॉकअप का एनिमेटेड रीप्ले (2026-11-21)।*
+
+**DSH वेब UI का वास्तविक स्क्रीनशॉट** (2026-12-13 को अलग `DSH_HOME` में `dsh plugin --profile web add` से इस पैकेज को इंस्टॉल करके `dsh web` से कैप्चर किया गया: Plugins → Installed प्लगइन विवरण पृष्ठ, जिसमें नाम, संस्करण और कंपोनेंट स्थिति `1 total · 1 running` दिखती है):
+
+![dsh-plugin-guide का वास्तविक DSH वेब UI स्क्रीनशॉट: Plugins → Installed प्लगइन विवरण पृष्ठ, जिसमें नाम DSH Plugin Guide, संस्करण v0.5.18 और कंपोनेंट स्थिति 1 total · 1 running दिखती है](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-plugins-card-2026-12-13.png)
+
+*यह छवि DSH वेब UI का वास्तविक स्क्रीनशॉट है, रेंडर नहीं; ऊपर की पुरानी छवियाँ इलस्ट्रेटिव मॉकअप ही हैं।*
 
 ## तीन चरणों में शुरुआत
 

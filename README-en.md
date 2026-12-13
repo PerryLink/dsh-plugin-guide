@@ -7,7 +7,7 @@
 
 # dsh-plugin-guide
 
-Current version `0.5.17`.
+Current version `0.5.18`.
 
 **Ask the right question before you build: pin down a DSH plugin's ENTRY / FLOW / BOOST layers, then hand the verdict to the tool that actually runs the checks.**
 
@@ -62,6 +62,12 @@ dsh plugin --profile web add dsh-plugin-guide
 ![dsh-plugin-guide: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-demo.gif)
 
 *Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot). (2026-11-21).*
+
+**Real DSH Web UI screenshot** (captured on 2026-12-13 with `dsh web` after installing this package into an isolated `DSH_HOME` via `dsh plugin --profile web add`: the Plugins → Installed plugin detail page, showing the name, version and component status `1 total · 1 running`):
+
+![dsh-plugin-guide real DSH Web UI screenshot: the Plugins → Installed plugin detail page showing the name DSH Plugin Guide, version v0.5.18 and component status 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-plugins-card-2026-12-13.png)
+
+*This image is a real DSH Web UI screenshot, not a render; the older images above remain illustrative mockups.*
 
 1. **Install** (pick one channel):
 

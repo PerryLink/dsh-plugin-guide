@@ -1,0 +1,33 @@
+[
+  {
+    "path": "docs/assets/dsh-plugin-guide-plugins-card-2026-12-13.png",
+    "kind": "plugins-card",
+    "real": true,
+    "illustrative": false,
+    "alt": "dsh-plugin-guide real DSH Web UI screenshot: Plugins -> Installed plugin detail page showing the name DSH Plugin Guide, version v0.5.18 and component status 1 total · 1 running",
+    "caption": "Real DSH Web UI screenshot (not a render): the Plugins -> Installed plugin detail page after installing the package into an isolated DSH_HOME; header shows name \"DSH Plugin Guide\", version badge v0.5.18 and the package id, and the Components section reports \"1 total · 1 running\".",
+    "captured_at": "2026-12-13T22:56:24+08:00",
+    "command": "dsh plugin --profile web add <repo>; dsh web --no-open --port <port>; playwright click Plugins -> Installed card -> detail page",
+    "selector": "button.CHBlSW_panelRow[hasText=\"Plugins\"] -> [data-plugin-package=\"dsh-plugin-guide\"] -> detail page .yiI2Ha_pageBody",
+    "dsh_version": "0.3.0-rc.1",
+    "dsh_build": "0.3.0-rc.1-bb6cdc3-dirty",
+    "browser": "Chromium (Playwright 1.61.1), headless, --no-sandbox, 1440x900 @1x",
+    "viewport": "1440x900",
+    "display_name": "DSH Plugin Guide",
+    "version_displayed": "v0.5.18",
+    "components": "1 total · 1 running",
+    "assertions": {
+      "installed_card_present": true,
+      "detail_page_opened": true,
+      "name_matches_card": true,
+      "version_badge": "v0.5.18",
+      "components": "1 total · 1 running",
+      "components_all_running": true,
+      "png_1440x900": true,
+      "png_bytes_le_400k": true,
+      "page_errors": []
+    },
+    "image_sha256": "f7517185b9c270140377afaf0e2679428164e0083e1abd73eea3b1eac3355f45",
+    "image_bytes": 92600
+  }
+]

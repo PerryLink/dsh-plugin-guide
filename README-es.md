@@ -7,7 +7,7 @@
 
 # dsh-plugin-guide
 
-Versión actual `0.5.17`.
+Versión actual `0.5.18`.
 
 **Haz la pregunta correcta antes de construir: aclara las capas ENTRY / FLOW / BOOST de un plugin DSH y deja el veredicto a la herramienta que ejecuta las comprobaciones.**
 
@@ -54,6 +54,12 @@ dsh plugin --profile web add dsh-plugin-guide
 ![dsh-plugin-guide: mockup ilustrativo (salida real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-demo.gif)
 
 *Repetición animada de una mockup ilustrativo (salida real renderizada) de este repositorio (2026-11-21).*
+
+**Captura real de la interfaz web de DSH** (capturada el 2026-12-13 con `dsh web` tras instalar este paquete en un `DSH_HOME` aislado mediante `dsh plugin --profile web add`: la página de detalle del plugin en Plugins → Installed, con el nombre, la versión y el estado de los componentes `1 total · 1 running`):
+
+![captura real de la interfaz web de DSH para dsh-plugin-guide: la página de detalle del plugin en Plugins → Installed, con el nombre DSH Plugin Guide, la versión v0.5.18 y el estado de los componentes 1 total · 1 running](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-plugins-card-2026-12-13.png)
+
+*Esta imagen es una captura real de la interfaz web de DSH, no un render; las imágenes anteriores siguen siendo mockups ilustrativos.*
 
 ## Instalación en tres pasos
 

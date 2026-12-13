@@ -1,0 +1,49 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-plugin-guide",
+  "kind": "real-dsh-web-ui",
+  "real": true,
+  "captured_at": "2026-12-13T22:56:24+08:00",
+  "host": {
+    "dsh_version": "0.3.0-rc.1",
+    "dsh_build": "0.3.0-rc.1-bb6cdc3-dirty",
+    "browser": "Chromium (Playwright 1.61.1) headless, --no-sandbox",
+    "viewport": "1440x900",
+    "device_scale_factor": 1
+  },
+  "install": {
+    "command": "DSH_HOME=<isolated mktemp dir> dsh plugin --profile web add /mnt/d/Projects/dsh/plugins/dsh-plugin-guide",
+    "flavor": "link: local path (pnpm link)",
+    "profile": "web",
+    "isolation": "fresh mktemp DSH_HOME per run; the root ~/.dsh is never written; token is read from the server log and never echoed"
+  },
+  "serve": {
+    "command": "DSH_HOME=<same isolated dir> dsh web --no-open --port <port>"
+  },
+  "capture": {
+    "url": "http://127.0.0.1:<port>/?token=<redacted>",
+    "selector_path": [
+      "button.CHBlSW_panelRow (text \"Plugins\")",
+      "[data-plugin-package=\"dsh-plugin-guide\"]",
+      "detail page: .yiI2Ha_pageBody (scrolled 62px) ; .yiI2Ha_sectionHead .yiI2Ha_sectionCount"
+    ],
+    "screenshot": "docs/assets/dsh-plugin-guide-plugins-card-2026-12-13.png",
+    "screenshot_sha256": "f7517185b9c270140377afaf0e2679428164e0083e1abd73eea3b1eac3355f45"
+  },
+  "assertions": {
+    "installed_card_present": true,
+    "detail_page_url": "plugin dsh-plugin-guide detail",
+    "display_name": "DSH Plugin Guide",
+    "version_badge": "v0.5.18",
+    "components": "1 total · 1 running",
+    "current_version_text": "Current version | 0.5.18",
+    "components_total": 1,
+    "components_running": 1,
+    "png": "1440x900",
+    "png_bytes": 92600,
+    "page_errors": []
+  },
+  "screenshots": [
+    "docs/assets/dsh-plugin-guide-plugins-card-2026-12-13.png"
+  ]
+}
