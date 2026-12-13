@@ -7,7 +7,7 @@
 
 # dsh-plugin-guide
 
-वर्तमान संस्करण `0.5.16`।
+वर्तमान संस्करण `0.5.17`।
 
 **बनाने से पहले सही सवाल पूछें: किसी DSH प्लगइन की ENTRY / FLOW / BOOST परतें साफ़ करें, और निर्णय उसी टूल को दें जो वास्तव में जाँच चलाता है।**
 
@@ -51,9 +51,9 @@ dsh plugin --profile web add dsh-plugin-guide
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-flow-v4-light.svg" width="100%" alt="dsh-plugin-guide assembly and routing: cordis.patch.yml → index.js → SKILL.md → docs/levels.md → dsh-standards">
 </picture>
 
-![dsh-plugin-guide का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-demo.gif)
+![dsh-plugin-guide का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-demo.gif)
 
-*इस रिपॉज़िटरी के असली रन का एनिमेटेड रीप्ले (2026-11-21)।*
+*इस रिपॉज़िटरी के इलस्ट्रेटिव मॉकअप का एनिमेटेड रीप्ले (2026-11-21)।*
 
 ## तीन चरणों में शुरुआत
 

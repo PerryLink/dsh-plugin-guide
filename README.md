@@ -7,7 +7,7 @@
 
 # dsh-plugin-guide
 
-当前版本 `0.5.16`。
+当前版本 `0.5.17`。
 
 **先问对问题再动手：把 DSH 插件的 ENTRY / FLOW / BOOST 三层问清楚，判定交给真正做检查的工具。**
 
@@ -59,9 +59,9 @@ dsh plugin --profile web add dsh-plugin-guide
 
 ## 三步上手
 
-![dsh-plugin-guide 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-demo.gif)
+![dsh-plugin-guide 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-demo.gif)
 
-*本仓库真实运行的动图回放（2026-11-21）。*
+*示意动图（Illustrative mockup，2026-11-21 由真实命令输出渲染；不是真实截图）。*
 
 1. **安装**（三选一）：
 

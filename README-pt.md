@@ -7,7 +7,7 @@
 
 # dsh-plugin-guide
 
-Versão atual `0.5.16`.
+Versão atual `0.5.17`.
 
 **Faça a pergunta certa antes de construir: esclareça as camadas ENTRY / FLOW / BOOST de um plugin DSH e deixe o veredito para a ferramenta que executa as verificações.**
 
@@ -51,9 +51,9 @@ dsh plugin --profile web add dsh-plugin-guide
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-flow-v4-light.svg" width="100%" alt="dsh-plugin-guide assembly and routing: cordis.patch.yml → index.js → SKILL.md → docs/levels.md → dsh-standards">
 </picture>
 
-![dsh-plugin-guide: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-demo.gif)
+![dsh-plugin-guide: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-demo.gif)
 
-*Repetição animada de uma execução real deste repositório (2026-11-21).*
+*Repetição animada de uma mockup ilustrativo (saída real renderizada) deste repositório (2026-11-21).*
 
 ## Instalação em três passos
 

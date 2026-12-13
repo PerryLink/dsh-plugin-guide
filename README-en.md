@@ -7,7 +7,7 @@
 
 # dsh-plugin-guide
 
-Current version `0.5.16`.
+Current version `0.5.17`.
 
 **Ask the right question before you build: pin down a DSH plugin's ENTRY / FLOW / BOOST layers, then hand the verdict to the tool that actually runs the checks.**
 
@@ -59,9 +59,9 @@ dsh plugin --profile web add dsh-plugin-guide
 
 ## Three-step setup
 
-![dsh-plugin-guide: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-demo.gif)
+![dsh-plugin-guide: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-plugin-guide/main/docs/assets/dsh-plugin-guide-demo.gif)
 
-*Animated replay of a real run in this repository (2026-11-21).*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot). (2026-11-21).*
 
 1. **Install** (pick one channel):
 
