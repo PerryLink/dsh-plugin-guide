@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.5.16] - 2026-12-13
+
+### Changed
+
+- README language filenames switched from `README.<lang>.md` to `README-<lang>.md` so the npm package page selects `README.md` (npm takes the alphabetically last `README*` file). Five-language switch links, `package.json#files`, and packaging checks were updated accordingly. No code/API change.
+
 ## [0.5.15] - 2026-12-12
 
 - Compatibility: verify against DeepSeek Harness 0.3.0-rc.1 and refresh the five-language README verification stamps; declared ranges are aligned to 0.3.0-rc.1 (engines.dsh/peers only gain >=0.3.0-0 <0.4.0-0 where the previous range did not already admit it).
@@ -86,7 +92,7 @@
 ### Added
 
 - `docs/release-checklist.md`: a copy-pasteable pre-publish pass (manifest, `npm pack --dry-run`, the static ENTRY check, install smoke, optional advisory CI, and an explicit "what this does not do" section).
-- Linked from `README.md`, `README.en.md`, and `SKILL.md` so the guide's skill surfaces it before publishing.
+- Linked from `README.md`, `README-en.md`, and `SKILL.md` so the guide's skill surfaces it before publishing.
 
 ## [0.5.4] - 2026-11-07
 
@@ -538,7 +544,7 @@ undefined
 
 ### Fixed
 
-- `scripts/sync-official-docs.ps1` could no longer run: upstream renamed the root Chinese README from `README-zh.md` to `README.zh.md`, so the `git archive` pathspec `:(top)README-zh.md` matched no files and the sync aborted with `fatal: pathspec ... did not match any files`. Updated the pathspec, the scope comment, and the `$rootKeep` allowlist. This was the root cause behind the stale mirror reported in [#8](https://github.com/PerryLink/dsh-plugin-guide/issues/8) — not a missing sync run.
+- `scripts/sync-official-docs.ps1` could no longer run: upstream renamed the root Chinese README from `README-zh.md` to `README-zh.md`, so the `git archive` pathspec `:(top)README-zh.md` matched no files and the sync aborted with `fatal: pathspec ... did not match any files`. Updated the pathspec, the scope comment, and the `$rootKeep` allowlist. This was the root cause behind the stale mirror reported in [#8](https://github.com/PerryLink/dsh-plugin-guide/issues/8) — not a missing sync run.
 
 ### Changed
 

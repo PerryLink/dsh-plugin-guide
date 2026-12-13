@@ -7,7 +7,7 @@ import { apply, splitFrontmatter } from '../index.js'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 const read = (file) => readFileSync(join(root, file), 'utf8')
-const READMES = ['README.md', 'README.en.md', 'README.es.md', 'README.pt.md', 'README.hi.md']
+const READMES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
 const CURRENT_VERSION_LINE = /(?:当前版本|Current version|Versión actual|Versão atual|वर्तमान संस्करण)\s*`([^`]+)`/u
 const BASELINE_LINE = /Current baseline \(\d{4}-\d{2}-\d{2}\):\*\* DSH `([^`]+)`/u
 const escapeRegExp = (value) => value.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')
