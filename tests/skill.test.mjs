@@ -108,7 +108,7 @@ test('the tool recipe uses the current ToolDefinition shape', () => {
 
 test('release docs keep the pinned checker and historical host notes', () => {
   const checklist = read('docs/release-checklist.md')
-  assert.match(checklist, /"dsh": ">=0\.2\.2-0 <0\.3\.0 \|\| >=0\.2\.3-0 <0\.3\.0-0"/)
+  assert.match(checklist, /"dsh": ">=0\.2\.2-0 <0\.3\.0 \|\| >=0\.2\.3-0 <0\.3\.0-0 \|\| >=0\.3\.0-0 <0\.4\.0-0"/)
   assert.match(checklist, /dsh-standards@1\.6\.12/)
   assert.doesNotMatch(checklist, /dsh-standards@1\.6\.11/)
   assert.match(checklist, /C-2 is judged only when the host version is known/)

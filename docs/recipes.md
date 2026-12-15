@@ -5,7 +5,7 @@
 
 Every block below was checked with the `dsh-standards` `40-checker`; the static
 report IDs are the ENTRY contract, and the release checklist pins the current
-checker (`1.6.12`). Pass `--host-version 0.2.3-alpha.4` when you want C-2 judged
+checker (`1.6.12`). Pass `--host-version 0.3.0-rc.1` when you want C-2 judged
 against the current host — with no host version `C-2.1`/`C-2.2` are NA
 (compatibility not judged), not a pass. The package name
 `@acme/dsh-hello` is a placeholder — replace it everywhere, including the patch
@@ -32,10 +32,10 @@ a bundle row.
   "files": ["index.js", "cordis.patch.yml"],
   "engines": {
     "node": ">=24.9.0",
-    "dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
+    "dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0"
+    "@deepseek-ai/dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh": { "optional": true }
@@ -76,9 +76,9 @@ Notes that come from the checker, not taste:
   `manifestVersion: 1`.
 - `engines.node` is **not** checked by the checker. Keep it for humans, but do
   not expect a check to fail without it.
-- `0.2.3-alpha.4` is a prerelease of `0.2.3`, so the plain
+- `0.3.0-rc.1` is a prerelease of `0.3.0`, so the plain
   `>=0.2.2-0 <0.3.0` arm does **not** match it. The sample declares
-  `>=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0`; narrow it to the line you actually
+  `>=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0`; narrow it to the line you actually
   support.
 
 <a id="entry-module"></a>
@@ -177,7 +177,7 @@ and a prebuilt browser bundle at `exports["./client"]`.
     "./client": "./lib/client.js"
   },
   "files": ["index.js", "lib", "cordis.patch.yml"],
-  "engines": { "dsh": ">=0.2.2-0 <0.3.0" },
+  "engines": { "dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0" },
   "dsh": {
     "manifestVersion": 1,
     "kind": "client",

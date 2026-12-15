@@ -7,7 +7,7 @@
 
 # dsh-plugin-guide
 
-Versión actual `0.5.18`.
+Versión actual `0.5.19`.
 
 **Haz la pregunta correcta antes de construir: aclara las capas ENTRY / FLOW / BOOST de un plugin DSH y deja el veredicto a la herramienta que ejecuta las comprobaciones.**
 
@@ -18,7 +18,7 @@ La capa de guía para plugins de DSH: explica qué comprobar, por qué importa y
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-plugin-guide?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-plugin-guide)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-plugin-guide/verify.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-plugin-guide/actions/workflows/verify.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
@@ -215,7 +215,7 @@ El comprobador y la auditoría de tres capas están en [`dsh-standards`](https:/
 - **La guía no produce veredicto.** No tiene capacidad de juez: no puede marcar un plugin como aprobado ni como suspenso; el veredicto solo sale de un resultado que `dsh-standards` haya ejecutado de verdad.
 - **El runtime de FLOW sigue siendo un borrador.** `dsh-flow-collect` genera evidencia `dsh-flow-evidence/2` y cubre los journeys de runtime J1/J2/J4/J6; J3/J5/J7/J8 siguen static o blocked (algunos solo llegan a nivel fixture) y el renderizado en navegador no tiene sonda; por eso «solo se ejecutaron unos pocos journeys» debe escribirse como `not-run` (ver [docs/flow.md](docs/flow.md)).
 - **Los ejemplos medidos de BOOST son fixtures o capturas sintéticas.** No son líneas base de producción; LEV-3, LEV-6 y LEV-7 tienen la evidencia más fuerte, el resto solo fixtures de nivel loader/contexto; sin evidencia el estado es `not-measured` (ver [docs/boost.md](docs/boost.md)).
-- **Las reglas siguen al host.** La línea base actual es DSH `0.2.3-alpha.4` (verificada el 2026-12-05, tag `dsh-v0.2.3-alpha.4`) / Cordis `4.2.0-alpha.3`; la línea base anterior era DSH `0.2.2-rc.3` / Cordis `4.1.0` (2026-11-14, con una verificación separada de `0.2.2-rc.4` registrada el 2026-11-18), y la anterior del 2026-11-04 era DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2`; `ctx.menus` desapareció en `0.2.2-alpha.3`; desde `0.2.1-alpha.4` el `engines.dsh` declarado decide solo el corredor de versiones (ver [docs/levels.md](docs/levels.md)).
+- **Las reglas siguen al host.** La línea base actual es DSH `0.3.0-rc.1` (verificada el 2026-12-12, tag `dsh-v0.3.0-rc.1`) / Cordis `4.2.0`; la línea base anterior era DSH `0.2.2-rc.3` / Cordis `4.1.0` (2026-11-14, con una verificación separada de `0.2.2-rc.4` registrada el 2026-11-18), y la anterior del 2026-11-04 era DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2`; `ctx.menus` desapareció en `0.2.2-alpha.3`; desde `0.2.1-alpha.4` el `engines.dsh` declarado decide solo el corredor de versiones (ver [docs/levels.md](docs/levels.md)).
 - **El marcador `dsh.standards` no es una nota.** En `package.json`, entry/flow = `not-run`, boost = `not-measured`, `evidence: null`: solo un marcador.
 - **0.3.x se queda con la forma antigua.** 0.3.x es una línea obsoleta; la capacidad de construcción/andamiaje está ahora en `dsh-primer` y este paquete no incluye CLI.
 
@@ -231,14 +231,14 @@ Este plugin **no interfiere** con otros plugins:
 - **Sin mutación global.** No parchea prototipos, no reescribe `process.env` y no sustituye el dispatcher fetch global.
 - **El registro es un efecto.** `ctx.effect(() => ctx.skills.register(...))`: parar o recargar en caliente retira la contribución.
 
-Línea base: DSH `0.2.3-alpha.4` / Cordis `4.2.0-alpha.3` (según [docs/levels.md](docs/levels.md), 2026-12-05; los registros rc.3/rc.4 y alpha.3 se conservan como histórico).
+Línea base: DSH `0.3.0-rc.1` / Cordis `4.2.0` (según [docs/levels.md](docs/levels.md), 2026-12-12; los registros rc.3/rc.4 y alpha.3 se conservan como histórico).
 
 ## Compatibilidad
 
 | Superficie | Estado |
 |---|---|
-| Harness | `dsh-v0.2.3-alpha.4` (2026-12-05, línea base actual); `engines.dsh` = `>=0.2.2-0 <0.3.0` (desde `0.2.1-alpha.4`, `engines.dsh` decide solo; el límite inferior `-0` admite las prereleases de ambas líneas probadas: `0.2.2-rc.5` y `0.2.3-alpha.4`). Cordis de la línea base actual `4.2.0-alpha.3`; histórico: `dsh-v0.2.2-rc.4` (verificado el 2026-11-18), `dsh-v0.2.2-rc.3` (línea base del 2026-11-14, Cordis `4.1.0`). |
-| Node | el `engines.node` de este paquete es `^24.22.3 || >=26.13.1`, el mismo mínimo que exige el host `0.2.3-alpha.4`. |
+| Harness | `dsh-v0.3.0-rc.1` (2026-12-12, línea base actual); `engines.dsh` = `>=0.2.2-0 <0.4.0-0` (desde `0.2.1-alpha.4`, `engines.dsh` decide solo; el límite inferior `-0` admite las prereleases de ambas líneas probadas: `0.2.2-rc.5` y `0.3.0-rc.1`). Cordis de la línea base actual `4.2.0`; histórico: `dsh-v0.2.2-rc.4` (verificado el 2026-11-18), `dsh-v0.2.2-rc.3` (línea base del 2026-11-14, Cordis `4.1.0`). |
+| Node | el `engines.node` de este paquete es `^24.22.3 || >=26.13.1`, el mismo mínimo que exige el host `0.3.0-rc.1`. |
 | Plataformas | Donde corra DSH (skill de texto plano; sin mitad de navegador, sin extensión nativa) |
 | Modelo | Sin llamadas al modelo: el host inyecta el texto de la skill en el contexto, así que no hace falta capacidad de modelo adicional |
 

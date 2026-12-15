@@ -9,7 +9,7 @@ importers:
   .:
     dependencies:
       '@deepseek-ai/dsh':
-        specifier: '>=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0'
+        specifier: '>=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0'
         version: 0.2.2-rc.5(5bacfebd4428cada24038b098b2adcc8)
 
 packages:

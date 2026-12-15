@@ -7,7 +7,7 @@
 
 # dsh-plugin-guide
 
-वर्तमान संस्करण `0.5.18`।
+वर्तमान संस्करण `0.5.19`।
 
 **बनाने से पहले सही सवाल पूछें: किसी DSH प्लगइन की ENTRY / FLOW / BOOST परतें साफ़ करें, और निर्णय उसी टूल को दें जो वास्तव में जाँच चलाता है।**
 
@@ -18,7 +18,7 @@ DSH प्लगइनों के लिए गाइड परत — बत�
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-plugin-guide?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-plugin-guide)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-plugin-guide/verify.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-plugin-guide/actions/workflows/verify.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#संगतता)
@@ -215,7 +215,7 @@ npx -p dsh-standards dsh-levels ./my-plugin --format json
 - **गाइड कोई निर्णय नहीं देती।** इसमें न्यायाधीश क्षमता नहीं है: यह किसी प्लगइन को न उत्तीर्ण बता सकती है न अनुत्तीर्ण; निर्णय केवल उस परिणाम से आता है जो `dsh-standards` ने वास्तव में चलाया हो।
 - **FLOW का runtime अभी मसौदा है।** `dsh-flow-collect` `dsh-flow-evidence/2` साक्ष्य बनाता है और runtime journeys J1/J2/J4/J6 को कवर करता है; J3/J5/J7/J8 अभी static या blocked हैं (कुछ केवल fixture-स्तर तक) और ब्राउज़र रेंडरिंग के लिए कोई प्रोब नहीं है — इसलिए «केवल कुछ journeys चले» को `not-run` लिखना चाहिए (देखें [docs/flow.md](docs/flow.md))।
 - **BOOST के मापे गए उदाहरण fixtures या सिंथेटिक कैप्चर हैं।** वे उत्पादन बेसलाइन नहीं हैं; LEV-3, LEV-6 और LEV-7 के पास सबसे मज़बूत साक्ष्य है, बाकी के पास केवल loader/context-स्तर fixtures; साक्ष्य न हो तो स्थिति `not-measured` है (देखें [docs/boost.md](docs/boost.md))।
-- **नियम होस्ट के साथ चलते हैं।** वर्तमान बेसलाइन DSH `0.2.3-alpha.4` है (2026-12-05 को सत्यापित, tag `dsh-v0.2.3-alpha.4`) / Cordis `4.2.0-alpha.3`; पिछली बेसलाइन DSH `0.2.2-rc.3` / Cordis `4.1.0` थी (2026-11-14, साथ में 2026-11-18 को दर्ज `0.2.2-rc.4` का अलग सत्यापन), और उससे पहले 2026-11-04 की बेसलाइन DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2` थी; `ctx.menus` `0.2.2-alpha.3` में हट चुका था; `0.2.1-alpha.4` से घोषित `engines.dsh` अकेले संस्करण कॉरिडोर तय करता है (देखें [docs/levels.md](docs/levels.md))।
+- **नियम होस्ट के साथ चलते हैं।** वर्तमान बेसलाइन DSH `0.3.0-rc.1` है (2026-12-12 को सत्यापित, tag `dsh-v0.3.0-rc.1`) / Cordis `4.2.0`; पिछली बेसलाइन DSH `0.2.2-rc.3` / Cordis `4.1.0` थी (2026-11-14, साथ में 2026-11-18 को दर्ज `0.2.2-rc.4` का अलग सत्यापन), और उससे पहले 2026-11-04 की बेसलाइन DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2` थी; `ctx.menus` `0.2.2-alpha.3` में हट चुका था; `0.2.1-alpha.4` से घोषित `engines.dsh` अकेले संस्करण कॉरिडोर तय करता है (देखें [docs/levels.md](docs/levels.md))।
 - **`dsh.standards` प्लेसहोल्डर स्कोर नहीं है।** `package.json` में entry/flow = `not-run`, boost = `not-measured`, `evidence: null` — केवल एक प्लेसहोल्डर।
 - **0.3.x पुराने रूप पर रुका है।** 0.3.x एक obsolete उत्पाद-लाइन है; बिल्ड/स्कैफ़ोल्ड क्षमता अब `dsh-primer` में है और यह पैकेज कोई CLI नहीं देता।
 
@@ -231,14 +231,14 @@ npx -p dsh-standards dsh-levels ./my-plugin --format json
 - **कोई वैश्विक परिवर्तन नहीं।** प्रोटोटाइप पैच नहीं करता, `process.env` नहीं लिखता, वैश्विक fetch dispatcher नहीं बदलता।
 - **रजिस्ट्रेशन effect है।** `ctx.effect(() => ctx.skills.register(...))`: रोकने या हॉट-रीलोड पर योगदान हट जाता है।
 
-बेसलाइन: DSH `0.2.3-alpha.4` / Cordis `4.2.0-alpha.3` ([docs/levels.md](docs/levels.md) के अनुसार, 2026-12-05; rc.3/rc.4 और alpha.3 के रिकॉर्ड ऐतिहासिक रूप में सुरक्षित हैं)।
+बेसलाइन: DSH `0.3.0-rc.1` / Cordis `4.2.0` ([docs/levels.md](docs/levels.md) के अनुसार, 2026-12-12; rc.3/rc.4 और alpha.3 के रिकॉर्ड ऐतिहासिक रूप में सुरक्षित हैं)।
 
 ## संगतता
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `dsh-v0.2.3-alpha.4` (2026-12-05, वर्तमान बेसलाइन); `engines.dsh` = `>=0.2.2-0 <0.3.0` (`0.2.1-alpha.4` से `engines.dsh` अकेले तय करता है; `-0` निचली सीमा दोनों परीक्षित पंक्तियों — `0.2.2-rc.5` और `0.2.3-alpha.4` — के prerelease को स्वीकार करती है)। वर्तमान बेसलाइन का Cordis `4.2.0-alpha.3`; इतिहास: `dsh-v0.2.2-rc.4` (2026-11-18 को सत्यापित), `dsh-v0.2.2-rc.3` (2026-11-14 की बेसलाइन, Cordis `4.1.0`)। |
-| Node | इस पैकेज का `engines.node` `^24.22.3 || >=26.13.1` है, जो `0.2.3-alpha.4` होस्ट की मांग के बराबर है। |
+| Harness | `dsh-v0.3.0-rc.1` (2026-12-12, वर्तमान बेसलाइन); `engines.dsh` = `>=0.2.2-0 <0.4.0-0` (`0.2.1-alpha.4` से `engines.dsh` अकेले तय करता है; `-0` निचली सीमा दोनों परीक्षित पंक्तियों — `0.2.2-rc.5` और `0.3.0-rc.1` — के prerelease को स्वीकार करती है)। वर्तमान बेसलाइन का Cordis `4.2.0`; इतिहास: `dsh-v0.2.2-rc.4` (2026-11-18 को सत्यापित), `dsh-v0.2.2-rc.3` (2026-11-14 की बेसलाइन, Cordis `4.1.0`)। |
+| Node | इस पैकेज का `engines.node` `^24.22.3 || >=26.13.1` है, जो `0.3.0-rc.1` होस्ट की मांग के बराबर है। |
 | प्लेटफ़ॉर्म | जहाँ DSH चले (सादा-पाठ स्किल; कोई ब्राउज़र आधा नहीं, कोई नेटिव एक्सटेंशन नहीं) |
 | मॉडल | कोई मॉडल कॉल नहीं: होस्ट स्किल पाठ को संदर्भ में डालता है, इसलिए अतिरिक्त मॉडल क्षमता नहीं चाहिए |
 

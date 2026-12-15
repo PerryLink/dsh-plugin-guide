@@ -7,7 +7,7 @@
 
 # dsh-plugin-guide
 
-当前版本 `0.5.18`。
+当前版本 `0.5.19`。
 
 **先问对问题再动手：把 DSH 插件的 ENTRY / FLOW / BOOST 三层问清楚，判定交给真正做检查的工具。**
 
@@ -18,7 +18,7 @@ DSH 插件的指南层——解释要检查什么、为什么重要、判定归�
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.3.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
+[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#兼容性)
 [![npm](https://img.shields.io/npm/v/dsh-plugin-guide?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-plugin-guide)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-plugin-guide/verify.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-plugin-guide/actions/workflows/verify.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#兼容性)
@@ -221,7 +221,7 @@ npx -p dsh-standards dsh-levels ./my-plugin --format json
 - **指南不产生判定。** 本包没有 judge 能力：既不能把插件标成 pass，也不能把它标成 fail；判定只来自 `dsh-standards` 实际跑出的结果。
 - **FLOW 运行时仍是草案。** `dsh-flow-collect` 生成 `dsh-flow-evidence/2` 证据，运行时覆盖 J1/J2/J4/J6；J3/J5/J7/J8 仍是 static/blocked（部分只到 fixture 级），浏览器渲染没有探针——所以「只跑了几个 journey」必须写成 `not-run`（见 [docs/flow.md](docs/flow.md)）。
 - **BOOST 的实测样例是 fixture / 合成采集，另有一条真实 provider 复测。** 都不是生产基线；LEV-3、LEV-6、LEV-7 证据最强，其中 LEV-6 于 2026-11-07 在真实 DeepSeek API 上复测前缀缓存（90.7% vs 0%，构造臂、单包/单模型/单宿主），其余只有 loader/context 级 fixture；没有证据就是 `not-measured`（见 [docs/boost.md](docs/boost.md)）。
-- **规则随宿主演进。** 当前基线是 2026-12-05 核验的 DSH `0.2.3-alpha.4`（tag `dsh-v0.2.3-alpha.4`）/ Cordis `4.2.0-alpha.3`；上一基线是 2026-11-14 的 DSH `0.2.2-rc.3` / Cordis `4.1.0`（另有 2026-11-18 的 `0.2.2-rc.4` 核验记录），更早的 2026-11-04 基线为 DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2`，`ctx.menus` 在 `0.2.2-alpha.3` 已移除；`engines.dsh` 自 `0.2.1-alpha.4` 起单独决定版本走廊（见 [docs/levels.md](docs/levels.md)）。
+- **规则随宿主演进。** 当前基线是 2026-12-12 核验的 DSH `0.3.0-rc.1`（tag `dsh-v0.3.0-rc.1`）/ Cordis `4.2.0`；上一基线是 2026-11-14 的 DSH `0.2.2-rc.3` / Cordis `4.1.0`（另有 2026-11-18 的 `0.2.2-rc.4` 核验记录），更早的 2026-11-04 基线为 DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2`，`ctx.menus` 在 `0.2.2-alpha.3` 已移除；`engines.dsh` 自 `0.2.1-alpha.4` 起单独决定版本走廊（见 [docs/levels.md](docs/levels.md)）。
 - **`dsh.standards` 占位不是成绩。** `package.json` 里 entry/flow = `not-run`、boost = `not-measured`、`evidence: null`，它只是占位。
 - **0.3.x 停在旧形态。** 0.3.x 是 deprecated 的旧产品线；构建/脚手架能力现在在 `dsh-primer`，本包不再提供 CLI。
 
@@ -237,14 +237,14 @@ npx -p dsh-standards dsh-levels ./my-plugin --format json
 - **无全局改写。** 不改原型、不写 `process.env`、不替换全局 fetch dispatcher。
 - **注册即 effect。** `ctx.effect(() => ctx.skills.register(...))`，停止或热重载即撤销贡献。
 
-对照基线：DSH `0.2.3-alpha.4` / Cordis `4.2.0-alpha.3`（[docs/levels.md](docs/levels.md) 记录，2026-12-05；rc.3/rc.4 与 alpha.3 记录保留为历史）。
+对照基线：DSH `0.3.0-rc.1` / Cordis `4.2.0`（[docs/levels.md](docs/levels.md) 记录，2026-12-12；rc.3/rc.4 与 alpha.3 记录保留为历史）。
 
 ## 兼容性
 
 | 维度 | 状态 |
 |---|---|
-| Harness | `dsh-v0.2.3-alpha.4`（2026-12-05，当前基线）；`engines.dsh` = `>=0.2.2-0 <0.3.0`（自 `0.2.1-alpha.4` 起 `engines.dsh` 单独决定；`-0` 下限让两条实测线 `0.2.2-rc.5` 与 `0.2.3-alpha.4` 的预发布版本都被接纳）。当前基线 Cordis `4.2.0-alpha.3`；历史：`dsh-v0.2.2-rc.4`（2026-11-18 核验）、`dsh-v0.2.2-rc.3`（2026-11-14 基线，Cordis `4.1.0`）。 |
-| Node | 本包 `engines.node` 为 `^24.22.3 || >=26.13.1`，与 `0.2.3-alpha.4` 宿主的要求一致。 |
+| Harness | `dsh-v0.3.0-rc.1`（2026-12-12，当前基线）；`engines.dsh` = `>=0.2.2-0 <0.4.0-0`（自 `0.2.1-alpha.4` 起 `engines.dsh` 单独决定；`-0` 下限让两条实测线 `0.2.2-rc.5` 与 `0.3.0-rc.1` 的预发布版本都被接纳）。当前基线 Cordis `4.2.0`；历史：`dsh-v0.2.2-rc.4`（2026-11-18 核验）、`dsh-v0.2.2-rc.3`（2026-11-14 基线，Cordis `4.1.0`）。 |
+| Node | 本包 `engines.node` 为 `^24.22.3 || >=26.13.1`，与 `0.3.0-rc.1` 宿主的要求一致。 |
 | 平台 | 任何 DSH 可运行处（纯文本技能；无浏览器半，无原生扩展） |
 | 模型 | 不调用模型：技能文本由宿主注入上下文，无额外模型能力要求 |
 

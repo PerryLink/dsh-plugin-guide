@@ -7,11 +7,11 @@ before submitting to a catalog.
 ## 1. Manifest
 
 - [ ] top-level `engines.dsh` names the DSH line you support. The current
-      baseline is `0.2.3-alpha.4`; this sample covers the `0.2.2` and `0.2.3`
+      baseline is `0.3.0-rc.1`; this sample covers the `0.2.2`, `0.2.3` and `0.3.0`
       prerelease lines:
-      `"engines": { "dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0" }`.
+      `"engines": { "dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0" }`.
       The `-0` lower bound matters: `>=0.2.2` alone does **not** include
-      `0.2.2-rc.3`, and `>=0.2.2-0 <0.3.0` does not include `0.2.3-alpha.4`
+      `0.2.2-rc.3`, and `>=0.2.2-0 <0.3.0` does not include `0.3.0-rc.1`
       (prerelease comparators are tuple-specific). Since 0.2.1-alpha.4 the host
       reads this field alone when it is present; without it, the host falls
       back to the `@deepseek-ai/dsh*` peer dependency ranges.
@@ -35,11 +35,11 @@ published package (fixtures, local profiles, secrets, build caches).
 
 ## 3. Static ENTRY check
 
-The `0.2.3-alpha.4` host requires Node `^24.22.3 || >=26.13.1`.
+The `0.3.0-rc.1` host requires Node `^24.22.3 || >=26.13.1`.
 
 ```sh
 npx -y dsh-standards@1.6.12 check . --scope entry --entry-claim static --no-exec \
-  --host-version 0.2.3-alpha.4
+  --host-version 0.3.0-rc.1
 ```
 
 **C-2 is judged only when the host version is known.** `check` does not probe
@@ -47,7 +47,7 @@ the PATH `dsh` on its own, so without `--host-version` (or `DSH_HOST_VERSION`)
 the report records `DSC-02` as `NA` — compatibility not judged — and still
 exits `0`. That is **not** a pass: a range that the host rejects is not caught
 until the install smoke in step 4. Pass the host you actually target; for the
-current baseline that is `0.2.3-alpha.4` (tag `dsh-v0.2.3-alpha.4`, 2026-12-05).
+current baseline that is `0.3.0-rc.1` (tag `dsh-v0.3.0-rc.1`, 2026-12-12).
 The pin `1.6.12` carries the 0.2.2-line defaults and accepts the reserved capability IDs
 ([`31-DS-C` §8.1](https://github.com/PerryLink/dsh-standards/blob/main/31-DS-C%E6%9D%A1%E6%AC%BE.md),
 [`60` §2.2](https://github.com/PerryLink/dsh-standards/blob/main/60-%E6%9D%83%E9%99%90%E4%B8%8E%E6%A0%87%E6%B3%A8%E8%A7%84%E8%8C%83.md)).

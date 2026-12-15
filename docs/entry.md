@@ -37,7 +37,7 @@ failed. `DSC-03` runs only in the listing profile — in the package profile it 
 | `C-1.5` | `license is missing` (WARN) | add `"license": "MIT"` or another SPDX id |
 | `C-1.6` | `private:true; not publishable` (`NA`) | expected for a local profile package, not for a marketplace entry |
 | `G4` | `dsh.client exists but exports["./client"] is missing; a package-root row cannot resolve it` | add `exports["./client"]` and the package-root row — see [recipes.md](recipes.md#client-entry-and-root-row) |
-| `C-2.1` | `neither engines.dsh nor a @deepseek-ai/dsh* peer range is declared` | declare `"engines": { "dsh": ">=0.2.2-0 <0.3.0" }` |
+| `C-2.1` | `neither engines.dsh nor a @deepseek-ai/dsh* peer range is declared` | declare `"engines": { "dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0" }` |
 | `C-2.2` | `engines.dsh <range> does not satisfy runtime <v>` | widen the range to the host you target, or run the checker with `--host-version <v>` to judge against the right one |
 | `C-2.3` | `engines.dsh must not be a workspace: range` | publish a real SemVer range; `workspace:` must not reach a tarball |
 | `C-2.4` | `peer <name> range <range> conflicts with engines.dsh` (WARN) | the host decides on `engines.dsh` alone; align the peer anyway |
@@ -150,7 +150,7 @@ pass.
 
 - `package.json` has a resolvable entry and, for bundles, a `dsh.bundle.patch`.
 - The patch target row exists; ordered patch arrays are allowed.
-- `engines.dsh` or an `@deepseek-ai/dsh*` peer range is declared. For the `0.2.2` prerelease line, prefer `>=0.2.2-0 <0.3.0`: the prerelease lower bound is what makes npm's default semver include `0.2.2-rc.3`. The current `0.2.3` prerelease line (`0.2.3-alpha.4`) is not matched by that arm; declare the corresponding `>=0.2.3-0 <0.3.0-0` arm too, as the recipe does. A bare `^0.2.2` excludes prereleases and is not enough.
+- `engines.dsh` or an `@deepseek-ai/dsh*` peer range is declared. For the `0.2.2` prerelease line, prefer `>=0.2.2-0 <0.3.0`: the prerelease lower bound is what makes npm's default semver include `0.2.2-rc.3`. The current `0.3.0` prerelease line (`0.3.0-rc.1`) is not matched by that arm; declare the corresponding `>=0.2.3-0 <0.3.0-0` and `>=0.3.0-0 <0.4.0-0` arms too, as the recipe does. A bare `^0.2.2` excludes prereleases and is not enough.
 - `dsh.capabilities` lists every host surface the plugin touches (see below).
 - `dsh.labels` is declared when the plugin modifies prompts, runs red-team
   workloads, adds a model provider, exposes remote access, or mirrors another

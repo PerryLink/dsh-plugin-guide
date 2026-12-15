@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.5.19] - 2026-12-15
+
+### Fixed
+
+- Audit follow-ups: docs baseline and version claims unified on DSH 0.3.0-rc.1/Cordis 4.2.0; peer range and compatibility docs aligned with the 0.3 line.
+
 ## [0.5.18] - 2026-12-13
 
 ### Changed

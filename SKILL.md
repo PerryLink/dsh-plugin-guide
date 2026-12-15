@@ -13,7 +13,7 @@ routes work to the tool that owns the verdict.
 Read `docs/levels.md` before answering a “which level / is this good?” question.
 Before a plugin is published, walk `docs/release-checklist.md`.
 It defines the three layers and the difference between a check and advice.
-The current host baseline is DSH `0.2.3-alpha.4` (2026-12-05); the historical
+The current host baseline is DSH `0.3.0-rc.1` (2026-12-12); the historical
 rc.3-line host notes that still apply (bundle updates, `Session.append`
 overloads, window regions) are in `docs/rc3-notes.md`.
 
