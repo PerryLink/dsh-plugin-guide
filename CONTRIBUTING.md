@@ -13,8 +13,12 @@ belong in `dsh-standards` and `dsh-plugin-spec`.
 ## Pull requests
 
 - Keep the change focused; explain the user-visible effect.
-- Run `npm test` and `npm pack --dry-run` before pushing.
+- Run `npm ci`, `npm run check`, and `npm pack --dry-run` before pushing.
 - Update `CHANGELOG.md` when behavior, routing, or boundaries change.
+- A host-version update changes the baseline, README stamps, compatibility
+  list, and CI matrix together; attach the host tag and evidence.
+- Link current API facts to the upstream tag; do not hand-copy signatures into
+  this guide.
 - Do not add a checker or a second rule source to this package; link to
   `dsh-standards` or `dsh-plugin-spec` instead.
 - CI must be green; a maintainer reviews before merge.

@@ -7,13 +7,13 @@
 
 # dsh-plugin-guide
 
-Versión actual `0.5.19`.
+Versión actual `0.6.0`.
 
 **Haz la pregunta correcta antes de construir: aclara las capas ENTRY / FLOW / BOOST de un plugin DSH y deja el veredicto a la herramienta que ejecuta las comprobaciones.**
 
-La capa de guía para plugins de DSH: explica qué comprobar, por qué importa y a qué herramienta pertenece el veredicto; no certifica, no puntúa y no clasifica, solo enruta las comprobaciones a, `dsh-standards`.
+La capa de guía para plugins de DSH: explica qué comprobar, por qué importa y a qué herramienta pertenece el veredicto; no certifica, no puntúa y no clasifica, solo enruta las comprobaciones a `dsh-standards`.
 
-Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-rc.3` (2026-12-16).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -21,7 +21,7 @@ La capa de guía para plugins de DSH: explica qué comprobar, por qué importa y
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidad)
 [![npm](https://img.shields.io/npm/v/dsh-plugin-guide?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-plugin-guide)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-plugin-guide/verify.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-plugin-guide/actions/workflows/verify.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.22.3-339933?style=flat-square&labelColor=2B3245)](#compatibilidad)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-plugin-guide?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-plugin-guide/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-plugin-guide?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-plugin-guide)
@@ -37,7 +37,9 @@ dsh plugin --profile web add dsh-plugin-guide
 
 ## Qué es
 
-, `dsh-plugin-guide` es la **capa de guía** para plugins de DSH: explica qué comprobar, por qué importa y a qué herramienta pertenece el veredicto. Al instalarse registra una skill de agente que se carga bajo demanda y cuyo cuerpo es `SKILL.md`; las referencias relativas de ese cuerpo (`./docs/...`) se resuelven dentro del paquete mediante un `resourceBase` de tipo directorio. No certifica, no puntúa y no clasifica: las comprobaciones están en `dsh-standards`, el texto de las reglas en `dsh-plugin-spec` y la construcción/andamiaje en `dsh-primer`.
+`dsh-plugin-guide` es la **capa de guía** para plugins de DSH: explica qué comprobar, por qué importa y a qué herramienta pertenece el veredicto. Al instalarse registra una skill de agente que se carga bajo demanda y cuyo cuerpo es `SKILL.md`; las referencias relativas de ese cuerpo (`./docs/...`) se resuelven dentro del paquete mediante un `resourceBase` de tipo directorio. No certifica, no puntúa y no clasifica: las comprobaciones están en `dsh-standards`, el texto de las reglas en `dsh-plugin-spec` y la construcción/andamiaje en `dsh-primer`.
+
+Las firmas actuales de la API y los detalles de implementación pertenecen a la skill `dsh-doc` de primera parte de DSH y a la documentación instalada; esta guía cubre la evidencia de calidad, los cambios entre versiones del host y las preguntas de composición.
 
 | Paquete | Rol |
 |---|---|
@@ -95,6 +97,7 @@ dsh plugin --profile web add dsh-plugin-guide
 ## Capacidades clave
 
 - **Mapa de tres capas** — ENTRY pregunta «¿se puede reconocer, instalar y arrancar?», FLOW pregunta «¿puede el usuario instalarlo, configurarlo, usarlo, actualizarlo y desinstalarlo?» y BOOST pregunta «¿usa bien Cordis?». Tres pistas, no tres notas; juntas no suman una puntuación ni un certificado.
+- **Cambios del host y formas** — una página para los cambios de plugins de la línea actual `0.3.0-rc.3` / Cordis `4.2.1`, más formas de extensión (skill, preset, client, MCP) y calidad de composición; los detalles actuales de la API siguen en la skill `dsh-doc` de primera parte.
 - **Enrutado de comprobaciones** — este paquete solo explica y enruta: las comprobaciones de conformidad van a `dsh-standards`, el texto de reglas está en `dsh-plugin-spec` y construir un plugin es cosa de `dsh-primer` (la antigua CLI `dsh-plugin-dev` vive allí, no aquí).
 - **Reglas de evidencia** — `static` ≠ `runtime`, `recognized` ≠ `pass`, `not-run` ≠ `pass`; un PASS necesita comando, artefacto, entorno y fecha; si falta algo, se escribe `not-run`, `not-measured` o `incomplete`.
 - **Skill bajo demanda** — `index.js` lee `SKILL.md`, quita el frontmatter YAML y lo registra con `source: bundled` y un `resourceBase` de directorio; la skill entra en el contexto solo cuando se pide, así que no añade prefijo residente.
@@ -191,7 +194,7 @@ No. Registra exactamente una skill en el servicio `skills` (nombre `dsh-plugin-g
 <details>
 <summary>¿Dónde están realmente el comprobador y el texto de las reglas?</summary>
 
-El comprobador y la auditoría de tres capas están en [`dsh-standards`](https://www.npmjs.com/package/dsh-standards) (`npx dsh-standards`, `npx -p dsh-standards dsh-levels`); el texto de las reglas está en [`dsh-plugin-spec`](https://github.com/PerryLink/dsh-plugin-spec). El marcador `dsh.standards` del `package.json` de este paquete sigue en entry/flow = `not-run`, boost = `not-measured`, `evidence: null`: eso significa «sin medir», no «aprobado».
+El comprobador y la auditoría de tres capas están en [`dsh-standards`](https://www.npmjs.com/package/dsh-standards) (`npx dsh-standards`, `npx -p dsh-standards dsh-levels`); el texto de las reglas está en [`dsh-plugin-spec`](https://github.com/PerryLink/dsh-plugin-spec). El `dsh.standards` del `package.json` de este paquete ahora declara entry = `recognized` (comprobación estática, `evidence: true`), flow = `not-run` y boost = `not-measured`: es una declaración de su autocomprobación, no una certificación independiente ni un runtime aprobado.
 
 </details>
 
@@ -206,7 +209,7 @@ El comprobador y la auditoría de tres capas están en [`dsh-standards`](https:/
 
 ## Permisos y datos
 
-- **Permisos**: `package.json#dshWorkshop.permissions` declara solo `filesystem:read`. En `apply()` el plugin lee el `SKILL.md` empaquetado, y las referencias relativas del cuerpo se resuelven en el `docs/` del paquete mediante el `resourceBase` de directorio.
+- **Permisos**: `package.json#dshWorkshop.permissions` declara solo `filesystem:read`; la extensión estándar `dsh.capabilities` es `["fs:read"]`. En `apply()` el plugin lee el `SKILL.md` empaquetado, y las referencias relativas del cuerpo se resuelven en el `docs/` del paquete mediante el `resourceBase` de directorio.
 - **Datos**: no se escribe en el workspace ni fuera del perfil; no se añade telemetría, analítica, publicidad ni cuenta alojada, y no se envían datos a PerryLink (ver [PRIVACY.md](PRIVACY.md)). El almacenamiento de sesiones y logs del host y su retención los controla el host.
 - **Desinstalación**: quitar el paquete borra solo su código, no los logs del host, los archivos del workspace ni los documentos que ya hayas producido.
 
@@ -215,9 +218,9 @@ El comprobador y la auditoría de tres capas están en [`dsh-standards`](https:/
 - **La guía no produce veredicto.** No tiene capacidad de juez: no puede marcar un plugin como aprobado ni como suspenso; el veredicto solo sale de un resultado que `dsh-standards` haya ejecutado de verdad.
 - **El runtime de FLOW sigue siendo un borrador.** `dsh-flow-collect` genera evidencia `dsh-flow-evidence/2` y cubre los journeys de runtime J1/J2/J4/J6; J3/J5/J7/J8 siguen static o blocked (algunos solo llegan a nivel fixture) y el renderizado en navegador no tiene sonda; por eso «solo se ejecutaron unos pocos journeys» debe escribirse como `not-run` (ver [docs/flow.md](docs/flow.md)).
 - **Los ejemplos medidos de BOOST son fixtures o capturas sintéticas.** No son líneas base de producción; LEV-3, LEV-6 y LEV-7 tienen la evidencia más fuerte, el resto solo fixtures de nivel loader/contexto; sin evidencia el estado es `not-measured` (ver [docs/boost.md](docs/boost.md)).
-- **Las reglas siguen al host.** La línea base actual es DSH `0.3.0-rc.1` (verificada el 2026-12-12, tag `dsh-v0.3.0-rc.1`) / Cordis `4.2.0`; la línea base anterior era DSH `0.2.2-rc.3` / Cordis `4.1.0` (2026-11-14, con una verificación separada de `0.2.2-rc.4` registrada el 2026-11-18), y la anterior del 2026-11-04 era DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2`; `ctx.menus` desapareció en `0.2.2-alpha.3`; desde `0.2.1-alpha.4` el `engines.dsh` declarado decide solo el corredor de versiones (ver [docs/levels.md](docs/levels.md)).
-- **El marcador `dsh.standards` no es una nota.** En `package.json`, entry/flow = `not-run`, boost = `not-measured`, `evidence: null`: solo un marcador.
-- **0.3.x se queda con la forma antigua.** 0.3.x es una línea obsoleta; la capacidad de construcción/andamiaje está ahora en `dsh-primer` y este paquete no incluye CLI.
+- **Las reglas siguen al host.** La línea base actual es DSH `0.3.0-rc.3` (verificada el 2026-12-16, tag `dsh-v0.3.0-rc.3`) / Cordis `4.2.1`; la línea base anterior era DSH `0.3.0-rc.1` / Cordis `4.2.0` (2026-12-12), antes DSH `0.2.2-rc.3` / Cordis `4.1.0` (2026-11-14, con una verificación separada de `0.2.2-rc.4` registrada el 2026-11-18), y la anterior del 2026-11-04 era DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2`; `ctx.menus` desapareció en `0.2.2-alpha.3`; desde `0.2.1-alpha.4` el `engines.dsh` declarado decide solo el corredor de versiones (ver [docs/levels.md](docs/levels.md)).
+- **La declaración `dsh.standards` no es una nota.** En `package.json`, entry = `recognized` (estática, con evidencia), flow = `not-run`, boost = `not-measured`; la CI vuelve a ejecutar la comprobación ENTRY en cada push.
+- **La línea 0.3.x de la guía se queda con la forma antigua.** La guía 0.3.x es una línea obsoleta; la capacidad de construcción/andamiaje está ahora en `dsh-primer` y este paquete no incluye CLI.
 
 ## Interoperabilidad con otros plugins DSH
 
@@ -231,14 +234,14 @@ Este plugin **no interfiere** con otros plugins:
 - **Sin mutación global.** No parchea prototipos, no reescribe `process.env` y no sustituye el dispatcher fetch global.
 - **El registro es un efecto.** `ctx.effect(() => ctx.skills.register(...))`: parar o recargar en caliente retira la contribución.
 
-Línea base: DSH `0.3.0-rc.1` / Cordis `4.2.0` (según [docs/levels.md](docs/levels.md), 2026-12-12; los registros rc.3/rc.4 y alpha.3 se conservan como histórico).
+Línea base: DSH `0.3.0-rc.3` / Cordis `4.2.1` (según [docs/levels.md](docs/levels.md), 2026-12-16; los registros 0.2.2-rc.3/rc.4 y alpha.3 se conservan como histórico).
 
 ## Compatibilidad
 
 | Superficie | Estado |
 |---|---|
-| Harness | `dsh-v0.3.0-rc.1` (2026-12-12, línea base actual); `engines.dsh` = `>=0.2.2-0 <0.4.0-0` (desde `0.2.1-alpha.4`, `engines.dsh` decide solo; el límite inferior `-0` admite las prereleases de ambas líneas probadas: `0.2.2-rc.5` y `0.3.0-rc.1`). Cordis de la línea base actual `4.2.0`; histórico: `dsh-v0.2.2-rc.4` (verificado el 2026-11-18), `dsh-v0.2.2-rc.3` (línea base del 2026-11-14, Cordis `4.1.0`). |
-| Node | el `engines.node` de este paquete es `^24.22.3 || >=26.13.1`, el mismo mínimo que exige el host `0.3.0-rc.1`. |
+| Harness | `dsh-v0.3.0-rc.3` (2026-12-16, línea base actual); `engines.dsh` = `>=0.2.2-0 <0.4.0-0` (desde `0.2.1-alpha.4`, `engines.dsh` decide solo; el host usa `includePrerelease`; CI cubre `0.2.2-rc.5`, `0.2.3-alpha.4`, `0.3.0-rc.2` y `0.3.0-rc.3`). Cordis de la línea base actual `4.2.1`; histórico: `dsh-v0.2.2-rc.4` (verificado el 2026-11-18), `dsh-v0.2.2-rc.3` (línea base del 2026-11-14, Cordis `4.1.0`). |
+| Node | el `engines.node` de este paquete es `^24.22.3 || >=26.13.1`, el mismo mínimo que exige el host `0.3.0-rc.3`. |
 | Plataformas | Donde corra DSH (skill de texto plano; sin mitad de navegador, sin extensión nativa) |
 | Modelo | Sin llamadas al modelo: el host inyecta el texto de la skill en el contexto, así que no hace falta capacidad de modelo adicional |
 
@@ -249,18 +252,20 @@ Línea base: DSH `0.3.0-rc.1` / Cordis `4.2.0` (según [docs/levels.md](docs/lev
 - [dsh-standards](https://www.npmjs.com/package/dsh-standards) (el comprobador y la auditoría de tres capas `dsh-levels`)
 - [dsh-plugin-spec](https://github.com/PerryLink/dsh-plugin-spec) (el texto de reglas de bajo nivel y la fuente de las cláusulas)
 - [dsh-primer](https://github.com/PerryLink/dsh-primer) (la skill y CLI heredadas de construcción/andamiaje)
-- Documentos del repositorio: [las tres capas](docs/levels.md) · [ENTRY](docs/entry.md) · [FLOW](docs/flow.md) · [BOOST](docs/boost.md) · [notas del host rc3](docs/rc3-notes.md)
+- Documentos del repositorio: [las tres capas](docs/levels.md) · [ENTRY](docs/entry.md) · [FLOW](docs/flow.md) · [BOOST](docs/boost.md) · [cambios del host](docs/host-delta.md) · [formas de extensión](docs/forms.md) · [composición](docs/composition.md) · [notas del host 0.2.2-rc.3](docs/rc3-notes.md) · [índice de rutas](docs/routes.json)
 - Gobernanza del repositorio: [CHANGELOG](CHANGELOG.md) · [STANDARDS.md](STANDARDS.md) · [CONTRIBUTING](CONTRIBUTING.md)
 
 ## Desarrollo
 
 ```sh
-npm test                                # node --test tests/*.test.mjs
+npm ci
+npm test
+npm run check                           # pruebas + sincronización de versión/documentos
 npm run test:pack                       # npm pack --dry-run
 python scripts/gen-readme-assets.py     # regenera los SVG hero claro/oscuro de docs/assets (Python + Pillow)
 ```
 
-Sin paso de compilación: `index.js` es el artefacto publicado. La CI es [.github/workflows/verify.yml](.github/workflows/verify.yml) (matriz de Node 22 y 24 que ejecuta las pruebas unitarias y `npm pack --dry-run`). Las imágenes del README se generan de forma programática con [scripts/gen-readme-assets.py](scripts/gen-readme-assets.py); volver a ejecutarlo es idempotente y sobrescribe en el sitio.
+Sin paso de compilación: `index.js` es el artefacto publicado. La CI es [.github/workflows/verify.yml](.github/workflows/verify.yml): en Node 24 ejecuta las pruebas unitarias, la comprobación de versión/documentos, la autoauditoría de `dsh-standards`, una matriz de compatibilidad de cuatro hosts (el host actual arranca un perfil headless y resuelve la skill) y `npm pack --dry-run`. Las imágenes del README se generan de forma programática con [scripts/gen-readme-assets.py](scripts/gen-readme-assets.py); volver a ejecutarlo es idempotente y sobrescribe en el sitio.
 
 | Ruta | Función |
 |---|---|
@@ -269,7 +274,9 @@ Sin paso de compilación: `index.js` es el artefacto publicado. La CI es [.githu
 | `docs/` | El mapa de tres capas y las guías ENTRY/FLOW/BOOST que referencia el cuerpo |
 | `locale/` | Metadatos de presentación zh/en de la skill (`meta.title`, `meta.description`) |
 | `cordis.patch.yml` | La capa de patch del bundle; solo `insert`a su propia fila |
-| `tests/` | `node --test`: análisis del frontmatter y registro de la skill |
+| `tests/` | `node --test`: consistencia de documentos/versión/enlaces y registro de la skill |
+| `tests/compat-smoke/` | Sonda solo para CI: resuelve esta skill en un host real |
+| `scripts/check-version-sync.mjs` · `scripts/check-smoke-result.mjs` | Puerta de versión/documentos y validación del smoke de compatibilidad |
 | `scripts/gen-readme-assets.py` | Generación programática de imágenes (Python + Pillow) |
 | `STANDARDS.md` · `NOTICE.md` · `PRIVACY.md` | Estado de estándares, NOTICE y declaración de privacidad |
 

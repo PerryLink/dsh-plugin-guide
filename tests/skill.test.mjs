@@ -1,8 +1,9 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, existsSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { readFileSync, existsSync, readdirSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import semver from 'semver'
 import { apply, splitFrontmatter } from '../index.js'
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
@@ -21,18 +22,28 @@ function baselineOf() {
   return match[1]
 }
 
-test('package is a 0.5.x guide, not the old CLI', () => {
+test('package is a guide bundle, not the old CLI', () => {
   assert.equal(pkg.name, 'dsh-plugin-guide')
-  assert.match(pkg.version, /^0\.5\./)
+  assert.ok(semver.valid(pkg.version), 'package.json must carry an exact SemVer version')
+  assert.match(pkg.version, /^0\.6\./)
   assert.equal(pkg.bin, undefined)
   assert.equal(pkg.dependencies, undefined)
+  assert.equal(pkg.dsh.standards.entry.status, 'recognized')
+  assert.equal(pkg.dsh.standards.entry.evidence, true)
+  assert.equal(pkg.dsh.standards.flow.status, 'not-run')
+  assert.equal(pkg.dsh.standards.boost.status, 'not-measured')
 })
 
 test('SKILL.md has the guide identity and routes to docs', () => {
   const text = readFileSync(join(root, 'SKILL.md'), 'utf8')
   const { description, body } = splitFrontmatter(text)
   assert.match(description ?? '', /ENTRY.*FLOW.*BOOST/s)
+  assert.match(description ?? '', /upgrad|host-version/i)
   assert.match(body, /docs\/levels\.md/)
+  assert.match(body, /docs\/host-delta\.md/)
+  assert.match(body, /docs\/forms\.md/)
+  assert.match(body, /docs\/composition\.md/)
+  assert.match(body, /dsh-doc/)
   assert.match(body, /dsh-standards/)
   assert.match(body, /dsh-primer/)
 })
@@ -65,8 +76,9 @@ test('README current-version lines match package.json', () => {
 test('README, SKILL, docs, and package share one host baseline', () => {
   const baseline = baselineOf()
   const levels = read('docs/levels.md')
-  assert.match(levels, /Cordis `4\.2\.0-alpha\.3`/, 'the baseline records the Cordis line the host ships')
-  assert.match(levels, /0\.2\.2-rc\.3/, 'the previous rc.3 baseline stays as history')
+  assert.match(levels, /Cordis `4\.2\.1`/, 'the current baseline records the Cordis line the host ships')
+  assert.match(levels, /Cordis `4\.2\.0`/, 'the previous rc.1 Cordis baseline stays as history')
+  assert.match(levels, /0\.2\.2-rc\.3/, 'the older rc.3 baseline stays as history')
   assert.match(levels, /0\.2\.2-alpha\.3/, 'the older alpha.3 baseline stays as history')
 
   const skill = read('SKILL.md')
@@ -88,6 +100,40 @@ test('README, SKILL, docs, and package share one host baseline', () => {
 
   assert.ok(pkg.dshWorkshop.compatibility.dshVersions.includes(baseline), 'dshVersions must include the current baseline')
   assert.ok(pkg.dshWorkshop.compatibility.dshVersions.includes('0.2.2-rc.3'), 'dshVersions keeps the historical rc.3 entry')
+
+  const workflow = read('.github/workflows/verify.yml')
+  assert.match(workflow, new RegExp(`'${escapeRegExp(baseline)}'`), 'CI must exercise the current baseline')
+  assert.match(workflow, /'0\.3\.0-rc\.2'/, 'CI must keep the preceding rc line in the compatibility matrix')
+  assert.match(workflow, /dsh-standards@1\.7\.0/, 'CI self-audit must pin the documented checker')
+
+  const nodeFloor = /^\^?(\d+\.\d+\.\d+)/u.exec(pkg.engines.node)?.[1]
+  assert.ok(nodeFloor, 'engines.node must start with a supported floor')
+  for (const file of READMES) {
+    assert.ok(
+      read(file).includes(`node-%3E%3D${nodeFloor}`),
+      `${file} must carry the Node floor from package.json`,
+    )
+  }
+})
+
+test('documented host ranges use the host includePrerelease matcher', () => {
+  assert.ok(semver.satisfies('0.2.2-rc.5', pkg.engines.dsh, { includePrerelease: true }))
+  assert.ok(semver.satisfies('0.2.3-alpha.4', pkg.engines.dsh, { includePrerelease: true }))
+  assert.ok(semver.satisfies('0.3.0-rc.2', pkg.engines.dsh, { includePrerelease: true }))
+  assert.ok(semver.satisfies('0.3.0-rc.3', pkg.engines.dsh, { includePrerelease: true }))
+
+  // The guide used to teach a three-arm workaround. Under the host matcher,
+  // the lower bound is what admits prereleases, while npm's default matcher
+  // excludes them from this range.
+  assert.equal(semver.satisfies('0.3.0-rc.3', '>=0.2.2-0 <0.3.0'), false)
+  assert.equal(semver.satisfies('0.3.0-rc.3', '>=0.2.2-0 <0.3.0', { includePrerelease: true }), true)
+  assert.equal(semver.satisfies('0.3.0', '>=0.2.2-0 <0.3.0', { includePrerelease: true }), false)
+
+  for (const file of ['docs/entry.md', 'docs/recipes.md', 'docs/release-checklist.md', 'docs/rules.md']) {
+    const text = read(file)
+    assert.doesNotMatch(text, />=0\.2\.2-0 <0\.3\.0 \|\| >=0\.2\.3-0/u, `${file} must not teach the old three-arm range`)
+    assert.match(text, />=0\.2\.2-0 <0\.4\.0-0/u, `${file} must show the one-range example`)
+  }
 })
 
 test('the tool recipe uses the current ToolDefinition shape', () => {
@@ -108,13 +154,15 @@ test('the tool recipe uses the current ToolDefinition shape', () => {
 
 test('release docs keep the pinned checker and historical host notes', () => {
   const checklist = read('docs/release-checklist.md')
-  assert.match(checklist, /"dsh": ">=0\.2\.2-0 <0\.3\.0 \|\| >=0\.2\.3-0 <0\.3\.0-0 \|\| >=0\.3\.0-0 <0\.4\.0-0"/)
-  assert.match(checklist, /dsh-standards@1\.6\.12/)
-  assert.doesNotMatch(checklist, /dsh-standards@1\.6\.11/)
+  assert.match(checklist, /"dsh": ">=0\.2\.2-0 <0\.4\.0-0"/)
+  assert.match(checklist, /dsh-standards@1\.7\.0/)
+  assert.doesNotMatch(checklist, /dsh-standards@1\.6\.12/)
   assert.match(checklist, /C-2 is judged only when the host version is known/)
 
   const entry = read('docs/entry.md')
   assert.match(entry, /16 \*\*reserved\*\*/)
+  assert.match(entry, /sessions:write/)
+  assert.match(entry, /includePrerelease/)
   assert.match(entry, /31-DS-C/)
 
   const flow = read('docs/flow.md')
@@ -128,12 +176,67 @@ test('release docs keep the pinned checker and historical host notes', () => {
   for (const id of ['plugin-update-method', 'session-append-overloads', 'window-drag-regions']) {
     assert.match(notes, new RegExp(id), `rc3-notes must index ${id}`)
   }
+
+  const hostDelta = read('docs/host-delta.md')
+  assert.match(hostDelta, /0\.3\.0-rc\.3/)
+  assert.match(hostDelta, /Cordis `4\.2\.1`/)
+  for (const token of ['preset-chat', 'offerSkill', 'timeoutMs', 'config.allow']) {
+    assert.match(hostDelta, new RegExp(token.replace('.', '\\.')), `host-delta must cover ${token}`)
+  }
+  assert.ok(existsSync(join(root, 'docs', 'forms.md')), 'missing docs/forms.md')
+  assert.ok(existsSync(join(root, 'docs', 'composition.md')), 'missing docs/composition.md')
+
+  const smoke = read('tests/compat-smoke/index.js')
+  assert.match(smoke, /ctx\.skills\.get\('dsh-plugin-guide'\)/)
+})
+
+test('checker pins agree across the guide and CI', () => {
+  const workflow = read('.github/workflows/verify.yml')
+  const pin = /dsh-standards@(\d+\.\d+\.\d+)/u.exec(workflow)?.[1]
+  assert.ok(pin, 'verify.yml must pin a published dsh-standards version')
+
+  for (const file of ['docs/rules.md', 'docs/release-checklist.md']) {
+    const pins = [...read(file).matchAll(/dsh-standards@(\d+\.\d+\.\d+)/gu)].map(match => match[1])
+    assert.ok(pins.length > 0, `${file} must carry a pinned checker command`)
+    for (const value of pins) {
+      assert.equal(value, pin, `${file} must agree with the checker pin in CI`)
+    }
+  }
+
+  assert.match(
+    read('docs/recipes.md'),
+    new RegExp(`checker \\(\`${escapeRegExp(pin)}\`\\)`, 'u'),
+    'docs/recipes must name the pinned checker',
+  )
 })
 
 test('package.json files[] only lists files that exist', () => {
   for (const entry of pkg.files) {
     if (entry.includes('*')) continue
     assert.ok(existsSync(join(root, entry)), `package.json files entry does not exist: ${entry}`)
+  }
+})
+
+test('relative Markdown links resolve inside the package', () => {
+  const files = [
+    ...READMES,
+    'SKILL.md',
+    ...readdirSync(join(root, 'docs')).filter(file => file.endsWith('.md')).map(file => `docs/${file}`),
+  ]
+  const targets = /\]\(([^)]+)\)/gu
+  const linkable = /\.(?:md|json|ya?ml|js|mjs|gif|png|jpe?g|webp|svg)$/iu
+  for (const file of files) {
+    const text = read(file)
+    for (const match of text.matchAll(targets)) {
+      const raw = match[1].trim()
+      if (!raw || raw.startsWith('<') || raw.startsWith('#') || /^[a-z][a-z0-9+.-]*:/iu.test(raw)) continue
+      const target = raw.split('#')[0].split('?')[0]
+      if (!target || target.startsWith('/') || !linkable.test(target)) continue
+      assert.ok(
+        existsSync(resolve(root, dirname(file), target)),
+        `${file} links to a missing local file: ${raw}`,
+      )
+    }
   }
 })
 

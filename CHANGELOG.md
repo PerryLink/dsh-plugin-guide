@@ -2,6 +2,84 @@
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-16
+
+### Added
+
+- `docs/host-delta.md`: the version/upgrade axis for plugin authors. The current
+  baseline is DSH `0.3.0-rc.3` / Cordis `4.2.1`; the page covers the rc.3
+  plugin-facing changes (Chat preset tool allowlist, Computer Use default,
+  `computer-use` skill collision, `tool-registry-native.config.allow`, blocking
+  `ctx.userQuestions.ask({ timeoutMs })`), the earlier 0.3.0 deltas, and the
+  inherited 0.2.3 tool-registry, client/React 19, preset, session-data, and Node
+  changes.
+- `docs/forms.md`: quality evidence for host plugins, patch-only bundles, skills,
+  Agent presets, client UI, MCP, and LLM adapters.
+- `docs/composition.md`: suite-level checks for patch replacement, preset
+  revisions, service realms, name collisions, tool surfaces, and coexistence.
+- `docs/boost.md`: Cordis 4.2 kernel review questions for scope ownership,
+  least-authority extension points, session truth, loader/HMR, and the client
+  boundary.
+- A real-host compatibility smoke: `tests/compat-smoke` resolves the guide
+  through `ctx.skills.list()` / `ctx.skills.get()` after a headless boot. CI’s
+  compatibility matrix now includes `0.3.0-rc.2` and `0.3.0-rc.3`, and the
+  current host runs the runtime probe.
+- CI runs `dsh-standards@1.7.0` against this package itself (`self-audit`), so
+  the guide’s manifest and declarations are checked by the same ENTRY contract
+  it routes users to.
+- `semver` test coverage for the host’s `includePrerelease: true` matcher, the
+  Node badge, the CI host matrix, and the current baseline.
+- A local Markdown link check keeps README and docs references from rotting.
+- `docs/routes.json`: a machine-readable topic map covering every `docs/*.md`
+  page, with tests for completeness, unique routes, and reachability from the
+  skill or the levels map.
+- The package's `dsh.standards` declaration now records the self-audit:
+  `entry: recognized` with evidence, while `flow` stays `not-run` and `boost`
+  stays `not-measured`. This mirrors the static ENTRY result and does not claim
+  runtime or a pass.
+
+### Changed
+
+- Host baseline moved from `0.3.0-rc.1` / Cordis `4.2.0` to `0.3.0-rc.3` /
+  Cordis `4.2.1`; all five READMEs, `SKILL.md`, `docs/levels.md`, rules, recipes,
+  and the release checklist follow the new baseline.
+- Checker pin moved to `dsh-standards@1.7.0`; `sessions:write` is documented as
+  the sixteenth judged capability, with the `session.append(` trigger.
+- `engines.dsh` guidance is now one range (`>=0.2.2-0 <0.4.0-0`). DSH evaluates
+  ranges with `includePrerelease: true`; the old three-arm explanation and the
+  claim that the 0.2.2 arm cannot match a 0.3.0 prerelease were wrong.
+- The package itself declares `dsh.capabilities: ["fs:read"]`, `dsh.labels: []`,
+  a single peer range, and the rc.2/rc.3 compatibility entries.
+- Repository instructions now describe the actual aggregate gate (`npm run
+  check`) and derive the release tag from `package.json`.
+
+### Fixed
+
+- Removed the stale Node `>=24.9` README badge; the current floor is
+  `^24.22.3 || >=26.13.1`.
+- Updated the README development sections: they now describe the Node 24
+  check job, the four-host compatibility matrix, the `dsh-standards`
+  self-audit, and the real-host skill probe instead of a Node 22/24 test-only
+  workflow.
+- Corrected checker pins, capability counts, version history, and stale release
+  metadata in the repository instructions.
+- Verify and publish workflows install dependencies before running the aggregate
+  check; the publish workflow also rejects a tag that disagrees with
+  `package.json#version`.
+- Checker pins (`docs/rules.md`, `docs/release-checklist.md`, and the CI
+  self-audit) are kept aligned by a test.
+
+### Verified
+
+- `npm test`: 15/15 pass; `npm run check`: green; `npm pack --dry-run`: 42 files.
+- `npx -y dsh-standards@1.7.0 check . --scope entry --entry-claim static --no-exec --host-version 0.3.0-rc.3`:
+  `DSH-ENTRY recognized`, no blocking or hygiene findings.
+- Composition install and `--dump-config` passed locally on `0.2.2-rc.5`,
+  `0.2.3-alpha.4`, and `0.3.0-rc.2` with the packed `0.6.0` tarball.
+- Local Linux runtime smoke on `@deepseek-ai/dsh@0.3.0-rc.3`: headless profile
+  boot resolved the guide through the real skills service and returned a
+  directory `resourceBase`.
+
 ## [0.5.19] - 2026-12-15
 
 ### Fixed

@@ -23,8 +23,18 @@ jobs:
           node-version: '24'
           # No registry-url: it would write a token .npmrc and pre-empt the
           # OIDC trusted-publishing exchange below.
-      - name: Test
-        run: npm test
+      - name: Install dependencies
+        run: npm ci
+      - name: Verify tag matches package version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "tag $GITHUB_REF_NAME does not match package version $version" >&2
+            exit 1
+          fi
+      - name: Check
+        run: npm run check
       - name: Skip an already-published version
         id: published
         run: |

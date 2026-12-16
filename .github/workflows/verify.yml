@@ -17,22 +17,37 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Install dependencies
+        run: npm ci
       - name: Check
         run: npm run check
       - name: Package dry-run
         run: npm pack --dry-run
 
-  # This repository has no compat.yml: the guide is documentation-only (it
-  # registers a skill), so the compatibility smoke is one packed tarball
-  # installed into a scratch DSH_HOME profile on each declared host line. Node
-  # 24 matches both the package's engines floor and the 0.2.3-alpha.4 host's.
+  self-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Static ENTRY self-check
+        run: >-
+          npx -y dsh-standards@1.7.0 check .
+          --scope entry --entry-claim static --no-exec
+          --host-version 0.3.0-rc.3
+
+  # This repository has no compat.yml: the guide is a bundle that registers one
+  # skill. Each job installs the packed tarball into a scratch DSH_HOME profile.
+  # The current host also boots the headless profile and resolves the skill
+  # through the real skills service; older hosts keep the composition smoke.
   compat:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        dsh: ['0.2.2-rc.5', '0.2.3-alpha.4']
+        dsh: ['0.2.2-rc.5', '0.2.3-alpha.4', '0.3.0-rc.2', '0.3.0-rc.3']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -72,6 +87,22 @@ jobs:
           export DSH_HOME="$RUNNER_TEMP/dsh-home"
           dsh --profile compat --dump-config > dump.txt
           grep -q 'dsh-plugin-guide' dump.txt
+      - name: Install the runtime smoke probe on the current host
+        if: matrix.dsh == '0.3.0-rc.3'
+        run: |
+          set -euo pipefail
+          export DSH_HOME="$RUNNER_TEMP/dsh-home"
+          dsh plugin --profile compat add "$GITHUB_WORKSPACE/tests/compat-smoke"
+      - name: Boot the current host and resolve the guide skill
+        if: matrix.dsh == '0.3.0-rc.3'
+        env:
+          GUIDE_SMOKE_OUT: ${{ runner.temp }}/guide-skill-smoke.json
+        run: |
+          set -euo pipefail
+          export DSH_HOME="$RUNNER_TEMP/dsh-home"
+          rm -f "$GUIDE_SMOKE_OUT"
+          dsh --profile compat --help > "$RUNNER_TEMP/host-boot.out" 2> "$RUNNER_TEMP/host-boot.err"
+          node scripts/check-smoke-result.mjs
       - name: Uninstall
         run: |
           set -euo pipefail

@@ -5,7 +5,7 @@
 
 Every block below was checked with the `dsh-standards` `40-checker`; the static
 report IDs are the ENTRY contract, and the release checklist pins the current
-checker (`1.6.12`). Pass `--host-version 0.3.0-rc.1` when you want C-2 judged
+checker (`1.7.0`). Pass `--host-version 0.3.0-rc.3` when you want C-2 judged
 against the current host — with no host version `C-2.1`/`C-2.2` are NA
 (compatibility not judged), not a pass. The package name
 `@acme/dsh-hello` is a placeholder — replace it everywhere, including the patch
@@ -31,11 +31,11 @@ a bundle row.
   },
   "files": ["index.js", "cordis.patch.yml"],
   "engines": {
-    "node": ">=24.9.0",
-    "dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0"
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": ">=0.2.2-0 <0.4.0-0"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0"
+    "@deepseek-ai/dsh": ">=0.2.2-0 <0.4.0-0"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh": { "optional": true }
@@ -58,7 +58,7 @@ a bundle row.
 | `engines.dsh` | the only declaration that decides compatibility alone; `workspace:` is a FAIL | `C-2.1`/`C-2.3` |
 | `license` | avoids the `C-1.5` WARN; SPDX string | `C-1.5` |
 | `dsh.bundle.patch` | the file a bundle layer composes; in-package relative path | `C-1.4` |
-| `dsh.capabilities` | declares the host surfaces you touch; closed set of 15 judged + 16 reserved (1.6.12) | `C-11.1` |
+| `dsh.capabilities` | declares the host surfaces you touch; closed set of 16 judged + 16 reserved (1.7.0; `sessions:write` is the newest judged ID) | `C-11.1` |
 | `dsh.labels` | declares high-risk categories; closed set of 5; `[]` is allowed | `C-13.1` |
 | `dsh.kind` | `plugin` gets L1; `bundle` gets G0–G3; a client is static-only | `DSC-14` |
 
@@ -76,10 +76,11 @@ Notes that come from the checker, not taste:
   `manifestVersion: 1`.
 - `engines.node` is **not** checked by the checker. Keep it for humans, but do
   not expect a check to fail without it.
-- `0.3.0-rc.1` is a prerelease of `0.3.0`, so the plain
-  `>=0.2.2-0 <0.3.0` arm does **not** match it. The sample declares
-  `>=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0`; narrow it to the line you actually
-  support.
+- The host uses `includePrerelease: true`, so the sample’s single
+  `>=0.2.2-0 <0.4.0-0` range admits the 0.2.2, 0.2.3, and 0.3.0 prerelease
+  lines. `>=0.2.2-0 <0.3.0` would admit the 0.3.0 prereleases but exclude the
+  final `0.3.0`; narrow the range to the lines you actually support. A bare
+  `^0.2.2` excludes 0.2.2 prereleases.
 
 <a id="entry-module"></a>
 ## The entry module
@@ -177,7 +178,7 @@ and a prebuilt browser bundle at `exports["./client"]`.
     "./client": "./lib/client.js"
   },
   "files": ["index.js", "lib", "cordis.patch.yml"],
-  "engines": { "dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0" },
+  "engines": { "dsh": ">=0.2.2-0 <0.4.0-0" },
   "dsh": {
     "manifestVersion": 1,
     "kind": "client",

@@ -1,0 +1,126 @@
+{
+  "schema": "dsh-plugin-guide/routes/1",
+  "description": "Machine-readable topic routes for dsh-plugin-guide. A route is a guide page, not a verdict.",
+  "routes": [
+    {
+      "id": "layers",
+      "title": "ENTRY / FLOW / BOOST map",
+      "path": "docs/levels.md",
+      "questions": [
+        "What are ENTRY, FLOW, and BOOST?",
+        "How do the three tracks differ?",
+        "Does a plugin get a level or a score?"
+      ]
+    },
+    {
+      "id": "entry",
+      "title": "ENTRY checks",
+      "path": "docs/entry.md",
+      "questions": [
+        "Why is my package not recognized?",
+        "What does C-2 require?",
+        "Which manifest fields and patch paths are required?"
+      ]
+    },
+    {
+      "id": "flow",
+      "title": "FLOW user journeys",
+      "path": "docs/flow.md",
+      "questions": [
+        "Which user journeys must I test?",
+        "How do I record dsh-flow-evidence/2?",
+        "What is not-run for FLOW?"
+      ]
+    },
+    {
+      "id": "boost",
+      "title": "BOOST practices and Cordis review",
+      "path": "docs/boost.md",
+      "questions": [
+        "What evidence does BOOST need?",
+        "How should I use Cordis 4.2 scopes, events, and ownership?",
+        "Is a BOOST practice a grade?"
+      ]
+    },
+    {
+      "id": "rules",
+      "title": "Report IDs to fixes",
+      "path": "docs/rules.md",
+      "questions": [
+        "What does DSC-11 require?",
+        "Which fix belongs to a report ID?",
+        "Where can I find the one-line fix for a FAIL?"
+      ]
+    },
+    {
+      "id": "recipes",
+      "title": "Copyable package shapes",
+      "path": "docs/recipes.md",
+      "questions": [
+        "What does a valid minimal package shape look like?",
+        "How do I register a tool correctly?",
+        "What is the client entry and root row?"
+      ]
+    },
+    {
+      "id": "security",
+      "title": "Security checklists and disclosure boundaries",
+      "path": "docs/security.md",
+      "questions": [
+        "What can a plugin read, write, or execute?",
+        "Is this package safe to install?",
+        "What must a market disclose?"
+      ]
+    },
+    {
+      "id": "release",
+      "title": "Pre-publication checklist",
+      "path": "docs/release-checklist.md",
+      "questions": [
+        "What should I check before publishing?",
+        "How do I run the static ENTRY check?",
+        "How do I smoke-test an install?"
+      ]
+    },
+    {
+      "id": "host-delta",
+      "title": "Host-version deltas",
+      "path": "docs/host-delta.md",
+      "questions": [
+        "What changed in DSH 0.3.0-rc.3?",
+        "Will my plugin still work after the host upgrade?",
+        "Did Cordis 4.2.1 change the plugin API?"
+      ]
+    },
+    {
+      "id": "forms",
+      "title": "Extension forms",
+      "path": "docs/forms.md",
+      "questions": [
+        "Should this be a skill, a preset, or a client plugin?",
+        "What evidence does an MCP bundle need?",
+        "How do I review a skill package?"
+      ]
+    },
+    {
+      "id": "composition",
+      "title": "Composition and coexistence",
+      "path": "docs/composition.md",
+      "questions": [
+        "My preset override lost rows; why?",
+        "Will my plugin still work with other packages?",
+        "How do I test a bundle beside siblings?"
+      ]
+    },
+    {
+      "id": "rc3-history",
+      "title": "Historical 0.2.2-rc.3 host notes",
+      "path": "docs/rc3-notes.md",
+      "questions": [
+        "What do the old 0.2.2-rc.3 notes say?",
+        "Where are the Session.append overloads documented?",
+        "What are the historical window-region notes?"
+      ]
+    }
+  ]
+}

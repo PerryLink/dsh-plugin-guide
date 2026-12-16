@@ -9,6 +9,12 @@ questions and are not comparable.
 The canonical text is
 [`33-DSH-BOOST`](https://github.com/PerryLink/dsh-standards/blob/main/33-DSH-BOOST%E5%8A%A0%E9%80%9F%E5%AE%9E%E8%B7%B5.md).
 
+The current host ships vendored Cordis `4.2.1` (DSH `0.3.0-rc.3`). The first-party
+[`dsh-doc` practices](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/preset/agent-preset/skills/dsh-doc/references/practices.md)
+and the generated [Cordis reference](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.3/docs/cordis-api)
+own API and implementation facts. The review questions below turn those facts
+into checks an author can run.
+
 ## The eight practices
 
 | ID | Practice | Evidence to look for |
@@ -22,9 +28,60 @@ The canonical text is
 | LEV-7 | bounded parallel / long work | independent calls are bounded-parallel; long work uses jobs; cancellation propagates |
 | LEV-8 | composition / evidence cards | bundle patches and presets express differences; each practice has a reproducible evidence card |
 
-Host API note for rc3: a wrapper or test double assigned to `Session['append']`
-must keep both the single-event and the array overload — see
-[rc3-notes.md](rc3-notes.md).
+Host API note for the historical `0.2.2-rc.3` line: a wrapper or test double
+assigned to `Session['append']` must keep both the single-event and the array
+overload — see [rc3-notes.md](rc3-notes.md).
+
+<a id="cordis-42-review-questions"></a>
+## Cordis 4.2 review questions
+
+These are questions to ask while reviewing a plugin, not a ninth LEV. They do
+not change the thirteen-field evidence card.
+
+- **Scope and ownership.** Does every registration have one owner, and does
+  unloading that owner remove it? `ctx` scope controls registrations and event
+  visibility; `ctx.isolate()` controls which service instance a subtree
+  resolves. A registration made on `agent.ctx` has two owners: remove it when
+  the Agent is disposed and keep its disposer in the plugin’s own effect too.
+  A preset service provider and its consumers must share one
+  `cordis:group` isolation realm; a service used by Host plugins belongs in the
+  Host composition.
+- **Least-authority extension point.** Is the plugin using the weakest
+  mechanism that delivers the result? `ctx.tools.restrict()` hides tools,
+  `ctx.tools.guard()` makes an order-independent denial, the tool pipeline’s
+  `pre-execute`/`execute`/`post-execute` points wrap a call, `tools/result`
+  observes the final outcome, and `system-prompt/assemble` replaces the whole
+  assembly. A prompt sentence that asks the model to ignore a tool is not a
+  policy. For a native root, `config.allow` filters declarations and calls.
+- **Session truth and projections.** Is model-visible state reconstructable
+  from committed session events? Do not append a new event type merely to hold
+  plugin state: `Session.append()` cannot set `ignorable`, and unknown events
+  can prevent a session from reopening. Derive state in a
+  `ctx.sessionProjections` unit with a pure, synchronous `apply`; bump the
+  state version when the fold changes. Do not poll `agent/status` or rescan
+  the whole log on every request.
+- **Extension-point contracts.** Does a waterfall listener call `next()` unless
+  it deliberately owns the decision? Does it spread the decision it received
+  so fields such as `startsRequestSeries` survive? Use the mode declared by the
+  event, not a convenient dispatcher. `emit` isolates listener errors and a
+  listener removed before its turn is skipped; do not depend on the old
+  snapshot or cancellation behavior.
+- **Loader and hot update.** Does a config edit behave as a remount, a
+  volatile update, or no change at all? A patch matched by `id` replaces the
+  complete config. Keep `!!js` only in configuration or `disabled` fields, and
+  make module scope side-effect free so HMR can dispose and re-apply the
+  plugin. A timer or watcher that survives reload is a defect, not a
+  convenience.
+- **Client boundary.** Does the Client use the host’s slots, theme tokens, and
+  locale instead of writing DOM outside its component, importing Host
+  implementation modules, or serving an iframe? A client bundle is a second
+  face of the package; test its build, activation, and disposal in the page,
+  not just its manifest.
+
+Official reference:
+[practices](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/preset/agent-preset/skills/dsh-doc/references/practices.md),
+[Loader patch dialect](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/preset/agent-preset/skills/dsh-doc/references/composition-reference.md),
+and [agent compositions](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/preset/agent-preset/skills/dsh-doc/references/compositions.md).
 
 ## Evidence, not a badge
 

@@ -7,13 +7,13 @@
 
 # dsh-plugin-guide
 
-वर्तमान संस्करण `0.5.19`।
+वर्तमान संस्करण `0.6.0`।
 
 **बनाने से पहले सही सवाल पूछें: किसी DSH प्लगइन की ENTRY / FLOW / BOOST परतें साफ़ करें, और निर्णय उसी टूल को दें जो वास्तव में जाँच चलाता है।**
 
 DSH प्लगइनों के लिए गाइड परत — बताती है क्या जाँचना है, क्यों मायने रखता है, और निर्णय किस टूल का है; यह खुद प्रमाणन, स्कोरिंग या रैंकिंग नहीं करती, बस जाँचें `dsh-standards` तक पहुँचाती है।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.3` (2026-12-16).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -21,7 +21,7 @@ DSH प्लगइनों के लिए गाइड परत — बत�
 [![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.2%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-plugin-guide?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-plugin-guide)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-plugin-guide/verify.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-plugin-guide/actions/workflows/verify.yml)
-[![Node](https://img.shields.io/badge/node-%3E%3D24.9-339933?style=flat-square&labelColor=2B3245)](#संगतता)
+[![Node](https://img.shields.io/badge/node-%3E%3D24.22.3-339933?style=flat-square&labelColor=2B3245)](#संगतता)
 
 [![Stars](https://img.shields.io/github/stars/PerryLink/dsh-plugin-guide?style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-plugin-guide/stargazers)
 [![npm downloads](https://img.shields.io/npm/dm/dsh-plugin-guide?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-plugin-guide)
@@ -38,6 +38,8 @@ dsh plugin --profile web add dsh-plugin-guide
 ## यह क्या है
 
 `dsh-plugin-guide` DSH प्लगइनों की **गाइड परत** है: यह बताती है क्या जाँचना है, क्यों मायने रखता है, और निर्णय किस टूल का है। इंस्टॉल होने पर यह माँगने पर लोड होने वाली एक एजेंट स्किल दर्ज करती है जिसका बॉडी `SKILL.md` है; उस बॉडी के सापेक्ष संदर्भ (`./docs/...`) डायरेक्टरी `resourceBase` के ज़रिए इसी पैकेज के अंदर हल होते हैं। यह प्रमाणन नहीं करती, स्कोर नहीं देती और रैंक नहीं करती: जाँचें `dsh-standards` में हैं, नियम-पाठ `dsh-plugin-spec` में, और बिल्ड/स्कैफ़ोल्ड `dsh-primer` का काम है।
+
+वर्तमान API हस्ताक्षर और कार्यान्वयन विवरण DSH की प्रथम-पक्ष `dsh-doc` skill तथा इंस्टॉल किए गए दस्तावेज़ की ज़िम्मेदारी हैं; यह गाइड गुणवत्ता-साक्ष्य, होस्ट-संस्करण परिवर्तन और संरचना के प्रश्नों को कवर करती है।
 
 | पैकेज | भूमिका |
 |---|---|
@@ -95,6 +97,7 @@ dsh plugin --profile web add dsh-plugin-guide
 ## मुख्य क्षमताएँ
 
 - **तीन-परत नक्शा** — ENTRY पूछती है «क्या इसे पहचाना, इंस्टॉल और शुरू किया जा सकता है?», FLOW पूछती है «क्या उपयोगकर्ता इसे इंस्टॉल, कॉन्फ़िगर, उपयोग, अपग्रेड और हटा सकता है?», और BOOST पूछती है «क्या यह Cordis का अच्छा उपयोग करता है?»। तीन पटरियाँ, तीन श्रेणियाँ नहीं; ये मिलकर स्कोर या प्रमाणपत्र नहीं बनतीं।
+- **होस्ट परिवर्तन और रूप** — वर्तमान `0.3.0-rc.3` / Cordis `4.2.1` पंक्ति के प्लगइन-संबंधी परिवर्तनों का पृष्ठ, साथ में एक्सटेंशन रूप (skill, preset, client, MCP) और संरचना गुणवत्ता; वर्तमान API विवरण प्रथम-पक्ष `dsh-doc` के पास ही रहते हैं।
 - **जाँच रूटिंग** — यह पैकेज केवल समझाता और भेजता है: अनुरूपता जाँचें `dsh-standards` को जाती हैं, नियम-पाठ `dsh-plugin-spec` में है, और प्लगइन बनाना `dsh-primer` का काम है (पुरानी `dsh-plugin-dev` CLI वहीं है, यहाँ नहीं)।
 - **साक्ष्य नियम** — `static` ≠ `runtime`, `recognized` ≠ `pass`, `not-run` ≠ `pass`; PASS के लिए कमांड, आर्टिफ़ैक्ट, वातावरण और तारीख चाहिए; कुछ भी छूटे तो `not-run`, `not-measured` या `incomplete` लिखें।
 - **माँगने पर स्किल** — `index.js` `SKILL.md` पढ़ता है, YAML frontmatter हटाता है, और `source: bundled` तथा डायरेक्टरी `resourceBase` के साथ दर्ज करता है; स्किल केवल माँगने पर संदर्भ में आती है, इसलिए कोई स्थायी प्रॉम्प्ट उपसर्ग नहीं जोड़ती।
@@ -191,7 +194,7 @@ npx -p dsh-standards dsh-levels ./my-plugin --format json
 <details>
 <summary>चेकर और नियम-पाठ वास्तव में कहाँ हैं?</summary>
 
-चेकर और तीन-परत ऑडिट [`dsh-standards`](https://www.npmjs.com/package/dsh-standards) में हैं (`npx dsh-standards`, `npx -p dsh-standards dsh-levels`); नियम-पाठ [`dsh-plugin-spec`](https://github.com/PerryLink/dsh-plugin-spec) में है। इस पैकेज के `package.json` में `dsh.standards` प्लेसहोल्डर अब भी entry/flow = `not-run`, boost = `not-measured`, `evidence: null` है — इसका अर्थ «मापा नहीं गया» है, «उत्तीर्ण» नहीं।
+चेकर और तीन-परत ऑडिट [`dsh-standards`](https://www.npmjs.com/package/dsh-standards) में हैं (`npx dsh-standards`, `npx -p dsh-standards dsh-levels`); नियम-पाठ [`dsh-plugin-spec`](https://github.com/PerryLink/dsh-plugin-spec) में है। इस पैकेज के `package.json` में `dsh.standards` अब entry = `recognized` (स्थिर जाँच, `evidence: true`), flow = `not-run`, और boost = `not-measured` घोषित करता है — यह इसकी स्व-जाँच की घोषणा है, स्वतंत्र प्रमाणन या runtime उत्तीर्णता नहीं।
 
 </details>
 
@@ -206,7 +209,7 @@ npx -p dsh-standards dsh-levels ./my-plugin --format json
 
 ## अनुमतियाँ और डेटा
 
-- **अनुमतियाँ**: `package.json#dshWorkshop.permissions` केवल `filesystem:read` घोषित करता है। `apply()` के समय प्लगइन पैकेज के अंदर का `SKILL.md` पढ़ता है, और बॉडी के सापेक्ष संदर्भ डायरेक्टरी `resourceBase` के ज़रिए पैकेज के `docs/` में हल होते हैं।
+- **अनुमतियाँ**: `package.json#dshWorkshop.permissions` केवल `filesystem:read` घोषित करता है; मानक एक्सटेंशन `dsh.capabilities` `["fs:read"]` है। `apply()` के समय प्लगइन पैकेज के अंदर का `SKILL.md` पढ़ता है, और बॉडी के सापेक्ष संदर्भ डायरेक्टरी `resourceBase` के ज़रिए पैकेज के `docs/` में हल होते हैं।
 - **डेटा**: workspace में या प्रोफ़ाइल के बाहर कुछ नहीं लिखा जाता; कोई टेलीमेट्री, एनालिटिक्स, विज्ञापन या होस्टेड खाता नहीं जोड़ा जाता, और PerryLink को कोई डेटा नहीं भेजा जाता (देखें [PRIVACY.md](PRIVACY.md))। होस्ट का सेशन/लॉग भंडारण और उसकी अवधि होस्ट नियंत्रित करता है।
 - **अनइंस्टॉल**: पैकेज हटाने से केवल उसका कोड हटता है, होस्ट लॉग, workspace फ़ाइलें या आपके बनाए दस्तावेज़ नहीं।
 
@@ -215,9 +218,9 @@ npx -p dsh-standards dsh-levels ./my-plugin --format json
 - **गाइड कोई निर्णय नहीं देती।** इसमें न्यायाधीश क्षमता नहीं है: यह किसी प्लगइन को न उत्तीर्ण बता सकती है न अनुत्तीर्ण; निर्णय केवल उस परिणाम से आता है जो `dsh-standards` ने वास्तव में चलाया हो।
 - **FLOW का runtime अभी मसौदा है।** `dsh-flow-collect` `dsh-flow-evidence/2` साक्ष्य बनाता है और runtime journeys J1/J2/J4/J6 को कवर करता है; J3/J5/J7/J8 अभी static या blocked हैं (कुछ केवल fixture-स्तर तक) और ब्राउज़र रेंडरिंग के लिए कोई प्रोब नहीं है — इसलिए «केवल कुछ journeys चले» को `not-run` लिखना चाहिए (देखें [docs/flow.md](docs/flow.md))।
 - **BOOST के मापे गए उदाहरण fixtures या सिंथेटिक कैप्चर हैं।** वे उत्पादन बेसलाइन नहीं हैं; LEV-3, LEV-6 और LEV-7 के पास सबसे मज़बूत साक्ष्य है, बाकी के पास केवल loader/context-स्तर fixtures; साक्ष्य न हो तो स्थिति `not-measured` है (देखें [docs/boost.md](docs/boost.md))।
-- **नियम होस्ट के साथ चलते हैं।** वर्तमान बेसलाइन DSH `0.3.0-rc.1` है (2026-12-12 को सत्यापित, tag `dsh-v0.3.0-rc.1`) / Cordis `4.2.0`; पिछली बेसलाइन DSH `0.2.2-rc.3` / Cordis `4.1.0` थी (2026-11-14, साथ में 2026-11-18 को दर्ज `0.2.2-rc.4` का अलग सत्यापन), और उससे पहले 2026-11-04 की बेसलाइन DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2` थी; `ctx.menus` `0.2.2-alpha.3` में हट चुका था; `0.2.1-alpha.4` से घोषित `engines.dsh` अकेले संस्करण कॉरिडोर तय करता है (देखें [docs/levels.md](docs/levels.md))।
-- **`dsh.standards` प्लेसहोल्डर स्कोर नहीं है।** `package.json` में entry/flow = `not-run`, boost = `not-measured`, `evidence: null` — केवल एक प्लेसहोल्डर।
-- **0.3.x पुराने रूप पर रुका है।** 0.3.x एक obsolete उत्पाद-लाइन है; बिल्ड/स्कैफ़ोल्ड क्षमता अब `dsh-primer` में है और यह पैकेज कोई CLI नहीं देता।
+- **नियम होस्ट के साथ चलते हैं।** वर्तमान बेसलाइन DSH `0.3.0-rc.3` है (2026-12-16 को सत्यापित, tag `dsh-v0.3.0-rc.3`) / Cordis `4.2.1`; पिछली बेसलाइन DSH `0.3.0-rc.1` / Cordis `4.2.0` थी (2026-12-12), उससे पहले DSH `0.2.2-rc.3` / Cordis `4.1.0` (2026-11-14, साथ में 2026-11-18 को दर्ज `0.2.2-rc.4` का अलग सत्यापन), और उससे पहले 2026-11-04 की बेसलाइन DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2` थी; `ctx.menus` `0.2.2-alpha.3` में हट चुका था; `0.2.1-alpha.4` से घोषित `engines.dsh` अकेले संस्करण कॉरिडोर तय करता है (देखें [docs/levels.md](docs/levels.md))।
+- **`dsh.standards` घोषणा स्कोर नहीं है।** `package.json` में entry = `recognized` (स्थिर, साक्ष्य सहित), flow = `not-run`, boost = `not-measured`; CI हर push पर ENTRY जाँच दोबारा चलाता है।
+- **गाइड की 0.3.x पंक्ति पुराने रूप पर रुकी है।** गाइड 0.3.x एक obsolete उत्पाद-लाइन है; बिल्ड/स्कैफ़ोल्ड क्षमता अब `dsh-primer` में है और यह पैकेज कोई CLI नहीं देता।
 
 ## अन्य DSH प्लगइनों के साथ इंटरऑपरेबिलिटी
 
@@ -231,14 +234,14 @@ npx -p dsh-standards dsh-levels ./my-plugin --format json
 - **कोई वैश्विक परिवर्तन नहीं।** प्रोटोटाइप पैच नहीं करता, `process.env` नहीं लिखता, वैश्विक fetch dispatcher नहीं बदलता।
 - **रजिस्ट्रेशन effect है।** `ctx.effect(() => ctx.skills.register(...))`: रोकने या हॉट-रीलोड पर योगदान हट जाता है।
 
-बेसलाइन: DSH `0.3.0-rc.1` / Cordis `4.2.0` ([docs/levels.md](docs/levels.md) के अनुसार, 2026-12-12; rc.3/rc.4 और alpha.3 के रिकॉर्ड ऐतिहासिक रूप में सुरक्षित हैं)।
+बेसलाइन: DSH `0.3.0-rc.3` / Cordis `4.2.1` ([docs/levels.md](docs/levels.md) के अनुसार, 2026-12-16; 0.2.2-rc.3/rc.4 और alpha.3 के रिकॉर्ड ऐतिहासिक रूप में सुरक्षित हैं)।
 
 ## संगतता
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `dsh-v0.3.0-rc.1` (2026-12-12, वर्तमान बेसलाइन); `engines.dsh` = `>=0.2.2-0 <0.4.0-0` (`0.2.1-alpha.4` से `engines.dsh` अकेले तय करता है; `-0` निचली सीमा दोनों परीक्षित पंक्तियों — `0.2.2-rc.5` और `0.3.0-rc.1` — के prerelease को स्वीकार करती है)। वर्तमान बेसलाइन का Cordis `4.2.0`; इतिहास: `dsh-v0.2.2-rc.4` (2026-11-18 को सत्यापित), `dsh-v0.2.2-rc.3` (2026-11-14 की बेसलाइन, Cordis `4.1.0`)। |
-| Node | इस पैकेज का `engines.node` `^24.22.3 || >=26.13.1` है, जो `0.3.0-rc.1` होस्ट की मांग के बराबर है। |
+| Harness | `dsh-v0.3.0-rc.3` (2026-12-16, वर्तमान बेसलाइन); `engines.dsh` = `>=0.2.2-0 <0.4.0-0` (`0.2.1-alpha.4` से `engines.dsh` अकेले तय करता है; होस्ट `includePrerelease` इस्तेमाल करता है; CI `0.2.2-rc.5`, `0.2.3-alpha.4`, `0.3.0-rc.2`, `0.3.0-rc.3` को कवर करता है)। वर्तमान बेसलाइन का Cordis `4.2.1`; इतिहास: `dsh-v0.2.2-rc.4` (2026-11-18 को सत्यापित), `dsh-v0.2.2-rc.3` (2026-11-14 की बेसलाइन, Cordis `4.1.0`)। |
+| Node | इस पैकेज का `engines.node` `^24.22.3 || >=26.13.1` है, जो `0.3.0-rc.3` होस्ट की मांग के बराबर है। |
 | प्लेटफ़ॉर्म | जहाँ DSH चले (सादा-पाठ स्किल; कोई ब्राउज़र आधा नहीं, कोई नेटिव एक्सटेंशन नहीं) |
 | मॉडल | कोई मॉडल कॉल नहीं: होस्ट स्किल पाठ को संदर्भ में डालता है, इसलिए अतिरिक्त मॉडल क्षमता नहीं चाहिए |
 
@@ -249,18 +252,20 @@ npx -p dsh-standards dsh-levels ./my-plugin --format json
 - [dsh-standards](https://www.npmjs.com/package/dsh-standards) (चेकर और `dsh-levels` तीन-परत ऑडिट)
 - [dsh-plugin-spec](https://github.com/PerryLink/dsh-plugin-spec) (निम्न-स्तरीय नियम-पाठ और धारा स्रोत)
 - [dsh-primer](https://github.com/PerryLink/dsh-primer) (पुरानी बिल्ड/स्कैफ़ोल्ड स्किल और CLI)
-- रेपो दस्तावेज़: [तीन परतें](docs/levels.md) · [ENTRY](docs/entry.md) · [FLOW](docs/flow.md) · [BOOST](docs/boost.md) · [rc3 होस्ट नोट्स](docs/rc3-notes.md)
+- रेपो दस्तावेज़: [तीन परतें](docs/levels.md) · [ENTRY](docs/entry.md) · [FLOW](docs/flow.md) · [BOOST](docs/boost.md) · [होस्ट परिवर्तन](docs/host-delta.md) · [एक्सटेंशन रूप](docs/forms.md) · [संरचना](docs/composition.md) · [0.2.2-rc.3 होस्ट नोट्स](docs/rc3-notes.md) · [रूट सूचकांक](docs/routes.json)
 - रेपो गवर्नेंस: [CHANGELOG](CHANGELOG.md) · [STANDARDS.md](STANDARDS.md) · [CONTRIBUTING](CONTRIBUTING.md)
 
 ## डेवलपमेंट
 
 ```sh
-npm test                                # node --test tests/*.test.mjs
+npm ci
+npm test
+npm run check                           # टेस्ट + संस्करण/दस्तावेज़ सिंक
 npm run test:pack                       # npm pack --dry-run
 python scripts/gen-readme-assets.py     # docs/assets में हल्के/गहरे hero SVG फिर बनाएँ (Python + Pillow)
 ```
 
-कोई बिल्ड चरण नहीं: `index.js` ही प्रकाशित आर्टिफ़ैक्ट है। CI है [.github/workflows/verify.yml](.github/workflows/verify.yml) (Node 22 और 24 मैट्रिक्स, यूनिट टेस्ट और `npm pack --dry-run`)। README की छवियाँ [scripts/gen-readme-assets.py](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनती हैं; दोबारा चलाना idempotent है और जगह पर ही अधिलेखित करता है।
+कोई बिल्ड चरण नहीं: `index.js` ही प्रकाशित आर्टिफ़ैक्ट है। CI है [.github/workflows/verify.yml](.github/workflows/verify.yml): Node 24 पर यूनिट टेस्ट, संस्करण/दस्तावेज़ जाँच, `dsh-standards` सेल्फ-ऑडिट, चार-होस्ट संगतता मैट्रिक्स (वर्तमान होस्ट एक headless प्रोफ़ाइल शुरू करके इस स्किल को हल करता है) और `npm pack --dry-run` चलता है। README की छवियाँ [scripts/gen-readme-assets.py](scripts/gen-readme-assets.py) से प्रोग्रामेटिक रूप से बनती हैं; दोबारा चलाना idempotent है और जगह पर ही अधिलेखित करता है।
 
 | पथ | उद्देश्य |
 |---|---|
@@ -269,7 +274,9 @@ python scripts/gen-readme-assets.py     # docs/assets में हल्के/
 | `docs/` | तीन-परत नक्शा और ENTRY/FLOW/BOOST गाइड, जिन्हें स्किल बॉडी संदर्भित करता है |
 | `locale/` | स्किल का zh/en प्रदर्शन मेटाडेटा (`meta.title`, `meta.description`) |
 | `cordis.patch.yml` | bundle पैच परत; केवल अपनी पंक्ति `insert` करती है |
-| `tests/` | `node --test`: स्किल frontmatter पार्सिंग और रजिस्ट्रेशन |
+| `tests/` | `node --test`: दस्तावेज़/संस्करण/लिंक संगति और स्किल रजिस्ट्रेशन |
+| `tests/compat-smoke/` | केवल CI जाँच: वास्तविक होस्ट में इस स्किल को हल करता है |
+| `scripts/check-version-sync.mjs` · `scripts/check-smoke-result.mjs` | संस्करण/दस्तावेज़ गेट और संगतता-smoke सत्यापन |
 | `scripts/gen-readme-assets.py` | प्रोग्रामेटिक छवि निर्माण (Python + Pillow) |
 | `STANDARDS.md` · `NOTICE.md` · `PRIVACY.md` | मानक स्थिति, NOTICE और गोपनीयता कथन |
 

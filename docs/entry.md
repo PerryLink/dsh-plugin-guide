@@ -7,7 +7,9 @@ market, index, or user hits.
 
 - package manifest: name, version, license, entry, `dsh.bundle.patch`
 - engines/peer range for the DSH and Cordis generation being claimed
-- Node `>=24.9.0` for the 0.2.2 line; `engines.dsh`, when declared, decides alone since 0.2.1-alpha.4 (prereleases participate)
+- Node `^24.22.3 || >=26.13.1` for the current 0.3.0 line (`>=24.9.0` was the
+  0.2.2-line floor); `engines.dsh`, when declared, decides alone since
+  0.2.1-alpha.4 (prereleases participate)
 - the declared entry point actually resolves
 - the bundle patch parses and its target row resolves
 - display metadata, labels, and forbidden-claim checks
@@ -37,7 +39,7 @@ failed. `DSC-03` runs only in the listing profile — in the package profile it 
 | `C-1.5` | `license is missing` (WARN) | add `"license": "MIT"` or another SPDX id |
 | `C-1.6` | `private:true; not publishable` (`NA`) | expected for a local profile package, not for a marketplace entry |
 | `G4` | `dsh.client exists but exports["./client"] is missing; a package-root row cannot resolve it` | add `exports["./client"]` and the package-root row — see [recipes.md](recipes.md#client-entry-and-root-row) |
-| `C-2.1` | `neither engines.dsh nor a @deepseek-ai/dsh* peer range is declared` | declare `"engines": { "dsh": ">=0.2.2-0 <0.3.0 || >=0.2.3-0 <0.3.0-0 || >=0.3.0-0 <0.4.0-0" }` |
+| `C-2.1` | `neither engines.dsh nor a @deepseek-ai/dsh* peer range is declared` | declare `"engines": { "dsh": ">=0.2.2-0 <0.4.0-0" }` |
 | `C-2.2` | `engines.dsh <range> does not satisfy runtime <v>` | widen the range to the host you target, or run the checker with `--host-version <v>` to judge against the right one |
 | `C-2.3` | `engines.dsh must not be a workspace: range` | publish a real SemVer range; `workspace:` must not reach a tarball |
 | `C-2.4` | `peer <name> range <range> conflicts with engines.dsh` (WARN) | the host decides on `engines.dsh` alone; align the peer anyway |
@@ -54,6 +56,26 @@ failed. `DSC-03` runs only in the listing profile — in the package profile it 
 `recognized` is not a pass. A bundle is not proven by importing its server
 entry; it needs G0–G3. A client-only package is build-only unless a browser
 probe exists.
+
+<a id="host-range"></a>
+## Host range semantics
+
+The host evaluates `engines.dsh` with
+`semver.satisfies(runtime, range, { includePrerelease: true })`; it ignores a
+DSH peer range when `engines.dsh` is present. Therefore a single range can
+cover the old prerelease lines and the 0.3.0 line:
+
+```json
+{ "engines": { "dsh": ">=0.2.2-0 <0.4.0-0" } }
+```
+
+That range admits `0.2.2-rc.5`, `0.2.3-alpha.4`, and `0.3.0-rc.3` because
+prereleases participate in matching. `>=0.2.2-0 <0.3.0` also admits
+`0.3.0-rc.3` under this matcher, but excludes the final `0.3.0`; use
+`>=0.3.0-0 <0.4.0-0` when only the current line is supported. A bare
+`^0.2.2` still excludes `0.2.2` prereleases because its lower bound is after
+them. Pass the real host version to the checker; the rule uses the same
+matcher.
 
 <a id="runtime-surface"></a>
 ## Runtime surface (DSC-04 to DSC-09, DSC-14)
@@ -150,7 +172,11 @@ pass.
 
 - `package.json` has a resolvable entry and, for bundles, a `dsh.bundle.patch`.
 - The patch target row exists; ordered patch arrays are allowed.
-- `engines.dsh` or an `@deepseek-ai/dsh*` peer range is declared. For the `0.2.2` prerelease line, prefer `>=0.2.2-0 <0.3.0`: the prerelease lower bound is what makes npm's default semver include `0.2.2-rc.3`. The current `0.3.0` prerelease line (`0.3.0-rc.1`) is not matched by that arm; declare the corresponding `>=0.2.3-0 <0.3.0-0` and `>=0.3.0-0 <0.4.0-0` arms too, as the recipe does. A bare `^0.2.2` excludes prereleases and is not enough.
+- `engines.dsh` or an `@deepseek-ai/dsh*` peer range is declared. Use one
+  range that covers what you support, e.g. `>=0.2.2-0 <0.4.0-0` for the
+  0.2.2, 0.2.3, and 0.3.0 lines. The host uses `includePrerelease: true`, so
+  the old three-arm workaround is unnecessary; a bare `^0.2.2` still excludes
+  0.2.2 prereleases.
 - `dsh.capabilities` lists every host surface the plugin touches (see below).
 - `dsh.labels` is declared when the plugin modifies prompts, runs red-team
   workloads, adds a model provider, exposes remote access, or mirrors another
@@ -187,8 +213,12 @@ compares declarations with static triggers.
 
 Allowed `capabilities`: `fs:read`, `fs:write`, `shell`, `subprocess`,
 `network:egress`, `network:ingress`, `credentials:read`, `credentials:list`,
-`credentials:provider`, `llm:adapter`, `sessions:read`, `system-prompt:write`,
-`tools:register`, `remote:expose`, `plugin:install`.
+`credentials:provider`, `llm:adapter`, `sessions:read`, `sessions:write`,
+`system-prompt:write`, `tools:register`, `remote:expose`, `plugin:install`.
+
+`sessions:write` entered the judged set in `dsh-standards` 1.7.0, bringing the
+judged set to 16 IDs. It is for code that appends to a session log; it does not
+replace `sessions:read` for reading session services.
 
 Allowed `labels`: `prompt-modification`, `red-team`,
 `third-party-model-provider`, `remote-access`, `mirror`.
@@ -224,6 +254,7 @@ with `static trigger <cap> is not declared in dsh.capabilities`.
 | `@Remote(` / `@RemoteScope(` | `remote:expose` |
 | `.listRecords(` | `credentials:list` |
 | `ctx.sessions` / `ctx.sessionQuery` | `sessions:read` |
+| `session.append(` (for example `agent.session.append(`) | `sessions:write` |
 | `ctx.shell` / `ctx.bash` | `shell` |
 | `ctx.subprocess` | `subprocess` |
 | `ctx.fs` | `fs:read` (a declared `fs:write` satisfies it) |

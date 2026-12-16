@@ -1,6 +1,6 @@
 ---
 name: dsh-plugin-guide
-description: Use when designing, reviewing, or improving a DeepSeek Harness (DSH) plugin and you need the ENTRY / FLOW / BOOST quality layers, check routing, or evidence rules. Routes conformance checks to dsh-standards and the legacy build workflow to dsh-primer.
+description: Use when designing, reviewing, improving, or upgrading a DeepSeek Harness (DSH) plugin, extension form, preset, or multi-plugin composition and you need the ENTRY / FLOW / BOOST quality layers, host-version deltas, check routing, or evidence rules. Routes conformance checks to dsh-standards, the legacy build workflow to dsh-primer, and current API signatures to the first-party dsh-doc skill.
 ---
 
 # DSH Plugin Guide
@@ -13,9 +13,18 @@ routes work to the tool that owns the verdict.
 Read `docs/levels.md` before answering a “which level / is this good?” question.
 Before a plugin is published, walk `docs/release-checklist.md`.
 It defines the three layers and the difference between a check and advice.
-The current host baseline is DSH `0.3.0-rc.1` (2026-12-12); the historical
-rc.3-line host notes that still apply (bundle updates, `Session.append`
+The current host baseline is DSH `0.3.0-rc.3` (2026-12-16) / Cordis `4.2.1`;
+read `docs/host-delta.md` for the plugin-facing changes and
+`docs/forms.md` / `docs/composition.md` for extension forms and suite quality.
+The historical `0.2.2-rc.3`-line notes (bundle updates, `Session.append`
 overloads, window regions) are in `docs/rc3-notes.md`.
+
+For current API signatures and implementation details, use the first-party
+`dsh-doc` skill when the installation provides it, or the installed DSH
+documentation. This guide owns quality questions, evidence, and cross-version
+deltas; it does not replace API documentation.
+A machine-readable topic map is in `docs/routes.json`; use it when you need to
+choose between pages.
 
 ## The three layers
 
@@ -33,12 +42,24 @@ overloads, window regions) are in `docs/rc3-notes.md`.
 3. **BOOST — does it use Cordis well?**
    - LEV-1–8 practices: effects, inject/get, volatile config, event modes,
      seams, stable prompt prefixes, bounded parallel/jobs, composition.
+   - The current kernel review questions add scope/ownership, least-authority
+     extension points, session truth, loader/HMR, and client boundaries.
    - This is a **practice library**, not a grade. It has evidence cards, not a
      plugin-level pass/fail.
    - Never turn BOOST into a certification or a score.
 
+Host-version deltas, extension forms, and composition are cross-cutting
+coverage areas, not a fourth layer or a new grade. Do not invent an “UPGRADE
+level” or a “SUITE score”.
+
 ## Route the work
 
+- **Upgrade or compare a host version:** read `docs/host-delta.md`, then re-run
+  the real host. A pass on another host version does not transfer.
+- **Choose or review an extension form:** read `docs/forms.md` — host plugin,
+  patch-only bundle, skill, Agent preset, client UI, MCP, or LLM adapter.
+- **Review a composition:** read `docs/composition.md` for patch replacement,
+  preset revisions, service realms, compatibility, and coexistence evidence.
 - **Run a check:** `npx dsh-standards <plugin-dir> --scope entry --entry-claim static`
   for recognition; add a host/runtime when claiming runtime.
 - **Three-layer self-check:** `npx -p dsh-standards dsh-levels <plugin-dir> --format json`.

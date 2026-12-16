@@ -1,7 +1,7 @@
 // Version/document single-source check for dsh-plugin-guide.
 // Fails when a README's "current version" disagrees with package.json, when the
-// marketplace compatibility list omits the two host lines we actually test, or
-// when the plugin manifest drops its format version.
+// marketplace compatibility list or CI matrix omits the current host baseline,
+// or when the plugin manifest drops its format version.
 // Warnings (not failures) cover a README without a version line, CHANGELOG and
 // engines.node drift, and duplicate compatibility entries.
 import fs from 'node:fs'
@@ -40,11 +40,28 @@ const dshVersions = pkg.dshWorkshop?.compatibility?.dshVersions
 if (!Array.isArray(dshVersions)) {
   warnings.push('dshWorkshop.compatibility.dshVersions is missing')
 } else {
-  for (const required of ['0.2.2-rc.5', '0.2.3-alpha.4']) {
+  for (const required of ['0.2.2-rc.5', '0.2.3-alpha.4', '0.3.0-rc.2']) {
     if (!dshVersions.includes(required)) failures.push(`dshVersions is missing ${required}`)
   }
   if (new Set(dshVersions).size !== dshVersions.length) {
     warnings.push('dshVersions contains duplicates')
+  }
+
+  const levels = fs.existsSync(path.join(root, 'docs/levels.md'))
+    ? fs.readFileSync(path.join(root, 'docs/levels.md'), 'utf8')
+    : ''
+  const baseline = /Current baseline \(\d{4}-\d{2}-\d{2}\):\*\* DSH `([^`]+)`/u.exec(levels)?.[1]
+  if (baseline === undefined) {
+    failures.push('docs/levels.md has no parseable Current baseline line')
+  } else {
+    if (!dshVersions.includes(baseline)) failures.push(`dshVersions is missing the current baseline ${baseline}`)
+    const workflowPath = path.join(root, '.github/workflows/verify.yml')
+    if (!fs.existsSync(workflowPath)) {
+      warnings.push('.github/workflows/verify.yml is missing, so CI host coverage is unverified')
+    } else {
+      const workflow = fs.readFileSync(workflowPath, 'utf8')
+      if (!workflow.includes(`'${baseline}'`)) failures.push(`verify.yml compatibility matrix is missing the current baseline ${baseline}`)
+    }
   }
 }
 

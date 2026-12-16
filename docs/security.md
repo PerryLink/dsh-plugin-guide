@@ -55,9 +55,9 @@ clause is `NA` (not WARN) when nothing was scanned or the capability has no
 static observation surface (`credentials:provider`). Do not delete a real
 declaration just because the scan cannot see it.
 
-There are 15 IDs: `fs:read`, `fs:write`, `shell`, `subprocess`,
+There are 16 judged IDs (since `dsh-standards` 1.7.0): `fs:read`, `fs:write`, `shell`, `subprocess`,
 `network:egress`, `network:ingress`, `credentials:read`, `credentials:list`,
-`credentials:provider`, `llm:adapter`, `sessions:read`, `system-prompt:write`,
+`credentials:provider`, `llm:adapter`, `sessions:read`, `sessions:write`, `system-prompt:write`,
 `tools:register`, `remote:expose`, `plugin:install`.
 
 Since `dsh-standards` 1.6.12 the standard also accepts 16 **reserved** IDs

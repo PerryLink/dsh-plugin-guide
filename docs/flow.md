@@ -16,6 +16,13 @@ the first run, configuration, upgrade, and removal are understandable.
 | J7 | observability | normal, missing-service, and port-conflict cases are diagnosable |
 | J8 | client / server | headless, web, and client-disabled modes work or are explicitly rejected |
 
+These journeys describe one package. A profile that stacks several plugins needs
+the coexistence tests in [composition.md](composition.md); a skill, preset,
+client, or MCP package uses the form-specific evidence in
+[forms.md](forms.md); a new host release requires re-running the evidence
+against [host-delta.md](host-delta.md). None of those extensions creates a new
+grade.
+
 The canonical text is
 [`32-DSH-FLOW`](https://github.com/PerryLink/dsh-standards/blob/main/32-DSH-FLOW%E9%A1%BA%E7%95%85%E8%A7%84%E8%8C%83.md).
 
@@ -145,9 +152,9 @@ a rewrite is detectable.
 }
 ```
 
-**The sample above is a structural example, not a fresh rc3 run**: it was written
+**The sample above is a structural example, not a fresh `0.2.2-rc.3` run**: it was written
 against the 2026-11-06 alpha.2-era host and shows the field shape only. On the
-rc3 CLI `dsh plugin` takes `--profile` as a required option, so the commands
+`0.2.2-rc.3` CLI `dsh plugin` takes `--profile` as a required option, so the commands
 include it. Re-run the collector against `0.2.2-rc.3` when you need evidence that
 counts today — a pass on another host does not transfer.
 
@@ -209,7 +216,7 @@ the original `command[]`, `exitCode`, the last 20 lines of stderr, and the
 absolute log path. Then attach the clause anchor the journey maps to (for
 example `J2.toggle → 32-DSH-FLOW #R2`).
 
-Two rc3 host contracts sit behind these rows: the bundle update API
+Two `0.2.2-rc.3` host contracts sit behind these rows: the bundle update API
 (`BundleInfo.update`, replacing `updatable`) behind the J6 upgrade, and window
 drag regions for a self-drawn client overlay behind J8. Both are indexed in
 [rc3-notes.md](rc3-notes.md).

@@ -5,6 +5,9 @@
 > rc3; they are not a full migration manual, and nothing here is a verdict or a
 > certification.
 
+This page is kept as history for the `0.2.2` line. For the current `0.3.0` line,
+use [host-delta.md](host-delta.md).
+
 **Baseline.** DSH `0.2.2-rc.3` — npm `next` (`latest` is still `0.2.2-rc.1`),
 tag `dsh-v0.2.2-rc.3` = commit `38a6a5c9…`, Cordis `4.1.0` (vendored upstream
 baseline `4.0.0-rc.11`), Node `>=24.9.0`.

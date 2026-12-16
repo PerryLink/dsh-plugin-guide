@@ -8,7 +8,8 @@ Stable rules only — do not add drifting counts or dated measurements here.
 Top-level directories: docs/, locale/, scripts/, tests/
 Key files: package.json, cordis.patch.yml, AGENTS.md, README.md
 
-Source lives under src/ (or the entry declared in package.json exports); tests live under test/ or tests/.
+Runtime entry: index.js. Tests live under tests/. Docs are Markdown and are
+published as the packaged skill's resources.
 
 ## Commands
 
@@ -17,24 +18,39 @@ Run from the repository root; every command below is declared in package.json.
 ```
 npm ci
 npm run test
-# no aggregate check yet: add a check script (DSH-CRAFT CR-05)
+npm run check
 ```
 
 ## Gate
 
-No aggregate gate is defined yet. Add a `check` script that runs the documented build/typecheck/test/lint chain (DSH-CRAFT CR-05); until then this repository is not C1-compliant. Do not claim a green gate.
+`npm run check` is the aggregate gate: tests plus version/document synchronization.
+It must be green before a release. The published package is built without a
+compiler; `npm pack --dry-run` is the remaining artifact check.
 
 ## Invariants
 
-- One source of truth: roster/catalog data is generated, never hand-edited.
-- Counts in docs and installers derive from the generator; parity gates must stay green.
-- Non-plugin repositories do not fake a plugin manifest.
-- Shared tooling lives in one place; repositories consume it, never copy the logic.
+- The package registers one on-demand skill and no tools, commands, client
+  slots, or web server prefix. Expanding that runtime surface is a product
+  decision, not incidental.
+- The host baseline, package version, READMEs, compatibility list, and CI host
+  matrix update together; tests and the version check guard that agreement.
+- The guide never claims a verdict, certification, score, ranking, security
+  audit, or official status.
 
 ## Family data
 
-- This repository is infrastructure, not an end-user plugin.
-- Roster/catalog data is generated; the generator and its check run in the same change.
+- This repository is an installed guide bundle and ecosystem infrastructure; it
+  is not a checker, a build CLI, or an API reference.
+- Published files come from `package.json#files`; tests and CI fixtures stay out
+  of the tarball.
+
+## Facts
+
+- API signatures and behavior belong to the installed DSH documentation and the
+  first-party `dsh-doc` skill. Link to the exact upstream tag instead of
+  hand-copying them.
+- Host-version claims are dated evidence, not facts about the next release.
+  Update `docs/levels.md`, the README baseline, and the CI matrix together.
 
 ## Language and comments
 
@@ -48,7 +64,15 @@ Write temporary files only under ./.tmp (gitignored) and delete them after use.
 
 ## Release
 
-Tag v0.5.12 and let .github/workflows/publish.yml publish to npm; keep CHANGELOG.md current and set the GitHub Release notes from it.
+Tag `v<package.json version>` and let `.github/workflows/publish.yml` publish to
+npm; keep `CHANGELOG.md` current and set the GitHub Release notes from it. The
+tag name and `package.json#version` must be identical.
+
+Publication uses npm Trusted Publishing (OIDC), not a stored token. The npm
+package must trust this repository and the `publish.yml` workflow; a missing
+relationship surfaces as an npm OIDC token-exchange 404. Verify with
+`npm trust list dsh-plugin-guide`; configure with
+`npm trust github dsh-plugin-guide --file publish.yml --repo PerryLink/dsh-plugin-guide --allow-publish`.
 
 ## Editing this file
 
