@@ -87,7 +87,7 @@
       "title": "Host-version deltas",
       "path": "docs/host-delta.md",
       "questions": [
-        "What changed in DSH 0.3.0-rc.3?",
+        "What changed in DSH 0.3.0-rc.4?",
         "Will my plugin still work after the host upgrade?",
         "Did Cordis 4.2.1 change the plugin API?"
       ]

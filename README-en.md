@@ -7,13 +7,13 @@
 
 # dsh-plugin-guide
 
-Current version `0.6.0`.
+Current version `0.6.1`.
 
 **Ask the right question before you build: pin down a DSH plugin's ENTRY / FLOW / BOOST layers, then hand the verdict to the tool that actually runs the checks.**
 
 The guide layer for DSH plugins — it explains what to check, why it matters, and which tool owns the verdict; it never certifies, scores, or ranks, it only routes checks to `dsh-standards`.
 
-Last verified on DeepSeek Harness `dsh-v0.3.0-rc.3` (2026-12-16).
+Last verified on DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Install](#three-step-setup) · [Configuration](#configuration) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -103,7 +103,7 @@ Current API signatures and implementation details belong to DSH's first-party `d
 ## Core capabilities
 
 - **Three-layer map** — ENTRY asks "can it be recognized, installed, and started?", FLOW asks "can a user install, configure, use, upgrade, and remove it?", BOOST asks "does it use Cordis well?". Three tracks, not three grades; they do not add up to a score or a certificate.
-- **Host deltas and forms** — a page for the current `0.3.0-rc.3` / Cordis `4.2.1` plugin-facing changes, plus extension forms (skill, preset, client, MCP) and composition quality; current API details stay with the first-party `dsh-doc`.
+- **Host deltas and forms** — a page for the current `0.3.0-rc.4` / Cordis `4.2.1` plugin-facing changes, plus extension forms (skill, preset, client, MCP) and composition quality; current API details stay with the first-party `dsh-doc`.
 - **Check routing** — this package explains and routes only: conformance checks go to `dsh-standards`, the rule text is in `dsh-plugin-spec`, and building a plugin means `dsh-primer` (the old `dsh-plugin-dev` CLI lives there, not here).
 - **Evidence rules** — `static` ≠ `runtime`, `recognized` ≠ `pass`, `not-run` ≠ `pass`; a PASS needs a command, an artifact, an environment, and a date — otherwise write `not-run`, `not-measured`, or `incomplete`.
 - **On-demand skill** — `index.js` reads `SKILL.md`, strips the YAML frontmatter, and registers it with `source: bundled` and a directory `resourceBase`; the skill enters the context only when asked for, so it adds no resident prompt prefix.
@@ -224,7 +224,7 @@ The checker and the three-layer audit live in [`dsh-standards`](https://www.npmj
 - **The guide produces no verdict.** It has no judge capability: it can neither mark a plugin pass nor mark it fail; a verdict comes only from a result `dsh-standards` actually ran.
 - **The FLOW runtime is still a draft.** `dsh-flow-collect` writes `dsh-flow-evidence/2` evidence and covers the runtime journeys J1/J2/J4/J6; J3/J5/J7/J8 stay static or blocked (some only reach fixture level), and browser rendering has no probe — so "only a few journeys ran" must be written as `not-run` (see [docs/flow.md](docs/flow.md)).
 - **BOOST's measured examples are fixtures or synthetic captures.** They are not production baselines; LEV-3, LEV-6, and LEV-7 have the strongest evidence, the others only loader/context-level fixtures; without evidence the status is `not-measured` (see [docs/boost.md](docs/boost.md)).
-- **The rules track the host.** The current baseline is DSH `0.3.0-rc.3` (verified 2026-12-16, tag `dsh-v0.3.0-rc.3`) / Cordis `4.2.1`; the previous baseline was DSH `0.3.0-rc.1` / Cordis `4.2.0` (2026-12-12), before that DSH `0.2.2-rc.3` / Cordis `4.1.0` (2026-11-14, with a separate `0.2.2-rc.4` verification recorded 2026-11-18), and the older 2026-11-04 baseline was DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2`; `ctx.menus` is gone in `0.2.2-alpha.3`; since `0.2.1-alpha.4` the declared `engines.dsh` decides the version corridor alone (see [docs/levels.md](docs/levels.md)).
+- **The rules track the host.** The current baseline is DSH `0.3.0-rc.4` (verified 2026-12-18, tag `dsh-v0.3.0-rc.4`) / Cordis `4.2.1`; the previous baseline was DSH `0.3.0-rc.3` / Cordis `4.2.1` (2026-12-16), before that DSH `0.3.0-rc.1` / Cordis `4.2.0` (2026-12-12), and earlier DSH `0.2.2-rc.3` / Cordis `4.1.0` (2026-11-14, with a separate `0.2.2-rc.4` verification recorded 2026-11-18), and the older 2026-11-04 baseline was DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2`; `ctx.menus` is gone in `0.2.2-alpha.3`; since `0.2.1-alpha.4` the declared `engines.dsh` decides the version corridor alone (see [docs/levels.md](docs/levels.md)).
 - **The `dsh.standards` declaration is not a score.** In `package.json`, entry = `recognized` (static, with evidence), flow = `not-run`, boost = `not-measured`; CI reruns the ENTRY check on every push.
 - **The guide's 0.3.x line stays on the old shape.** The guide 0.3.x is a deprecated product line; the build/scaffold capability now lives in `dsh-primer`, and this package ships no CLI.
 
@@ -240,14 +240,14 @@ This plugin **does not interfere** with other plugins:
 - **No global mutation.** It patches no prototypes, rewrites no `process.env`, and replaces no global fetch dispatcher.
 - **Registration is an effect.** `ctx.effect(() => ctx.skills.register(...))` — stop or hot-reload removes the contribution.
 
-Baseline: DSH `0.3.0-rc.3` / Cordis `4.2.1` (as recorded in [docs/levels.md](docs/levels.md), 2026-12-16; the 0.2.2-rc.3/rc.4 and alpha.3 records are kept as history).
+Baseline: DSH `0.3.0-rc.4` / Cordis `4.2.1` (as recorded in [docs/levels.md](docs/levels.md), 2026-12-18; the 0.3.0-rc.3 (2026-12-16), 0.2.2-rc.3/rc.4 and alpha.3 records are kept as history).
 
 ## Compatibility
 
 | Surface | Status |
 |---|---|
-| Harness | `dsh-v0.3.0-rc.3` (2026-12-16, current baseline); `engines.dsh` = `>=0.2.2-0 <0.4.0-0` (since `0.2.1-alpha.4`, `engines.dsh` decides alone; the host uses `includePrerelease`; CI covers `0.2.2-rc.5`, `0.2.3-alpha.4`, `0.3.0-rc.2`, and `0.3.0-rc.3`). Current-baseline Cordis `4.2.1`; history: `dsh-v0.2.2-rc.4` (verified 2026-11-18), `dsh-v0.2.2-rc.3` (2026-11-14 baseline, Cordis `4.1.0`). |
-| Node | this package's `engines.node` is `^24.22.3 || >=26.13.1`, the same floor the `0.3.0-rc.3` host requires. |
+| Harness | `dsh-v0.3.0-rc.4` (2026-12-18, current baseline); `engines.dsh` = `>=0.2.2-0 <0.4.0-0` (since `0.2.1-alpha.4`, `engines.dsh` decides alone; the host uses `includePrerelease`; CI covers `0.2.2-rc.5`, `0.2.3-alpha.4`, `0.3.0-rc.2`, `0.3.0-rc.3`, and `0.3.0-rc.4`). Current-baseline Cordis `4.2.1`; history: `dsh-v0.2.2-rc.4` (verified 2026-11-18), `dsh-v0.2.2-rc.3` (2026-11-14 baseline, Cordis `4.1.0`). |
+| Node | this package's `engines.node` is `^24.22.3 || >=26.13.1`, the same floor the `0.3.0-rc.4` host requires. |
 | Platforms | Anywhere DSH runs (plain-text skill; no browser half, no native extension) |
 | Model | No model calls: the host injects the skill text into context, so no extra model capability is required |
 

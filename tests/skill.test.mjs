@@ -78,6 +78,7 @@ test('README, SKILL, docs, and package share one host baseline', () => {
   const levels = read('docs/levels.md')
   assert.match(levels, /Cordis `4\.2\.1`/, 'the current baseline records the Cordis line the host ships')
   assert.match(levels, /Cordis `4\.2\.0`/, 'the previous rc.1 Cordis baseline stays as history')
+  assert.match(levels, /0\.3\.0-rc\.3/, 'the previous rc.3 baseline stays as history')
   assert.match(levels, /0\.2\.2-rc\.3/, 'the older rc.3 baseline stays as history')
   assert.match(levels, /0\.2\.2-alpha\.3/, 'the older alpha.3 baseline stays as history')
 
@@ -104,6 +105,7 @@ test('README, SKILL, docs, and package share one host baseline', () => {
   const workflow = read('.github/workflows/verify.yml')
   assert.match(workflow, new RegExp(`'${escapeRegExp(baseline)}'`), 'CI must exercise the current baseline')
   assert.match(workflow, /'0\.3\.0-rc\.2'/, 'CI must keep the preceding rc line in the compatibility matrix')
+  assert.match(workflow, /'0\.3\.0-rc\.3'/, 'CI must keep the previous rc.3 baseline in the compatibility matrix')
   assert.match(workflow, /dsh-standards@1\.7\.0/, 'CI self-audit must pin the documented checker')
 
   const nodeFloor = /^\^?(\d+\.\d+\.\d+)/u.exec(pkg.engines.node)?.[1]
@@ -121,6 +123,7 @@ test('documented host ranges use the host includePrerelease matcher', () => {
   assert.ok(semver.satisfies('0.2.3-alpha.4', pkg.engines.dsh, { includePrerelease: true }))
   assert.ok(semver.satisfies('0.3.0-rc.2', pkg.engines.dsh, { includePrerelease: true }))
   assert.ok(semver.satisfies('0.3.0-rc.3', pkg.engines.dsh, { includePrerelease: true }))
+  assert.ok(semver.satisfies('0.3.0-rc.4', pkg.engines.dsh, { includePrerelease: true }))
 
   // The guide used to teach a three-arm workaround. Under the host matcher,
   // the lower bound is what admits prereleases, while npm's default matcher
@@ -128,6 +131,8 @@ test('documented host ranges use the host includePrerelease matcher', () => {
   assert.equal(semver.satisfies('0.3.0-rc.3', '>=0.2.2-0 <0.3.0'), false)
   assert.equal(semver.satisfies('0.3.0-rc.3', '>=0.2.2-0 <0.3.0', { includePrerelease: true }), true)
   assert.equal(semver.satisfies('0.3.0', '>=0.2.2-0 <0.3.0', { includePrerelease: true }), false)
+  assert.equal(semver.satisfies('0.3.0-rc.4', '>=0.2.2-0 <0.3.0'), false)
+  assert.equal(semver.satisfies('0.3.0-rc.4', '>=0.2.2-0 <0.3.0', { includePrerelease: true }), true)
 
   for (const file of ['docs/entry.md', 'docs/recipes.md', 'docs/release-checklist.md', 'docs/rules.md']) {
     const text = read(file)

@@ -9,9 +9,9 @@ questions and are not comparable.
 The canonical text is
 [`33-DSH-BOOST`](https://github.com/PerryLink/dsh-standards/blob/main/33-DSH-BOOST%E5%8A%A0%E9%80%9F%E5%AE%9E%E8%B7%B5.md).
 
-The current host ships vendored Cordis `4.2.1` (DSH `0.3.0-rc.3`). The first-party
-[`dsh-doc` practices](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/preset/agent-preset/skills/dsh-doc/references/practices.md)
-and the generated [Cordis reference](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.3/docs/cordis-api)
+The current host ships vendored Cordis `4.2.1` (DSH `0.3.0-rc.4`). The first-party
+[`dsh-doc` practices](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/packages/preset/agent-preset/skills/dsh-doc/references/practices.md)
+and the generated [Cordis reference](https://github.com/deepseek-ai/deepseek-harness/tree/dsh-v0.3.0-rc.4/docs/cordis-api)
 own API and implementation facts. The review questions below turn those facts
 into checks an author can run.
 
@@ -79,9 +79,9 @@ not change the thirteen-field evidence card.
   not just its manifest.
 
 Official reference:
-[practices](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/preset/agent-preset/skills/dsh-doc/references/practices.md),
-[Loader patch dialect](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/preset/agent-preset/skills/dsh-doc/references/composition-reference.md),
-and [agent compositions](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/packages/preset/agent-preset/skills/dsh-doc/references/compositions.md).
+[practices](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/packages/preset/agent-preset/skills/dsh-doc/references/practices.md),
+[Loader patch dialect](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/packages/preset/agent-preset/skills/dsh-doc/references/composition-reference.md),
+and [agent compositions](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/packages/preset/agent-preset/skills/dsh-doc/references/compositions.md).
 
 ## Evidence, not a badge
 

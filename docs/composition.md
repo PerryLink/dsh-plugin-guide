@@ -39,11 +39,11 @@ override. This page records the composition questions worth testing.
 | Uninstall residue | Removing one package leaves rows, services, timers, listeners, or a disabled sibling behind | Dump the config and inspect the live host before/after removal |
 | Upgrade coupling | Upgrading one bundle changes rows used by another | Exercise both after a restart or HMR and compare evidence with the previous host |
 
-For a current example, `0.3.0-rc.3` adds an optional working-directory row and a
+For a current example, `0.3.0-rc.3` (still present in `0.3.0-rc.4`) adds an optional working-directory row and a
 native registry with `allow: [web_search, web_fetch]` to the Chat preset. A
 profile patch that replaces `preset-chat.config.plugins` without those rows
 keeps its own behaviour; that is valid, but it is not the shipped Chat. See the
-[Chat tools guide](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.3/docs/upgrade-guide/v0.3.0-rc.2/chat-tools/guide.md).
+[Chat tools guide](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/docs/upgrade-guide/v0.3.0-rc.2/chat-tools/guide.md).
 
 ## Suite test recipe
 

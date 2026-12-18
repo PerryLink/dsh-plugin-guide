@@ -7,13 +7,13 @@
 
 # dsh-plugin-guide
 
-Versão atual `0.6.0`.
+Versão atual `0.6.1`.
 
 **Faça a pergunta certa antes de construir: esclareça as camadas ENTRY / FLOW / BOOST de um plugin DSH e deixe o veredito para a ferramenta que executa as verificações.**
 
 A camada de guia para plugins DSH: explica o que verificar, por que importa e qual ferramenta é dona do veredito; não certifica, não pontua e não classifica, apenas encaminha as verificações para o `dsh-standards`.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.3` (2026-12-16).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.4` (2026-12-18).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -97,7 +97,7 @@ As assinaturas atuais da API e os detalhes de implementação pertencem à skill
 ## Capacidades principais
 
 - **Mapa de três camadas** — ENTRY pergunta «dá para reconhecer, instalar e iniciar?», FLOW pergunta «o usuário consegue instalar, configurar, usar, atualizar e remover?» e BOOST pergunta «usa o Cordis bem?». Três trilhas, não três notas; juntas não somam pontuação nem certificado.
-- **Mudanças do host e formas** — uma página para as mudanças de plugins da linha atual `0.3.0-rc.3` / Cordis `4.2.1`, mais formas de extensão (skill, preset, client, MCP) e qualidade de composição; os detalhes atuais da API continuam na skill `dsh-doc` de primeira parte.
+- **Mudanças do host e formas** — uma página para as mudanças de plugins da linha atual `0.3.0-rc.4` / Cordis `4.2.1`, mais formas de extensão (skill, preset, client, MCP) e qualidade de composição; os detalhes atuais da API continuam na skill `dsh-doc` de primeira parte.
 - **Roteamento de verificações** — este pacote apenas explica e encaminha: verificações de conformidade vão para o `dsh-standards`, o texto de regras está no `dsh-plugin-spec` e construir um plugin é trabalho do `dsh-primer` (a antiga CLI `dsh-plugin-dev` vive lá, não aqui).
 - **Regras de evidência** — `static` ≠ `runtime`, `recognized` ≠ `pass`, `not-run` ≠ `pass`; um PASS exige comando, artefato, ambiente e data; se faltar algo, escreva `not-run`, `not-measured` ou `incomplete`.
 - **Skill sob demanda** — `index.js` lê o `SKILL.md`, remove o frontmatter YAML e o registra com `source: bundled` e um `resourceBase` de diretório; a skill entra no contexto só quando solicitada, sem prefixo residente.
@@ -218,7 +218,7 @@ O verificador e a auditoria de três camadas ficam no [`dsh-standards`](https://
 - **A guia não produz veredito.** Não tem capacidade de juiz: não pode marcar um plugin como aprovado nem como reprovado; o veredito só vem de um resultado que o `dsh-standards` realmente executou.
 - **O runtime do FLOW ainda é um rascunho.** O `dsh-flow-collect` gera evidência `dsh-flow-evidence/2` e cobre os journeys de runtime J1/J2/J4/J6; J3/J5/J7/J8 continuam static ou blocked (alguns só chegam a nível fixture) e a renderização no navegador não tem sonda; por isso «apenas alguns journeys rodaram» deve ser escrito como `not-run` (veja [docs/flow.md](docs/flow.md)).
 - **Os exemplos medidos do BOOST são fixtures ou capturas sintéticas.** Não são linhas de base de produção; LEV-3, LEV-6 e LEV-7 têm a evidência mais forte, os demais apenas fixtures de nível loader/contexto; sem evidência o status é `not-measured` (veja [docs/boost.md](docs/boost.md)).
-- **As regras acompanham o host.** A linha de base atual é DSH `0.3.0-rc.3` (verificada em 2026-12-16, tag `dsh-v0.3.0-rc.3`) / Cordis `4.2.1`; a linha de base anterior era DSH `0.3.0-rc.1` / Cordis `4.2.0` (2026-12-12), antes DSH `0.2.2-rc.3` / Cordis `4.1.0` (2026-11-14, com uma verificação separada de `0.2.2-rc.4` registada em 2026-11-18), e a anterior de 2026-11-04 era DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2`; `ctx.menus` sumiu em `0.2.2-alpha.3`; desde `0.2.1-alpha.4` o `engines.dsh` declarado decide sozinho o corredor de versões (veja [docs/levels.md](docs/levels.md)).
+- **As regras acompanham o host.** A linha de base atual é DSH `0.3.0-rc.4` (verificada em 2026-12-18, tag `dsh-v0.3.0-rc.4`) / Cordis `4.2.1`; a linha de base anterior era DSH `0.3.0-rc.3` / Cordis `4.2.1` (2026-12-16), antes DSH `0.3.0-rc.1` / Cordis `4.2.0` (2026-12-12), e antes DSH `0.2.2-rc.3` / Cordis `4.1.0` (2026-11-14, com uma verificação separada de `0.2.2-rc.4` registada em 2026-11-18), e a anterior de 2026-11-04 era DSH `0.2.2-alpha.3` / Cordis `4.0.6-alpha.2`; `ctx.menus` sumiu em `0.2.2-alpha.3`; desde `0.2.1-alpha.4` o `engines.dsh` declarado decide sozinho o corredor de versões (veja [docs/levels.md](docs/levels.md)).
 - **A declaração `dsh.standards` não é nota.** No `package.json`, entry = `recognized` (estática, com evidência), flow = `not-run`, boost = `not-measured`; a CI volta a executar a verificação ENTRY em cada push.
 - **A linha 0.3.x da guia fica na forma antiga.** A guia 0.3.x é uma linha obsoleta; a capacidade de construção/andaime agora está no `dsh-primer` e este pacote não inclui CLI.
 
@@ -234,14 +234,14 @@ Este plugin **não interfere** em outros plugins:
 - **Sem mutação global.** Não remenda protótipos, não reescreve `process.env` e não substitui o dispatcher fetch global.
 - **Registro é efeito.** `ctx.effect(() => ctx.skills.register(...))`: parar ou recarregar a quente remove a contribuição.
 
-Linha de base: DSH `0.3.0-rc.3` / Cordis `4.2.1` (conforme [docs/levels.md](docs/levels.md), 2026-12-16; os registos 0.2.2-rc.3/rc.4 e alpha.3 ficam como histórico).
+Linha de base: DSH `0.3.0-rc.4` / Cordis `4.2.1` (conforme [docs/levels.md](docs/levels.md), 2026-12-18; os registos 0.3.0-rc.3 (2026-12-16), 0.2.2-rc.3/rc.4 e alpha.3 ficam como histórico).
 
 ## Compatibilidade
 
 | Superfície | Estado |
 |---|---|
-| Harness | `dsh-v0.3.0-rc.3` (2026-12-16, linha de base atual); `engines.dsh` = `>=0.2.2-0 <0.4.0-0` (desde `0.2.1-alpha.4`, o `engines.dsh` decide sozinho; o host usa `includePrerelease`; CI cobre `0.2.2-rc.5`, `0.2.3-alpha.4`, `0.3.0-rc.2` e `0.3.0-rc.3`). Cordis da linha de base atual `4.2.1`; histórico: `dsh-v0.2.2-rc.4` (verificado em 2026-11-18), `dsh-v0.2.2-rc.3` (linha de base de 2026-11-14, Cordis `4.1.0`). |
-| Node | o `engines.node` deste pacote é `^24.22.3 || >=26.13.1`, o mesmo mínimo que o host `0.3.0-rc.3` exige. |
+| Harness | `dsh-v0.3.0-rc.4` (2026-12-18, linha de base atual); `engines.dsh` = `>=0.2.2-0 <0.4.0-0` (desde `0.2.1-alpha.4`, o `engines.dsh` decide sozinho; o host usa `includePrerelease`; CI cobre `0.2.2-rc.5`, `0.2.3-alpha.4`, `0.3.0-rc.2`, `0.3.0-rc.3` e `0.3.0-rc.4`). Cordis da linha de base atual `4.2.1`; histórico: `dsh-v0.2.2-rc.4` (verificado em 2026-11-18), `dsh-v0.2.2-rc.3` (linha de base de 2026-11-14, Cordis `4.1.0`). |
+| Node | o `engines.node` deste pacote é `^24.22.3 || >=26.13.1`, o mesmo mínimo que o host `0.3.0-rc.4` exige. |
 | Plataformas | Onde o DSH rodar (skill de texto puro; sem metade de navegador, sem extensão nativa) |
 | Modelo | Sem chamadas ao modelo: o host injeta o texto da skill no contexto, então nenhuma capacidade extra de modelo é necessária |
 

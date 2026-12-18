@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-18
+
+### Changed
+
+- Host baseline moved from `0.3.0-rc.3` / Cordis `4.2.1` (2026-12-16) to `0.3.0-rc.4` / Cordis `4.2.1` (2026-12-18, tag `dsh-v0.3.0-rc.4`, commit `22a53e17`); all five READMEs, `SKILL.md`, `docs/levels.md`, `docs/host-delta.md`, rules, recipes, routes, and the release checklist follow the new baseline. `0.3.0-rc.3` stays recorded as the previous baseline.
+- `docs/host-delta.md` adds the rc.4 plugin-facing delta: no new upgrade guide or Cordis API change; `bash` now accepts an omitted `description` at execution and presentation time while its model-facing schema still requires it (`tool-pwsh` unchanged). The page also records rc.3's guide-less CUA approval timeout (`approvalTimeoutMs`, default 30 s only when `ui-cua` is mounted; `cua-first-use` notice) and the new client slots/service.
+- Corrected the `agent-loop` `config.agents` claim: the options are ignored (empty/falsy silently, other truthy values warn once per load) instead of rejected; `agent-loop/config-start-failed` remains removed.
+- CI compatibility matrix and required-list now include `0.3.0-rc.4`, and the runtime smoke runs on the current host; `engines.dsh` and peer ranges stay single-range (`>=0.2.2-0 <0.4.0-0`) as the repository self-check requires.
+- `dshWorkshop.compatibility.dshVersions` appends `0.3.0-rc.4`; package version `0.6.1`; devDependencies are unchanged (the package has no host runtime dependencies).
+
 ## [0.6.0] - 2026-12-16
 
 ### Added

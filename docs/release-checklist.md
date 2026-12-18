@@ -7,7 +7,7 @@ before submitting to a catalog.
 ## 1. Manifest
 
 - [ ] top-level `engines.dsh` names the DSH line you support. The current
-      baseline is `0.3.0-rc.3`; this sample covers the `0.2.2`, `0.2.3` and
+      baseline is `0.3.0-rc.4`; this sample covers the `0.2.2`, `0.2.3` and
       `0.3.0` lines with one range:
       `"engines": { "dsh": ">=0.2.2-0 <0.4.0-0" }`.
       The host uses `semver.satisfies(..., { includePrerelease: true })`, so
@@ -40,11 +40,11 @@ published package (fixtures, local profiles, secrets, build caches).
 
 ## 3. Static ENTRY check
 
-The `0.3.0-rc.3` host requires Node `^24.22.3 || >=26.13.1`.
+The `0.3.0-rc.4` host requires Node `^24.22.3 || >=26.13.1`.
 
 ```sh
 npx -y dsh-standards@1.7.0 check . --scope entry --entry-claim static --no-exec \
-  --host-version 0.3.0-rc.3
+  --host-version 0.3.0-rc.4
 ```
 
 **C-2 is judged only when the host version is known.** `check` does not probe
@@ -52,7 +52,7 @@ the PATH `dsh` on its own, so without `--host-version` (or `DSH_HOST_VERSION`)
 the report records `DSC-02` as `NA` — compatibility not judged — and still
 exits `0`. That is **not** a pass: a range that the host rejects is not caught
 until the install smoke in step 4. Pass the host you actually target; for the
-current baseline that is `0.3.0-rc.3` (tag `dsh-v0.3.0-rc.3`, 2026-12-16).
+current baseline that is `0.3.0-rc.4` (tag `dsh-v0.3.0-rc.4`, 2026-12-18).
 The pin `1.7.0` carries the judged `sessions:write` ID and accepts the reserved capability IDs
 ([`31-DS-C` §8.1](https://github.com/PerryLink/dsh-standards/blob/main/31-DS-C%E6%9D%A1%E6%AC%BE.md),
 [`60` §2.2](https://github.com/PerryLink/dsh-standards/blob/main/60-%E6%9D%83%E9%99%90%E4%B8%8E%E6%A0%87%E6%B3%A8%E8%A7%84%E8%8C%83.md)).

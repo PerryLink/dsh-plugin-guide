@@ -35,7 +35,7 @@ jobs:
         run: >-
           npx -y dsh-standards@1.7.0 check .
           --scope entry --entry-claim static --no-exec
-          --host-version 0.3.0-rc.3
+          --host-version 0.3.0-rc.4
 
   # This repository has no compat.yml: the guide is a bundle that registers one
   # skill. Each job installs the packed tarball into a scratch DSH_HOME profile.
@@ -47,7 +47,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dsh: ['0.2.2-rc.5', '0.2.3-alpha.4', '0.3.0-rc.2', '0.3.0-rc.3']
+        dsh: ['0.2.2-rc.5', '0.2.3-alpha.4', '0.3.0-rc.2', '0.3.0-rc.3', '0.3.0-rc.4']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -88,13 +88,13 @@ jobs:
           dsh --profile compat --dump-config > dump.txt
           grep -q 'dsh-plugin-guide' dump.txt
       - name: Install the runtime smoke probe on the current host
-        if: matrix.dsh == '0.3.0-rc.3'
+        if: matrix.dsh == '0.3.0-rc.4'
         run: |
           set -euo pipefail
           export DSH_HOME="$RUNNER_TEMP/dsh-home"
           dsh plugin --profile compat add "$GITHUB_WORKSPACE/tests/compat-smoke"
       - name: Boot the current host and resolve the guide skill
-        if: matrix.dsh == '0.3.0-rc.3'
+        if: matrix.dsh == '0.3.0-rc.4'
         env:
           GUIDE_SMOKE_OUT: ${{ runner.temp }}/guide-skill-smoke.json
         run: |

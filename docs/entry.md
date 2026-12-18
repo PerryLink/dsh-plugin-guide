@@ -69,9 +69,9 @@ cover the old prerelease lines and the 0.3.0 line:
 { "engines": { "dsh": ">=0.2.2-0 <0.4.0-0" } }
 ```
 
-That range admits `0.2.2-rc.5`, `0.2.3-alpha.4`, and `0.3.0-rc.3` because
+That range admits `0.2.2-rc.5`, `0.2.3-alpha.4`, and `0.3.0-rc.4` because
 prereleases participate in matching. `>=0.2.2-0 <0.3.0` also admits
-`0.3.0-rc.3` under this matcher, but excludes the final `0.3.0`; use
+`0.3.0-rc.4` under this matcher, but excludes the final `0.3.0`; use
 `>=0.3.0-0 <0.4.0-0` when only the current line is supported. A bare
 `^0.2.2` still excludes `0.2.2` prereleases because its lower bound is after
 them. Pass the real host version to the checker; the rule uses the same

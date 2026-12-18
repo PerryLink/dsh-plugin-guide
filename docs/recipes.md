@@ -5,7 +5,7 @@
 
 Every block below was checked with the `dsh-standards` `40-checker`; the static
 report IDs are the ENTRY contract, and the release checklist pins the current
-checker (`1.7.0`). Pass `--host-version 0.3.0-rc.3` when you want C-2 judged
+checker (`1.7.0`). Pass `--host-version 0.3.0-rc.4` when you want C-2 judged
 against the current host — with no host version `C-2.1`/`C-2.2` are NA
 (compatibility not judged), not a pass. The package name
 `@acme/dsh-hello` is a placeholder — replace it everywhere, including the patch
