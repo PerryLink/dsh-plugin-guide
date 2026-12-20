@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.6.5] - 2026-12-20
+
+### Fixed
+
+- **NPM_TOKEN fallback now runs after a failed OIDC step.** Added `failure()` to the fallback condition (`if: failure() && steps.publish-oidc.outcome == 'failure'`). Primary OIDC publishing was already used by the preceding release; no runtime code or dependency changes.
+
 ## [0.6.4] - 2026-12-20
 
 ### Fixed
