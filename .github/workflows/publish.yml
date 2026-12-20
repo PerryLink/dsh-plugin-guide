@@ -53,7 +53,16 @@ jobs:
           if [ -n "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then echo "OIDC request TOKEN: present"; else echo "OIDC request TOKEN: MISSING"; fi
 
       - name: Publish with provenance
+        id: publish-oidc
         if: steps.published.outputs.already != 'true'
         env:
           NPM_CONFIG_LOGLEVEL: verbose
         run: npm publish --provenance --access public
+      - name: Publish fallback with NPM_TOKEN
+        if: steps.publish-oidc.outcome == 'failure' && steps.published.outputs.already != 'true'
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NPM_CONFIG_REGISTRY: https://registry.npmjs.org/
+        run: |
+          printf '//registry.npmjs.org/:_authToken=${NODE_AUTH_TOKEN}\n' > "$RUNNER_TEMP/npmrc"
+          NPM_CONFIG_USERCONFIG="$RUNNER_TEMP/npmrc" npm publish --provenance --access public

@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.6.4] - 2026-12-20
+
+### Fixed
+
+- **Release workflow fallback for a package without a configured npm Trusted Publisher.** OIDC publishing remains the primary path; a guarded `NPM_TOKEN` step runs only if the OIDC exchange fails (ENEEDAUTH), so tag releases can still publish with provenance. No runtime code or dependency changes.
+
 ## [0.6.3] - 2026-12-20
 
 - Add v2 modules, tests and main-entry wiring.
