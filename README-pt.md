@@ -7,7 +7,7 @@
 
 # dsh-plugin-guide
 
-Versão atual `0.6.2`.
+Versão atual `0.6.3`.
 
 **Faça a pergunta certa antes de construir: esclareça as camadas ENTRY / FLOW / BOOST de um plugin DSH e deixe o veredito para a ferramenta que executa as verificações.**
 
