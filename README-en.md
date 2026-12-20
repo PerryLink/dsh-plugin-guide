@@ -7,7 +7,7 @@
 
 # dsh-plugin-guide
 
-Current version `0.6.5`.
+Current version `0.6.6`.
 
 **Ask the right question before you build: pin down a DSH plugin's ENTRY / FLOW / BOOST layers, then hand the verdict to the tool that actually runs the checks.**
 
