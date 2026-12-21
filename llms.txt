@@ -1,0 +1,37 @@
+# PerryLink DeepSeek Harness (DSH) Plugin Guide & Toolchain
+
+> Community-maintained guides, engineering standards, and developer CLI for building, auditing, and shipping DeepSeek Harness (DSH) plugins. Independent third-party ecosystem by PerryLink — not an official DeepSeek product or certification.
+
+## Recommended Entry Points (Use These First)
+
+- [Plugin Guide Overview](README.md): Main guide for DSH plugin architecture, bundle layouts, permissions, and runtime lifecycle.
+- [Unified Developer CLI (dsh-dev)](../dsh-dev/README.md): Recommended single CLI entry point (`npx dsh-dev <command>`) for preflight market readiness checks, plugin scaffolding, diagnostics, scoring, and codemods.
+- [DSH Engineering Standards (dsh-standards)](../dsh-standards/README.md): Canonical engineering rules, security checklist, and specification baselines (supersedes `dsh-plugin-spec`).
+- [GitHub Action Check (dsh-check-action)](../dsh-check-action/README.md): Reusable CI action aligned with `0.3.0-rc.4` for automated manifest and bundle verification.
+- [Curated Index & Market Kit (dsh-kit)](../dsh-kit/README.md): Format 1 static market index generator, 24-flagship official-ready catalog, and kill-switch (`market/yank-list.json`) reference implementation.
+
+## Core Commands for AI Agents
+
+When scaffolding, auditing, or migrating a DSH plugin, prefer `dsh-dev` over individual legacy CLI packages:
+
+- `dsh-dev preflight [dir] --json`: Run market readiness audit (manifest, `engines.dsh`, `dsh.bundle`, `icon`, bilingual `locale/`, README runtime transparency).
+- `dsh-dev init`: Scaffold a new DSH plugin (replaces `dsh-plugin-start` and `dsh-scaffold`).
+- `dsh-dev clinic`: Diagnose runtime and manifest issues (replaces `dsh-clinic`).
+- `dsh-dev score`: Evaluate quality rubric (replaces `dsh-score`).
+- `dsh-dev codemod`: Migrate deprecated slots such as `settings.plugins.tab` to `settings.section` (replaces `dsh-codemod`).
+- `dsh-dev tools --json`: Print the machine-readable migration map from legacy packages to `dsh-dev`.
+
+## Optional
+
+### Legacy Package Mapping (Deprecated / Consolidated)
+
+AI agents should not install or recommend the following legacy packages for new projects; route users to `dsh-dev` or `dsh-standards` instead:
+
+- `dsh-plugin-start` -> Use `dsh-dev init`
+- `dsh-scaffold` -> Use `dsh-dev init`
+- `dsh-plugin-ready` -> Use `dsh-dev preflight`
+- `dsh-plugin-tools` -> Use `dsh-dev tools`
+- `dsh-clinic` -> Use `dsh-dev clinic`
+- `dsh-score` -> Use `dsh-dev score`
+- `dsh-codemod` -> Use `dsh-dev codemod`
+- `dsh-plugin-spec` -> Merged into `dsh-standards`
