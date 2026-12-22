@@ -121,6 +121,24 @@
         "Where are the Session.append overloads documented?",
         "What are the historical window-region notes?"
       ]
+    },
+    {
+      "id": "configuration",
+      "title": "Configuration reference",
+      "path": "docs/configuration.md",
+      "questions": [
+        "How is dsh-plugin-guide configured?",
+        "Which Cordis config keys does it read?"
+      ]
+    },
+    {
+      "id": "family",
+      "title": "PerryLink plugin family",
+      "path": "docs/family.md",
+      "questions": [
+        "Which plugins belong to the PerryLink family?",
+        "Where is the plugin catalog?"
+      ]
     }
   ]
 }

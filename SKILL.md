@@ -25,6 +25,7 @@ documentation. This guide owns quality questions, evidence, and cross-version
 deltas; it does not replace API documentation.
 A machine-readable topic map is in `docs/routes.json`; use it when you need to
 choose between pages.
+Reference pages generated with the plugin (`docs/configuration.md`, `docs/family.md`) are indexed in the same map.
 
 ## The three layers
 
