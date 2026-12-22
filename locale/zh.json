@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "DSH 插件指南",
-    "description": "DSH 插件与扩展质量指南：ENTRY 检查、FLOW 用户旅程、BOOST 实践、宿主版本差异与组合证据。检查交给 dsh-standards；不是认证，也不排名。"
+    "description": "DSH 插件与扩展质量指南与按需技能：梳理 ENTRY 检查、FLOW 用户旅程、BOOST 实践、宿主版本差异与组合证据，并将一致性检查路由至 dsh-standards。",
+    "detail": "详见 README.md：纯社区指南层与按需加载的 agent 技能，定位为质量地图与检查路由，不替代认证、打分或安全审计。"
   }
 }

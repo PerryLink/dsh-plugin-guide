@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "DSH Plugin Guide",
-    "description": "A practical guide to DSH plugin and extension quality: ENTRY checks, FLOW journeys, BOOST practices, host-version deltas, and composition evidence. Routes checks to dsh-standards; not a certification or ranking."
+    "description": "A practical community guide and on-demand agent skill for DeepSeek Harness plugin quality: ENTRY checks, FLOW journeys, BOOST practices, host-version deltas, and composition evidence.",
+    "detail": "See README-en.md: routes conformance checks to dsh-standards and spec clauses to dsh-plugin-spec; community guide rather than certification, scoring, or security audit."
   }
 }
