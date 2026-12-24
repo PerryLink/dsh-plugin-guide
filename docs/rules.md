@@ -125,11 +125,11 @@ FAIL, and the command still exits `0`. Exit `0` therefore does not mean the
 range was judged.
 
 Pass the host you actually target — for the current baseline that is
-`0.3.0-rc.4`:
+`0.4.0-alpha.1`:
 
 ```sh
 npx -y dsh-standards@1.7.0 check . --scope entry --entry-claim static --no-exec \
-  --host-version 0.3.0-rc.4
+  --host-version 0.4.0-alpha.1
 ```
 
 The raw checker (`dsh-plugin-verify`) differs: with neither `--host-version` nor

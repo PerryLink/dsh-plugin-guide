@@ -13,7 +13,7 @@ routes work to the tool that owns the verdict.
 Read `docs/levels.md` before answering a “which level / is this good?” question.
 Before a plugin is published, walk `docs/release-checklist.md`.
 It defines the three layers and the difference between a check and advice.
-The current host baseline is DSH `0.3.0-rc.4` (2026-12-18) / Cordis `4.2.1`;
+The current host baseline is DSH `0.4.0-alpha.1` (2026-12-24) / Cordis `4.2.2-alpha.3`;
 read `docs/host-delta.md` for the plugin-facing changes and
 `docs/forms.md` / `docs/composition.md` for extension forms and suite quality.
 The historical `0.2.2-rc.3`-line notes (bundle updates, `Session.append`

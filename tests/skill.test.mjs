@@ -75,7 +75,7 @@ test('README current-version lines match package.json', () => {
 test('README, SKILL, docs, and package share one host baseline', () => {
   const baseline = baselineOf()
   const levels = read('docs/levels.md')
-  assert.match(levels, /Cordis `4\.2\.1`/, 'the current baseline records the Cordis line the host ships')
+  assert.match(levels, /Cordis `4\.2\.2-alpha\.3`/, 'the current baseline records the Cordis line the host ships')
   assert.match(levels, /Cordis `4\.2\.0`/, 'the previous rc.1 Cordis baseline stays as history')
   assert.match(levels, /0\.3\.0-rc\.3/, 'the previous rc.3 baseline stays as history')
   assert.match(levels, /0\.2\.2-rc\.3/, 'the older rc.3 baseline stays as history')
@@ -119,6 +119,7 @@ test('README, SKILL, docs, and package share one host baseline', () => {
 
 test('documented host ranges use the host includePrerelease matcher', () => {
   assert.ok(semver.satisfies('0.3.0-rc.4', pkg.engines.dsh, { includePrerelease: true }))
+  assert.ok(semver.satisfies('0.4.0-alpha.1', pkg.engines.dsh, { includePrerelease: true }))
   assert.ok(semver.satisfies('0.3.0', pkg.engines.dsh, { includePrerelease: true }))
   for (const old of ['0.2.2-rc.5', '0.2.3-alpha.4', '0.3.0-rc.2', '0.3.0-rc.3']) {
     assert.equal(semver.satisfies(old, pkg.engines.dsh, { includePrerelease: true }), false, `${old} is below the supported floor`)

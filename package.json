@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-guide",
-  "version": "0.6.9",
+  "version": "0.6.10",
   "description": "Practical community guide and on-demand agent skill for DeepSeek Harness plugin quality: ENTRY checks, FLOW user journeys, BOOST patterns, host-version deltas, and composition evidence.",
   "type": "module",
   "main": "index.js",
@@ -36,7 +36,7 @@
   },
   "engines": {
     "node": ">=24.9.0 <25",
-    "dsh": ">=0.3.0-rc.4 <0.5.0-0"
+    "dsh": ">=0.3.0-rc.4 <0.5.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
   },
   "keywords": [
     "dsh",
@@ -120,7 +120,8 @@
         "0.3.0-rc.1",
         "0.3.0-rc.2",
         "0.3.0-rc.3",
-        "0.3.0-rc.4"
+        "0.3.0-rc.4",
+        "0.4.0-alpha.1"
       ]
     },
     "capability": {

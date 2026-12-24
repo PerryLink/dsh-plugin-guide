@@ -4,3 +4,6 @@ allowBuilds:
   koffi: true
   node-pty: true
   protobufjs: true
+
+minimumReleaseAgeExclude:
+  - '@deepseek-ai/*'
