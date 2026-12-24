@@ -245,6 +245,18 @@ DSC-14  FAIL  C-14  L1  G4 failed: dsh.client has no package-root row or missing
 That is the same condition on a runtime claim. Without `--host`, a client is
 `DSH-ENTRY recognized` at best, and `DSC-14` is `NA`: build-only is not runtime.
 
+<a id="dsh-040-migration"></a>
+## DSH `0.4.0-alpha.1` migration checklist
+
+Keep `engines.dsh` capped at `<0.4.0-0` until `v0.4.0` GA (or publish a `next` prerelease tag after live verification). Before widening `engines.dsh`, check these six 0.4.0 runtime deltas:
+
+- **Cordis event options**: `ctx.on` / `ctx.once` reject a boolean third argument; pass `{ prepend: true }` instead.
+- **Cordis associated service keys**: 0.4.0 prefers colon keys (`remote:foo`); when calling `ctx.get(...)` directly, probe `remote:foo` first and fall back to `remote.foo` for 0.3.x compatibility.
+- **Request finish event**: `agent/request-error` is replaced by `agent/request-finish`; dual-listen if you support both 0.3.x and 0.4.0+.
+- **Removed host package/symbols**: `@deepseek-ai/dsh-agent-tool-presentation`, `agentCarrier`, `parentAgentOptionsForDelegation`, and `workflow`/`ralph` tools are removed.
+- **Subagent structured output**: 0.4.0 removed the subagent `outputSchema` / `result.structured` protocol; parse JSON from the child's final reply text when `structured` is absent.
+- **Multi-folder workspaces & auxiliary models**: `workspaceRegistry` entries may carry `workspace.paths[]` in addition to `workspace.path`, and hosts may expose auxiliary models (titles, translation, Timeline, Auto review) for optional feature-detected routing.
+
 <a id="verify"></a>
 ## Verify what you copied
 
