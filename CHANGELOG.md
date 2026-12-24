@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.6.9] - 2026-12-24
+
+### Changed
+
+- docs: add DSH 0.4.0-alpha.1 migration checklist to recipes
+
 ## [0.6.8] - 2026-12-23
 
 - Maintenance release: sync the latest repository state, metadata and documentation.
