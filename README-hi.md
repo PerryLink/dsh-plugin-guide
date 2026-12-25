@@ -67,7 +67,7 @@ Review ./my-plugin with dsh-plugin-guide: give the ENTRY status first and list w
 ## संगतता
 
 <!-- automd:compat -->
-DSH `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Zero runtime dependencies · Last verified on `dsh-v0.3.0-rc.4` (2026-12-18)
+DSH `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Zero runtime dependencies · Last verified on `dsh-v0.3.0-rc.4` (2026-12-18)
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
