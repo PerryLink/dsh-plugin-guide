@@ -37,7 +37,7 @@ dsh --profile web --dump-config | grep -A2 'id: dsh-plugin-guide'
 ## 核心能力
 
 - **三层质量地图**：区分 `ENTRY`、`FLOW`、`BOOST` 三条独立轨道，明确 `static` ≠ `runtime`、`recognized` ≠ `pass`、`not-run` ≠ `pass`。
-- **清晰的生态分工**：本包负责文字指南与检查路由；执行总包在 [`dsh-standards`](https://github.com/PerryLink/dsh-standards)，底层条款在 `dsh-plugin-spec`，脚手架与开发 CLI 在 [`dsh-primer`](https://github.com/PerryLink/dsh-primer)。
+- **清晰的生态分工**：本包负责文字指南与检查路由；执行总包在 [`dsh-standards`](https://github.com/PerryLink/dsh-standards)，底层条款在 `dsh-plugin-spec`，新项目脚手架在 [`dsh-plugin-start`](https://github.com/PerryLink/dsh-plugin-start)（旧版 `dsh-primer` 已退役）。
 - **按需加载技能**：通过 `index.js` 读取 `SKILL.md` 并以目录型 `resourceBase` 注册 `dsh-plugin-guide` 技能，不占用常驻系统提示词。
 - **零构建直出**：无编译步骤，卸载即通过 Cordis effect 彻底撤回注册。
 
@@ -85,7 +85,7 @@ npx -p dsh-standards dsh-levels ./my-plugin --format json
 
 ## FAQ
 
-- **原来的脚手架和 `dsh-plugin-dev` CLI 去哪了？** 自 `0.4.0` 起已迁至 [`dsh-primer`](https://github.com/PerryLink/dsh-primer)，本包专注指南层。
+- **原来的脚手架和 `dsh-plugin-dev` CLI 去哪了？** 新项目脚手架已迁至 [`dsh-plugin-start`](https://github.com/PerryLink/dsh-plugin-start)（旧版 `dsh-primer` 已退役），合规检查在 [`dsh-standards`](https://github.com/PerryLink/dsh-standards)，本包专注指南层。
 - **安装后会拖慢日常对话上下文吗？** 不会，技能仅在被触发或点名时按需加载。
 - **为什么 `not-run` 不能写成 `pass`？** 证据规则要求每条 `pass` 都带命令、产物、环境与日期；未运行的层必须保持 `not-run`。
 

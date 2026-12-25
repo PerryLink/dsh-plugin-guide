@@ -37,7 +37,7 @@ Review ./my-plugin with dsh-plugin-guide: give the ENTRY status first and list w
 ## Core Capabilities
 
 - **Three-track quality map**: Keeps `ENTRY`, `FLOW`, and `BOOST` distinct and enforces evidence discipline (`static` ≠ `runtime`, `recognized` ≠ `pass`, `not-run` ≠ `pass`).
-- **Clear package boundaries**: Guidance and routing live here; executable checks live in [`dsh-standards`](https://github.com/PerryLink/dsh-standards), spec clauses in `dsh-plugin-spec`, and scaffolding/CLI tooling in [`dsh-primer`](https://github.com/PerryLink/dsh-primer).
+- **Clear package boundaries**: Guidance and routing live here; executable checks live in [`dsh-standards`](https://github.com/PerryLink/dsh-standards), spec clauses in `dsh-plugin-spec`, and project scaffolding in [`dsh-plugin-start`](https://github.com/PerryLink/dsh-plugin-start) (legacy `dsh-primer` is deprecated).
 - **On-demand bundled skill**: Registers `SKILL.md` with a directory `resourceBase` so it loads only when requested without bloating system prompts.
 - **Zero build step**: Ships `index.js`, `SKILL.md`, and `docs/` directly and unregisters cleanly on uninstall.
 
@@ -85,7 +85,7 @@ npx -p dsh-standards dsh-levels ./my-plugin --format json
 
 ## FAQ
 
-- **Where did the scaffolder and `dsh-plugin-dev` CLI move?** Since `0.4.0`, they live in [`dsh-primer`](https://github.com/PerryLink/dsh-primer); this package focuses on guidance.
+- **Where did the scaffolder and `dsh-plugin-dev` CLI move?** Scaffolding now lives in [`dsh-plugin-start`](https://github.com/PerryLink/dsh-plugin-start) (legacy `dsh-primer` is deprecated) and executable checks live in [`dsh-standards`](https://github.com/PerryLink/dsh-standards); this package focuses on guidance.
 - **Does it add tokens to every conversation?** No; the skill loads only when invoked.
 - **Why can't `not-run` be reported as `pass`?** Evidence rules require command, artifact, environment, and date for every `pass`.
 
