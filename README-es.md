@@ -26,6 +26,8 @@ dsh plugin --profile web add dsh-plugin-guide
 
 ```sh
 dsh --profile web --dump-config | grep -A2 'id: dsh-plugin-guide'
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String 'id: dsh-plugin-guide'
 ```
 
 3. Invoca la habilidad bajo demanda en una sesión para revisar un complemento:

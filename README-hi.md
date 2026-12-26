@@ -26,6 +26,8 @@ dsh plugin --profile web add dsh-plugin-guide
 
 ```sh
 dsh --profile web --dump-config | grep -A2 'id: dsh-plugin-guide'
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String 'id: dsh-plugin-guide'
 ```
 
 3. किसी प्लगइन की समीक्षा करने के लिए सत्र में ऑन-डिमांड स्किल को कॉल करें:

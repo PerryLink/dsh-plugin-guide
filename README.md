@@ -25,7 +25,10 @@ dsh plugin --profile web add dsh-plugin-guide
 2. 核对挂载状态：
 
 ```sh
+# macOS / Linux
 dsh --profile web --dump-config | grep -A2 'id: dsh-plugin-guide'
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String 'id: dsh-plugin-guide' -Context 0,2
 ```
 
 3. 在对话中按需调用该技能审阅目标插件：

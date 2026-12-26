@@ -25,7 +25,10 @@ dsh plugin --profile web add dsh-plugin-guide
 2. Verify the mounted row:
 
 ```sh
+# macOS / Linux
 dsh --profile web --dump-config | grep -A2 'id: dsh-plugin-guide'
+# Windows PowerShell
+dsh --profile web --dump-config | Select-String 'id: dsh-plugin-guide' -Context 0,2
 ```
 
 3. Invoke the on-demand skill in a session to review a plugin:
