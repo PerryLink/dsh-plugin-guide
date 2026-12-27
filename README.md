@@ -80,7 +80,7 @@ dsh --profile web --dump-config | Select-String 'id: dsh-plugin-guide' -Context 
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 零运行时依赖 · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-27）
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 零运行时依赖 · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-27）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
