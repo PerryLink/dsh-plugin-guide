@@ -70,7 +70,7 @@ See [docs/configuration.md](docs/configuration.md). This package declares no Sch
 ## Compatibility
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · Zero runtime dependencies · Last verified on `dsh-v0.4.0-alpha.1` (2026-12-24)
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · Zero runtime dependencies · Last verified on `dsh-v0.4.0-rc.1` (2026-12-27)
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

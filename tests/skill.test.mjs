@@ -120,6 +120,7 @@ test('README, SKILL, docs, and package share one host baseline', () => {
 test('documented host ranges use the host includePrerelease matcher', () => {
   assert.ok(semver.satisfies('0.3.0-rc.4', pkg.engines.dsh, { includePrerelease: true }))
   assert.ok(semver.satisfies('0.4.0-alpha.1', pkg.engines.dsh, { includePrerelease: true }))
+  assert.ok(semver.satisfies('0.4.0-rc.1', pkg.engines.dsh, { includePrerelease: true }))
   assert.ok(semver.satisfies('0.3.0', pkg.engines.dsh, { includePrerelease: true }))
   for (const old of ['0.2.2-rc.5', '0.2.3-alpha.4', '0.3.0-rc.2', '0.3.0-rc.3']) {
     assert.equal(semver.satisfies(old, pkg.engines.dsh, { includePrerelease: true }), false, `${old} is below the supported floor`)

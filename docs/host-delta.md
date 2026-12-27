@@ -6,12 +6,46 @@ changed in the host between those tracks and what a plugin must re-verify.
 The upstream documentation owns API behavior. Use this page for the short list
 of author-facing changes and its links to the exact guide.
 
-> **Current baseline (2026-12-18):** DSH `0.3.0-rc.4` (tag
-> `dsh-v0.3.0-rc.4`, commit `22a53e17`), Cordis `4.2.1` (vendored), Node
+> **Current baseline (2026-12-26):** DSH `0.4.0-rc.1` (tag
+> `dsh-v0.4.0-rc.1`, commit `a27af8b`), Cordis `4.2.1` (vendored), Node
 > `^24.22.3 || >=26.13.1`.
 
 <a id="current-host"></a>
-## Current host: `0.3.0-rc.4`
+## Current host: `0.4.0-rc.1`
+
+- **Published `2026-12-26T16:14:27Z` as `dsh-v0.4.0-rc.1` (`a27af8b`).** See the
+  [release notes](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1),
+  [diff from `0.3.0-rc.5`](https://github.com/deepseek-ai/deepseek-harness/compare/dsh-v0.3.0-rc.5...dsh-v0.4.0-rc.1),
+  and [upgrade guide index](https://github.com/deepseek-ai/deepseek-harness/tree/master/docs/upgrade-guide).
+- **`MessageSourceMap` moved to `@deepseek-ai/dsh-llm/types`.** Plugins that
+  augment `MessageSourceMap` should declare dual module augmentation on both
+  `@deepseek-ai/dsh-llm` and `@deepseek-ai/dsh-llm/types` so TypeScript builds
+  stay compatible across `0.3.x` and `0.4.0-rc.1`.
+- **`AgentLoop.create` replaced by `ctx.agents.create`.** Callers creating or
+  resuming agents programmatically must use `ctx.agents.create()` / `.resume()`.
+- **Cordis 4.x Fiber lifecycle & reactive service binding.** Use
+  `ctx.fiber?.signal` (and `AbortSignal.any(...)` fusion for tool/IO calls),
+  named `ctx.effect(fn, label)` disposers, `ctx.inject(['service'], ...)` for
+  optional late-mounted services, and `isConcurrencySafe` on read-only tools.
+- **`sessionSearch` and `tools/pre-execute` waterfall contracts.** Read-only
+  search and pre-execution hooks can integrate with the `0.4.0-rc.1` session
+  search service and waterfall contracts cleanly.
+
+<a id="re-verify"></a>
+### Re-verify on `0.4.0-rc.1`
+
+1. Re-run the ENTRY check with `--host-version 0.4.0-rc.1` and confirm
+   `engines.dsh` admits `0.4.0-rc.1` (for example `>=0.3.0-rc.4 <0.5.0-0`),
+   then boot the real profile.
+2. If you augment `MessageSourceMap`, verify TypeScript compilation against
+   `@deepseek-ai/dsh-llm/types` as well as `@deepseek-ai/dsh-llm`.
+3. If your plugin registers optional-service bridges or long-running tools,
+   verify unload safety (`ctx.fiber?.signal?.aborted`) and late-mount service
+   injection (`ctx.inject`).
+
+## Earlier `0.3.0` deltas
+
+### `0.3.0-rc.4`
 
 - **There is no new upgrade guide in 0.3.0-rc.4.** The rc.3 → rc.4 delta is the
   release bump plus `8cf7820f06 fix(bash): backport optional runtime descriptions`,

@@ -36,7 +36,7 @@
   },
   "engines": {
     "node": ">=24.9.0 <25",
-    "dsh": ">=0.3.0-rc.4 <0.5.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
+    "dsh": ">=0.3.0-rc.4 <0.5.0-0"
   },
   "keywords": [
     "dsh",
@@ -47,7 +47,8 @@
     "standards",
     "checklist",
     "guide",
-    "documentation"
+    "documentation",
+    "perrylink"
   ],
   "license": "Apache-2.0",
   "repository": {
@@ -121,7 +122,8 @@
         "0.3.0-rc.2",
         "0.3.0-rc.3",
         "0.3.0-rc.4",
-        "0.4.0-alpha.1"
+        "0.4.0-alpha.1",
+        "0.4.0-rc.1"
       ]
     },
     "capability": {

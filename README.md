@@ -10,6 +10,11 @@
 
 *真实截图（2026-12-13，DSH `0.3.0-rc.1`）：Plugins → Installed 详情页，显示 `DSH Plugin Guide` 与组件状态 `1 total · 1 running`。*
 
+
+### 装完后第一句试试
+
+> 使用 dsh-plugin-guide 对当前工作区执行一次快速检查并输出结构化摘要。
+
 ## 简介
 
 `dsh-plugin-guide` 是 DeepSeek Harness 插件与扩展质量的社区指南层及按需 Agent 技能：系统梳理 `ENTRY`（识别与启动）、`FLOW`（安装/配置/使用/升级/卸载用户旅程）与 `BOOST`（Cordis 最佳实践）三层问题地图、宿主版本差异与证据纪律，并将实际一致性检查路由至 [`dsh-standards`](https://github.com/PerryLink/dsh-standards)。
@@ -36,6 +41,11 @@ dsh --profile web --dump-config | Select-String 'id: dsh-plugin-guide' -Context 
 ```text
 用 dsh-plugin-guide 审一下 ./my-plugin：先给 ENTRY 结论，再说明哪些层是 not-run。
 ```
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -70,7 +80,7 @@ dsh --profile web --dump-config | Select-String 'id: dsh-plugin-guide' -Context 
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 零运行时依赖 · 最近核验 `dsh-v0.4.0-alpha.1`（2026-12-24）
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 零运行时依赖 · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-27）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
