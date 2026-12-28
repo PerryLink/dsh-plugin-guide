@@ -103,8 +103,16 @@ test('README, SKILL, docs, and package share one host baseline', () => {
 
   const workflow = read('.github/workflows/verify.yml')
   assert.match(workflow, new RegExp(`'${escapeRegExp(baseline)}'`), 'CI must exercise the current baseline')
-  assert.match(workflow, /'0\.3\.0-rc\.2'/, 'CI must keep the preceding rc line in the compatibility matrix')
-  assert.match(workflow, /'0\.3\.0-rc\.3'/, 'CI must keep the previous rc.3 baseline in the compatibility matrix')
+  const matrixSource = /dsh:\s*\[([^\]]+)\]/u.exec(workflow)?.[1] ?? ''
+  const matrix = [...matrixSource.matchAll(/['"]([^'"]+)['"]/g)].map((match) => match[1])
+  const supportedHosts = (pkg.dshWorkshop?.compatibility?.dshVersions ?? [])
+    .filter((version) => semver.satisfies(version, pkg.engines.dsh, { includePrerelease: true }))
+  for (const version of supportedHosts) {
+    assert.ok(matrix.includes(version), `CI compatibility matrix must exercise supported host ${version}`)
+  }
+  for (const version of matrix) {
+    assert.ok(supportedHosts.includes(version), `CI compatibility matrix must not exercise unsupported host ${version}`)
+  }
   assert.match(workflow, /dsh-standards@1\.7\.0/, 'CI self-audit must pin the documented checker')
 
   const nodeFloor = /^\^?(?:>=)?(\d+\.\d+\.\d+)/u.exec(pkg.engines.node)?.[1]
