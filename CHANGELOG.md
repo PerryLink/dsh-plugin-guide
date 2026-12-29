@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.6.13] - 2026-12-29
+
+- docs: align the host baseline with DeepSeek Harness `0.4.0-rc.1` / vendored `@deepseek-ai/cordis@4.3.0`; expand `docs/host-delta.md` with removed 0.4 APIs and a cross-era silent-failure summary; update SKILL routes, the levels baseline and the verify matrix smoke probe.
+- ci/docs: replace `npm ci` with `npm install --no-audit --no-fund` in workflows and contributor instructions after removing the redundant `package-lock.json`.
+- chore: drop `package-lock.json`.
+
 ## [0.6.12] - 2026-12-27
 
 - Compatibility: support DeepSeek Harness `0.4.0-rc.1` and Node `>=24.9.0 <25 || >=26.13.1`.

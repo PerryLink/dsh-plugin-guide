@@ -13,7 +13,7 @@ belong in `dsh-standards` and `dsh-plugin-spec`.
 ## Pull requests
 
 - Keep the change focused; explain the user-visible effect.
-- Run `npm ci`, `npm run check`, and `npm pack --dry-run` before pushing.
+- Run `npm install --no-audit --no-fund`, `npm run check`, and `npm pack --dry-run` before pushing.
 - Update `CHANGELOG.md` when behavior, routing, or boundaries change.
 - A host-version update changes the baseline, README stamps, compatibility
   list, and CI matrix together; attach the host tag and evidence.

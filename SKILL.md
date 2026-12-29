@@ -13,9 +13,10 @@ routes work to the tool that owns the verdict.
 Read `docs/levels.md` before answering a “which level / is this good?” question.
 Before a plugin is published, walk `docs/release-checklist.md`.
 It defines the three layers and the difference between a check and advice.
-The current host baseline is DSH `0.4.0-rc.1` (2026-12-27) / Cordis `4.2.2-alpha.3+`;
-read `docs/host-delta.md` for the plugin-facing changes and
-`docs/forms.md` / `docs/composition.md` for extension forms and suite quality.
+The current host baseline is DSH `0.4.0-rc.1` (2026-12-29, commit `a27af8b`) / vendored `@deepseek-ai/cordis@4.3.0`;
+read `docs/host-delta.md` for the plugin-facing changes and silent failure modes,
+`dsh-standards/spec/version-lessons.json` or `dsh-primer/guide/version-lessons.md` for the full 0.0.1→0.4.0-rc.1 era lessons,
+and `docs/forms.md` / `docs/composition.md` for extension forms and suite quality.
 The historical `0.2.2-rc.3`-line notes (bundle updates, `Session.append`
 overloads, window regions) are in `docs/rc3-notes.md`.
 

@@ -192,8 +192,9 @@ test('release docs keep the pinned checker and historical host notes', () => {
   }
 
   const hostDelta = read('docs/host-delta.md')
+  assert.match(hostDelta, /0\.4\.0-rc\.1/)
   assert.match(hostDelta, /0\.3\.0-rc\.3/)
-  assert.match(hostDelta, /Cordis `4\.2\.1`/)
+  assert.match(hostDelta, /@deepseek-ai\/cordis@4\.3\.0/)
   for (const token of ['preset-chat', 'offerSkill', 'timeoutMs', 'config.allow']) {
     assert.match(hostDelta, new RegExp(token.replace('.', '\\.')), `host-delta must cover ${token}`)
   }

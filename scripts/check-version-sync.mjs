@@ -71,8 +71,9 @@ if (typeof dshEngine !== 'string' || dshEngine.trim() === '') {
 }
 
 const nodeEngine = pkg.engines?.node
-if (nodeEngine !== '^24.22.3 || >=26.13.1') {
-  warnings.push(`engines.node is "${nodeEngine ?? '<missing>'}"; host requires "^24.22.3 || >=26.13.1"`)
+const ACCEPTED_NODE_ENGINES = new Set(['^24.22.3 || >=26.13.1', '>=24.9.0 <25 || >=26.13.1'])
+if (!ACCEPTED_NODE_ENGINES.has(nodeEngine)) {
+  warnings.push(`engines.node is "${nodeEngine ?? '<missing>'}"; expected "^24.22.3 || >=26.13.1" (host floor) or ">=24.9.0 <25 || >=26.13.1" (broad plugin compatibility)`)
 }
 
 if (fs.existsSync(path.join(root, 'CHANGELOG.md'))) {

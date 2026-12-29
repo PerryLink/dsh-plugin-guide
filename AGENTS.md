@@ -16,7 +16,7 @@ published as the packaged skill's resources.
 Run from the repository root; every command below is declared in package.json.
 
 ```
-npm ci
+npm install --no-audit --no-fund
 npm run test
 npm run check
 ```

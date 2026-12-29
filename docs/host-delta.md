@@ -6,8 +6,9 @@ changed in the host between those tracks and what a plugin must re-verify.
 The upstream documentation owns API behavior. Use this page for the short list
 of author-facing changes and its links to the exact guide.
 
-> **Current baseline (2026-12-26):** DSH `0.4.0-rc.1` (tag
-> `dsh-v0.4.0-rc.1`, commit `a27af8b`), Cordis `4.2.1` (vendored), Node
+> **Current baseline (2026-12-29):** DSH `0.4.0-rc.1` (tag
+> `dsh-v0.4.0-rc.1`, commit `a27af8b`, published `2026-12-26T16:14:27Z`),
+> vendored `@deepseek-ai/cordis@4.3.0` (upstream `4.0.0-rc.16`), Node
 > `^24.22.3 || >=26.13.1`.
 
 <a id="current-host"></a>
@@ -17,33 +18,51 @@ of author-facing changes and its links to the exact guide.
   [release notes](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1),
   [diff from `0.3.0-rc.5`](https://github.com/deepseek-ai/deepseek-harness/compare/dsh-v0.3.0-rc.5...dsh-v0.4.0-rc.1),
   and [upgrade guide index](https://github.com/deepseek-ai/deepseek-harness/tree/master/docs/upgrade-guide).
+- **Vendored `@deepseek-ai/cordis@4.3.0` (not `4.2.1`, and never public npm `cordis`).**
+  Public npm `cordis` stops at `4.0.0-rc.16` and lacks `ctx.reflect.provide`,
+  throwing `TypeError` at runtime. Always depend on `@deepseek-ai/cordis` as a
+  `peerDependency` / `devDependency`.
 - **`MessageSourceMap` moved to `@deepseek-ai/dsh-llm/types`.** Plugins that
   augment `MessageSourceMap` should declare dual module augmentation on both
   `@deepseek-ai/dsh-llm` and `@deepseek-ai/dsh-llm/types` so TypeScript builds
   stay compatible across `0.3.x` and `0.4.0-rc.1`.
-- **`AgentLoop.create` replaced by `ctx.agents.create`.** Callers creating or
-  resuming agents programmatically must use `ctx.agents.create()` / `.resume()`.
-- **Cordis 4.x Fiber lifecycle & reactive service binding.** Use
-  `ctx.fiber?.signal` (and `AbortSignal.any(...)` fusion for tool/IO calls),
-  named `ctx.effect(fn, label)` disposers, `ctx.inject(['service'], ...)` for
-  optional late-mounted services, and `isConcurrencySafe` on read-only tools.
-- **`sessionSearch` and `tools/pre-execute` waterfall contracts.** Read-only
-  search and pre-execution hooks can integrate with the `0.4.0-rc.1` session
-  search service and waterfall contracts cleanly.
+- **Removed legacy APIs (`0.4.0-alpha.1`–`0.4.0-rc.1`).** `AgentLoop.create`
+  (use `ctx.agents.create()` / `.resume()`), `session/page` RPC (use
+  `sessionSearch` / current session APIs), `ChatSnapshot.legacy`, and the
+  built-in workflow / Ralph tools were removed.
+- **`pi-ai 1.11.0`, system prompt hot-reload, and TS 7.1.** `pi-ai 1.11.0`
+  removed 57 models and lowered 30 capability caps; system prompt hot-reload
+  adds `includeHarnessIdentity`, `includeRuntimeContext`, and `toolOrder`;
+  TypeScript 7.1 is now default.
+- **Cordis 4.3 Fiber lifecycle, colon service keys, & reactive service binding.**
+  Colon-separated service keys (PR #9865) and stricter `ctx.get` gating apply;
+  use `ctx.fiber?.signal` / `task()` (with `AbortSignal.any(...)`), named
+  `ctx.effect(fn, label)` disposers, `ctx.inject(['service'], ...)` for optional
+  late-mounted services, and `isConcurrencySafe` on read-only tools.
+- **`sessionSearch` and `environment/change`.** `SESSION_FORMAT_VERSION` stays
+  at `4` with 66 known events (including `environment/change`), and read-only
+  search hooks integrate with `sessionSearch` and `tools/pre-execute`.
 
 <a id="re-verify"></a>
 ### Re-verify on `0.4.0-rc.1`
 
 1. Re-run the ENTRY check with `--host-version 0.4.0-rc.1` and confirm
-   `engines.dsh` admits `0.4.0-rc.1` (for example `>=0.3.0-rc.4 <0.5.0-0`),
-   then boot the real profile.
+   `engines.dsh` admits `0.4.0-rc.1` (for example `>=0.3.0-rc.4 <0.5.0-0` or
+   `>=0.3.0-rc.4 <0.5.0-0 || >=0.4.0-alpha.1 <0.5.0-0`), then boot the real
+   profile.
 2. If you augment `MessageSourceMap`, verify TypeScript compilation against
    `@deepseek-ai/dsh-llm/types` as well as `@deepseek-ai/dsh-llm`.
-3. If your plugin registers optional-service bridges or long-running tools,
-   verify unload safety (`ctx.fiber?.signal?.aborted`) and late-mount service
-   injection (`ctx.inject`).
+3. Audit for removed `0.4.0` surfaces (`AgentLoop.create`, `session/page`,
+   `ChatSnapshot.legacy`, public `cordis`), and verify unload safety
+   (`ctx.fiber?.signal?.aborted`) and late-mount service injection (`ctx.inject`).
 
 ## Earlier `0.3.0` deltas
+
+### `0.3.0-rc.5`
+
+- **Published `2026-12-23`.** Backported optional runtime `description` to
+  `pwsh` (matching `0.3.0-rc.4`'s `bash` change) and fixed Web terminal cards
+  reporting exit code `0` when a foreground command timed out into background.
 
 ### `0.3.0-rc.4`
 
@@ -67,7 +86,7 @@ of author-facing changes and its links to the exact guide.
   and the [kernel review questions](boost.md#cordis-42-review-questions) remain
   the places to check signatures and semantics.
 
-<a id="re-verify"></a>
+<a id="re-verify-030-rc4"></a>
 ### Re-verify on `0.3.0-rc.4`
 
 1. If you parse, render, or synthesize `bash` calls, exercise both shapes: a
@@ -229,9 +248,34 @@ but a package moving from the `0.2.2` line to `0.3.0` must account for them.
   npm install paths all require it. See the
   [Node guide](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-rc.4/docs/upgrade-guide/v0.2.3-alpha.1/node-24-22-3/guide.md).
 
+## Cross-era summary & silent failure modes (`0.1.x` → `0.4.0-rc.1`)
+
+Across six DSH eras (`0.0.1`–`0.1.5` foundation, `0.1.6`–`0.1.7` HMR & V4
+session format, `0.2.0`–`0.2.2` `engines.dsh` gate & Node 24, `0.2.3` Cordis
+4.2 / React 19 / ToolRegistry overhaul, `0.3.0` exec-host & default CUA,
+`0.4.0-rc.1` Cordis 4.3.0 & legacy cleanup), the most dangerous regressions
+fail **silently** without compile errors:
+
+- **Unclosed prerelease upper bounds:** `<0.4.0` admits `0.4.0-rc.*` under
+  `includePrerelease: true`; always close with `-0` (`<0.4.0-0`, `<0.5.0-0`).
+- **Public npm `cordis` vs vendored `@deepseek-ai/cordis@4.3.0`:** installing
+  public `cordis` fails at runtime on missing `ctx.reflect.provide`.
+- **Silent config & event semantics drift:** `config.agents` in `agent-loop`
+  is silently ignored; Cordis 4.2+ `ctx.emit()` isolates listener throws so
+  a throwing listener no longer blocks later listeners.
+- **Default-on collisions:** `ui-cua` defaults to `enabled: true` and
+  `offerSkill: true`, overriding same-name custom skills unless configured.
+- **Packaging & CI traps:** use `README-<lang>.md` (never `README.<lang>.md`),
+  keep `@deepseek-ai/dsh*` out of runtime `dependencies`, avoid setting
+  `pnpm/action-setup` `version:` alongside `packageManager`, and omit
+  `setup-node` `registry-url` in OIDC Trusted Publishing workflows.
+
+For the full structured era ledger, see `dsh-standards/spec/version-lessons.json`
+and `dsh-primer/guide/version-lessons.md`.
+
 ## Version-axis rule
 
-A plugin is not “0.3.0-compatible” because its semver range admits 0.3.0.
+A plugin is not “0.4.0-compatible” because its semver range admits 0.4.0-rc.1.
 Record the host tag, Cordis version, platform, and runtime evidence; re-run
 the checks on the host you target; and keep unverified claims
 `not-run` / `not-measured`. The `0.2.2-rc.3` line notes in

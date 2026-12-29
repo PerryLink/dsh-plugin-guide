@@ -18,7 +18,7 @@ jobs:
         with:
           node-version: 24
       - name: Install dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
       - name: Check
         run: npm run check
       - name: Package dry-run
@@ -88,13 +88,13 @@ jobs:
           dsh --profile compat --dump-config > dump.txt
           grep -q 'dsh-plugin-guide' dump.txt
       - name: Install the runtime smoke probe on the current host
-        if: matrix.dsh == '0.4.0-alpha.1'
+        if: matrix.dsh == '0.4.0-rc.1'
         run: |
           set -euo pipefail
           export DSH_HOME="$RUNNER_TEMP/dsh-home"
           dsh plugin --profile compat add "$GITHUB_WORKSPACE/tests/compat-smoke"
       - name: Boot the current host and resolve the guide skill
-        if: matrix.dsh == '0.4.0-alpha.1'
+        if: matrix.dsh == '0.4.0-rc.1'
         env:
           GUIDE_SMOKE_OUT: ${{ runner.temp }}/guide-skill-smoke.json
         run: |
