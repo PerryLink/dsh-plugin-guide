@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH プラグインガイド",
+    "description": "DeepSeek Harness プラグイン品質のための実践的コミュニティガイド兼オンデマンド agent スキル：ENTRY チェック、FLOW 導線、BOOST 実践、ホストバージョン差分、組み合わせ検証の根拠を整理。",
+    "detail": "詳細は README-ja.md を参照。適合チェックは dsh-standards、仕様条項は dsh-plugin-spec へ案内します。認証・採点・セキュリティ監査ではなくコミュニティガイドです。"
+  }
+}

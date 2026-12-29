@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "DSH-Plugin-Leitfaden",
+    "description": "Praktischer Community-Leitfaden und bedarfsgeladener Agent-Skill für die Qualität von DeepSeek-Harness-Plugins: ENTRY-Prüfungen, FLOW-Abläufe, BOOST-Praktiken, Host-Versionsunterschiede und Kompositionsnachweise.",
+    "detail": "Siehe README-de.md: leitet Konformitätsprüfungen an dsh-standards und Spezifikationsklauseln an dsh-plugin-spec weiter; Community-Leitfaden statt Zertifizierung, Bewertung oder Sicherheitsaudit."
+  }
+}

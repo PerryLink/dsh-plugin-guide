@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Guia de plugins DSH",
+    "description": "Guia comunitário prático e skill de agente sob demanda para qualidade de plugins DeepSeek Harness: verificações ENTRY, jornadas FLOW, práticas BOOST, diferenças entre versões do host e evidências de composição.",
+    "detail": "Veja README-pt.md: encaminha verificações de conformidade para dsh-standards e cláusulas de especificação para dsh-plugin-spec; guia comunitário, não certificação, pontuação ou auditoria de segurança."
+  }
+}

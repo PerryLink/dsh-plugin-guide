@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Guide des plugins DSH",
+    "description": "Guide communautaire pratique et compétence agent à la demande pour la qualité des plugins DeepSeek Harness : contrôles ENTRY, parcours FLOW, pratiques BOOST, écarts de version hôte et preuves de composition.",
+    "detail": "Voir README-fr.md : oriente les contrôles de conformité vers dsh-standards et les clauses de spécification vers dsh-plugin-spec ; guide communautaire et non certification, notation ou audit de sécurité."
+  }
+}

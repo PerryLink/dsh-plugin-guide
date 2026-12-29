@@ -13,10 +13,10 @@ const version = pkg.version
 const failures = []
 const warnings = []
 
-// All five README editions are published; every version line present must agree.
-const READMES = ['README.md', 'README-en.md', 'README-es.md', 'README-pt.md', 'README-hi.md']
+// All README editions are published; every version line present must agree.
+const READMES = ['README.md', 'README-zh-TW.md', 'README-en.md', 'README-fr.md', 'README-ru.md', 'README-es.md', 'README-pt.md', 'README-de.md', 'README-ja.md', 'README-hi.md']
 const REQUIRED = new Set(['README.md', 'README-en.md'])
-const CURRENT_VERSION = /(?:当前版本|Current version|Versión actual|Versão atual|वर्तमान संस्करण)[^\d`]{0,24}`?\s*v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)/iu
+const CURRENT_VERSION = /(?:当前版本|當前版本|Current version|Version actuelle|Текущая версия|Versión actual|Versão atual|Aktuelle Version|現在のバージョン|वर्तमान संस्करण)[^\d`]{0,24}`?\s*v?(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)/iu
 
 for (const file of READMES) {
   if (!fs.existsSync(path.join(root, file))) {
