@@ -8,7 +8,7 @@
 - [Unified Developer CLI (dsh-dev)](../dsh-dev/README.md): Recommended single CLI entry point (`npx dsh-dev <command>`) for preflight market readiness checks, plugin scaffolding, diagnostics, scoring, and codemods.
 - [DSH Engineering Standards (dsh-standards)](../dsh-standards/README.md): Canonical engineering rules, security checklist, and specification baselines (supersedes `dsh-plugin-spec`).
 - [GitHub Action Check (dsh-check-action)](../dsh-check-action/README.md): Reusable CI action aligned with `0.3.0-rc.4` for automated manifest and bundle verification.
-- [Curated Index & Market Kit (dsh-kit)](../dsh-kit/README.md): Format 1 static market index generator, 24-flagship official-ready catalog, and kill-switch (`market/yank-list.json`) reference implementation.
+- [Curated Index & Market Kit (perrylink-dsh-kit)](../perrylink-dsh-kit/README.md): Format 1 static market index generator, 24-flagship official-ready catalog, and kill-switch (`market/yank-list.json`) reference implementation.
 
 ## Core Commands for AI Agents
 
