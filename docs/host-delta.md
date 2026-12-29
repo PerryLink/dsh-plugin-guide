@@ -6,13 +6,22 @@ changed in the host between those tracks and what a plugin must re-verify.
 The upstream documentation owns API behavior. Use this page for the short list
 of author-facing changes and its links to the exact guide.
 
-> **Current baseline (2026-12-29):** DSH `0.4.0-rc.1` (tag
-> `dsh-v0.4.0-rc.1`, commit `a27af8b`, published `2026-12-26T16:14:27Z`),
-> vendored `@deepseek-ai/cordis@4.3.0` (upstream `4.0.0-rc.16`), Node
-> `^24.22.3 || >=26.13.1`.
+> **Current baseline (2026-12-29):** DSH `0.4.0-rc.1` (`latest`, tag
+> `dsh-v0.4.0-rc.1`, commit `a27af8b`, published `2026-12-26T16:14:27Z`) and
+> `0.4.0-rc.2` (`next`, tag `dsh-v0.4.0-rc.2`, commit `29eaced`, published
+> `2026-12-29T11:27:05Z`), vendored `@deepseek-ai/cordis@4.3.0` (upstream
+> `4.0.0-rc.16`), Node `^24.22.3 || >=26.13.1`.
+>
+> **Security & prerelease notes (`0.4.0-rc.2` / unreleased `0.4.1-alpha.1`):**
+> `0.4.0-rc.2` changes POSIX new text file mode for `write`, `apply_patch`, and
+> `ctx.fs.writeText` from `0o600` to `0o644` (keep credentials inside `0o700`
+> directories on shared Unix hosts). `0.4.1-alpha.1` exists on `master` only
+> (no tag/npm package yet, 15 unreleased upgrade guides including required
+> `FsWriteOptions { createMode }`); remember `<0.5.0-0` admits `0.4.1-alpha.1`
+> under `includePrerelease: true`, whereas `<0.4.1-0` gates it off until tested.
 
 <a id="current-host"></a>
-## Current host: `0.4.0-rc.1`
+## Current host: `0.4.0-rc.1` (and `0.4.0-rc.2` `next`)
 
 - **Published `2026-12-26T16:14:27Z` as `dsh-v0.4.0-rc.1` (`a27af8b`).** See the
   [release notes](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.4.0-rc.1),
