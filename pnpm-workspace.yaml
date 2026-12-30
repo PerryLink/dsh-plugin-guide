@@ -7,3 +7,4 @@ allowBuilds:
 
 minimumReleaseAgeExclude:
   - '@deepseek-ai/*'
+  - '@perrylink/dsh-core@0.1.0'
