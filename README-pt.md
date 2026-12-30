@@ -69,7 +69,7 @@ Consulte [docs/configuration.md](docs/configuration.md). Este pacote não declar
 ## Compatibilidade
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · Zero runtime dependencies · Last verified on `dsh-v0.4.0-rc.1` (2026-12-27)
+DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `^24.22.3 || >=26.13.1` · Zero runtime dependencies · Last verified on `dsh-v0.4.0-rc.1` (2026-12-27)
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

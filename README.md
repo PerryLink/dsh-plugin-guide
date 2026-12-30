@@ -13,7 +13,7 @@
 
 ### 装完后第一句试试
 
-> 使用 dsh-plugin-guide 对当前工作区执行一次快速检查并输出结构化摘要。
+> 用 `dsh-plugin-guide` 审一下 `./my-plugin`：先给出 ENTRY 结论，再说明 FLOW / BOOST 哪些层是 `not-run` 以及 0.4.1-alpha.1 兼容要点。
 
 ## 简介
 
@@ -80,7 +80,7 @@ dsh --profile web --dump-config | Select-String 'id: dsh-plugin-guide' -Context 
 ## 兼容性
 
 <!-- automd:compat -->
-DSH `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25 || >=26.13.1` · 零运行时依赖 · 最近核验 `dsh-v0.4.0-rc.1`（2026-12-27）
+DSH `>=0.4.0-rc.1 <0.5.0-0`（兼容基线 `dsh-v0.4.0-rc.1`，已对齐 `0.4.1-alpha.1`）· Node `^24.22.3 || >=26.13.1` · 零运行时依赖 · 最近核验 `dsh-v0.4.1-alpha.1`（2026-12-29）
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->

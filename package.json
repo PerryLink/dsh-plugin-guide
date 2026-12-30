@@ -40,7 +40,7 @@
     "check:published": "node scripts/check-published.mjs"
   },
   "engines": {
-    "node": ">=24.9.0 <25 || >=26.13.1",
+    "node": "^24.22.3 || >=26.13.1",
     "dsh": ">=0.3.0-rc.4 <0.5.0-0 || >=0.4.0-alpha.1 <0.5.0-0"
   },
   "keywords": [
@@ -128,7 +128,8 @@
         "0.3.0-rc.3",
         "0.3.0-rc.4",
         "0.4.0-alpha.1",
-        "0.4.0-rc.1"
+        "0.4.0-rc.1",
+        "0.4.1-alpha.1"
       ]
     },
     "capability": {

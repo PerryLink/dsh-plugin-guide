@@ -40,7 +40,7 @@ export function splitFrontmatter(text) {
  * @param ctx - Cordis context with the injected `skills` service.
  */
 export function apply(ctx) {
-  if (ctx.fiber?.signal?.aborted) return
+  if (ctx.fiber?.isDisposed || ctx.fiber?.signal?.aborted) return
   const skillPath = join(packageRoot, 'SKILL.md')
   const { description, body } = splitFrontmatter(readFileSync(skillPath, 'utf8'))
   ctx.effect(() =>

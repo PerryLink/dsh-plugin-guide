@@ -119,7 +119,7 @@ test('README, SKILL, docs, and package share one host baseline', () => {
   assert.ok(nodeFloor, 'engines.node must start with a supported floor')
   for (const file of READMES) {
     assert.ok(
-      new RegExp('Node `>=' + escapeRegExp(nodeFloor)).test(read(file)) || read(file).includes(`node-%3E%3D${nodeFloor}`),
+      (read(file).includes('Node `>=' + nodeFloor) || read(file).includes('Node `^' + nodeFloor) || read(file).includes(`node-%3E%3D${nodeFloor}`)),
       `${file} must carry the Node floor from package.json`,
     )
   }
