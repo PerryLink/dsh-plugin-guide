@@ -8,6 +8,7 @@
 import { readFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { isFiberLive } from '@perrylink/dsh-core/runtime/lifecycle'
 
 export const name = 'dsh-plugin-guide'
 export const inject = ['skills']
@@ -40,7 +41,7 @@ export function splitFrontmatter(text) {
  * @param ctx - Cordis context with the injected `skills` service.
  */
 export function apply(ctx) {
-  if (ctx.fiber?.isDisposed || ctx.fiber?.signal?.aborted) return
+  if (!isFiberLive(ctx)) return
   const skillPath = join(packageRoot, 'SKILL.md')
   const { description, body } = splitFrontmatter(readFileSync(skillPath, 'utf8'))
   ctx.effect(() =>
