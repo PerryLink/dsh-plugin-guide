@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [0.6.15] - 2027-01-02
+
+- Docs: standardize the 11-language READMEs, market docs, and documentation gate.
+- Release: patch version bump.
+
 ## [0.6.13] - 2026-12-29
 
 - docs: align the host baseline with DeepSeek Harness `0.4.0-rc.1` / vendored `@deepseek-ai/cordis@4.3.0`; expand `docs/host-delta.md` with removed 0.4 APIs and a cross-era silent-failure summary; update SKILL routes, the levels baseline and the verify matrix smoke probe.
