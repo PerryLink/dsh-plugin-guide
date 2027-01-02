@@ -25,6 +25,7 @@
     "README-pt.md",
     "README-de.md",
     "README-ja.md",
+    "README-ko.md",
     "README-hi.md",
     "STANDARDS.md",
     "LICENSE",
@@ -35,7 +36,8 @@
     "coverage": "node --test --experimental-test-coverage tests/*.test.mjs",
     "test": "node --test tests/*.test.mjs",
     "test:pack": "npm pack --dry-run",
-    "check": "npm test && npm run check:version",
+    "check": "npm test && npm run check:version && npm run check:readmes",
+    "check:readmes": "node scripts/check-readme-sync.mjs",
     "check:version": "node scripts/check-version-sync.mjs",
     "check:published": "node scripts/check-published.mjs"
   },

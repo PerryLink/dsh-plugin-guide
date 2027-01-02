@@ -140,6 +140,33 @@
         "Which plugins belong to the PerryLink family?",
         "Where is the plugin catalog?"
       ]
+    },
+    {
+      "id": "market-zh",
+      "title": "Market listing details (Chinese)",
+      "path": "docs/MARKET-zh.md",
+      "questions": [
+        "Where is the Chinese market detail page for dsh-plugin-guide?",
+        "What permissions and quick-start summary are shown in Chinese?"
+      ]
+    },
+    {
+      "id": "market-en",
+      "title": "Market listing details (English)",
+      "path": "docs/MARKET-en.md",
+      "questions": [
+        "Where is the English market detail page for dsh-plugin-guide?",
+        "What permissions and quick-start summary are shown in English?"
+      ]
+    },
+    {
+      "id": "screenshot-storyboard",
+      "title": "Screenshot and demo storyboard",
+      "path": "docs/SCREENSHOT-STORYBOARD.md",
+      "questions": [
+        "What screenshots and visual assets are tracked for dsh-plugin-guide?",
+        "What are the capture and redaction standards for updated screenshots?"
+      ]
     }
   ]
 }
